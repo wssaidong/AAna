@@ -133,13 +133,25 @@ def get_eastmoney_mainboard_scan(page_size=100, max_pages=60):
             'fltt': 2, 'invt': 2, 'fid': 'f3',
             'fs': fs, 'fields': 'f12,f14,f2,f3,f6,f5',
         }
-        try:
-            resp = requests.get(url, params=params, headers=headers, timeout=10)
-            data = resp.json()
-            diff = (data.get('data') or {}).get('diff') or []
-        except Exception as e:
-            print(f"[Eastmoney主板扫描] Page {pn} failed: {e}")
-            break
+        # v2026-11-30 P0: 原实现单页失败即 `break` → 东财偶发 RemoteDisconnected
+        # 时第 1 页炸掉 → rows=[] → 尾盘"候选池为空/0 推荐"假空仓 (11-30 实测:
+        # 指数均值 +2.7% / 涨停 225, 涨幅榜主板 0 只, 兜底扫描第 1 页断了 → 假 0 推荐)。
+        # 修法: 每页 3 次重试 + 失败不 break (跳过该页继续), 让后面的页仍能补池。
+        diff = None
+        last_err = None
+        for attempt in range(3):
+            try:
+                resp = requests.get(url, params=params, headers=headers, timeout=10)
+                data = resp.json()
+                diff = (data.get('data') or {}).get('diff') or []
+                last_err = None
+                break
+            except Exception as e:
+                last_err = e
+                time.sleep(0.4 * (attempt + 1))
+        if last_err is not None:
+            print(f"[Eastmoney主板扫描] Page {pn} failed after 3 tries: {last_err}")
+            continue  # 不 break: 后续页 (温和涨跌区) 仍有价值
         if not diff:
             break
         for r in diff:
@@ -166,6 +178,69 @@ def get_eastmoney_mainboard_scan(page_size=100, max_pages=60):
             })
         if len(rows) >= 3000:
             break
+    return rows
+
+
+def get_sina_mainboard_scan(max_pages=60, per_page=100, floor_pct=-4.0):
+    """
+    v2026-11-30 P0 兜底: 新浪 hs_a 涨幅榜**连续分页**扫描 (不截断在 800 行)。
+
+    背景: 东财 clist 全 host 被限流时 (11-30 实测 push2 / 82.push2 / push2delay /
+    push2his 全部 RemoteDisconnected), get_eastmoney_mainboard_scan 返空 →
+    普涨日仍是假空仓。新浪 hs_a 按 changepercent 降序分页可用 (0.12s/页),
+    扫到涨跌幅 < floor_pct 即可停 (策略下限 -3%, 留 1pp 余量)。
+
+    返回字段与 get_sina_top_gainers 对齐 (code/name/trade/changepercent/amount/volume)。
+    """
+    url = "http://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData"
+    headers = {'User-Agent': 'Mozilla/5.0', 'Referer': 'http://finance.sina.com.cn'}
+    rows = []
+    seen = set()
+    for page in range(1, max_pages + 1):
+        params = {'page': page, 'num': per_page, 'sort': 'changepercent', 'asc': 0,
+                  'node': 'hs_a', 'symbol': '', '_s_r_a': 'page'}
+        data = None
+        last_err = None
+        for attempt in range(3):
+            try:
+                resp = requests.get(url, params=params, headers=headers, timeout=8)
+                data = json.loads(resp.text)
+                last_err = None
+                break
+            except Exception as e:
+                last_err = e
+                time.sleep(0.4 * (attempt + 1))
+        if last_err is not None:
+            print(f"[Sina主板扫描] Page {page} failed after 3 tries: {last_err}")
+            continue
+        if not data:
+            break
+        for r in data:
+            sym = str(r.get('symbol') or '')
+            code = sym[2:] if len(sym) > 2 else sym
+            if not code or code in seen:
+                continue
+            try:
+                pct = float(r.get('changepercent') or 0)
+            except (TypeError, ValueError):
+                pct = 0.0
+            if not _is_main_board(code):
+                continue
+            seen.add(code)
+            try:
+                trade = float(r.get('trade') or 0)
+                amount = float(r.get('amount') or 0)
+                volume = float(r.get('volume') or 0)
+            except (TypeError, ValueError):
+                trade = amount = volume = 0.0
+            rows.append({'code': code, 'name': r.get('name', ''), 'trade': trade,
+                         'changepercent': pct, 'amount': amount, 'volume': volume})
+        # 该页尾部已跌破策略下限 → 后面只会更低, 停止
+        try:
+            if float(data[-1].get('changepercent') or 0) < floor_pct:
+                break
+        except (TypeError, ValueError):
+            pass
     return rows
 
 

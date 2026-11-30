@@ -1068,6 +1068,16 @@ def screen_afternoon_stocks(
                 print(f"  [源3b] 涨幅榜 {src} 主板合格仅 {len(pool)} 只 → 触发主板全量扫描")
                 from dynamic_stocks import get_eastmoney_mainboard_scan
                 mb_raw = get_eastmoney_mainboard_scan()
+                if not mb_raw:
+                    # v2026-11-30 P0: 东财 clist 全 host 限流时 (RemoteDisconnected)
+                    # 必须换源, 否则普涨日恒为"假空仓/0 推荐"。
+                    try:
+                        from dynamic_stocks import get_sina_mainboard_scan
+                        print("  [源3b] 东财主板扫描返空 → 降级新浪 hs_a 连续分页扫描")
+                        mb_raw = get_sina_mainboard_scan()
+                    except Exception as e2:
+                        print(f"  [源3b] 新浪主板扫描失败: {e2}")
+                        mb_raw = []
                 if mb_raw:
                     mb_pool = filter_stocks(mb_raw)
                     have = {x.get('code') for x in pool}
