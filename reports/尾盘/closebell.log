@@ -6807,3 +6807,129 @@ AttributeError: 'list' object has no attribute 'get'
 [AAna 尾盘] 筛选后候选: 0 只 (板块黑名单拦截 0 只)
 [2026-11-27 14:45:12] [daily_v24_recommend] ⚠️  无推荐（score<63 的票全部过滤）
 [2026-11-27 14:45:14] [daily_v24_recommend] ✅ 飞书推送成功
+[2026-11-28 14:45:00] [daily_v24_recommend] ============================================================
+[2026-11-28 14:45:00] [daily_v24_recommend] AAna v2.4 尾盘推荐启动 (dry_run=False)
+[情绪] ⚠️ 指数 创业板指 涨跌 +11.61% 超出合理范围，丢弃
+[情绪] 涨停:422 跌停:42 指数均值:+5.05% [数据源:ths]
+[情绪] 极端 | 涨停422 跌停42 | 建议仓位85%
+[2026-11-28 14:45:02] [daily_v24_recommend] ✅ 守卫通过: 情绪=极端/仓位=85%
+[2026-11-28 14:45:02] [daily_v24_recommend] [1/4] 调用 aana_afternoon_screen.screen_afternoon_stocks()...
+[strategy_policy] source=rec_tuning threshold=63 top_n=10 hold=1d blacklist=[semi,其他化学制品,其他家用轻工,印制电路板,影视动漫,房地产开发,装修装饰,造纸,铅锌] tuning_age=0.8d
+  [strategy_policy] 阈值 65→63 (next_day_strategy, 含昨日根因调参)
+  [strategy_policy] 板块黑名单 9 个: semi,其他化学制品,其他家用轻工,印制电路板,影视动漫,房地产开发,装修装饰,造纸,铅锌 (生产者判定 9 个 + 自动发现 0 个, 自动发现门槛 n≥10 且胜率<35%)
+  [next_day_strategy] 加载 cold_sectors: ['珠宝首饰', '化学制剂', '医疗器械', '高速公路', '化工'] (+3 more)
+  [next_day_strategy] 加载 weak_sectors: ['semi', '其他化学制品', '其他家用轻工', '印制电路板', '影视动漫'] (+4 more)
+[AAna 尾盘] 14:45:02 开始尾盘选股...
+[Eastmoney] 报告不存在: /Users/cai/code/AAna/reports/2026-11-28-选股报告.md
+[Eastmoney] 报告 Top10: []
+[Source] sina OK (800 只, 8.9s)
+  [源3b] 涨幅榜 sina 主板合格仅 0 只 → 触发主板全量扫描
+  [源3b] 东财主板扫描 3000 只 → 区间过滤 1363 只, 新增 1363 只
+  [源3b] 候选池截断至 60 只 (composite_score 倒序)
+  [源3] 全市场涨幅榜 (sina, 原始800→过滤60): 新增 60 只
+[AAna 尾盘] 候选股票总数: 60 只
+  [cold_sector] 拦截 601601 中国太保: 板块 '保险' 在 cold_sectors 中
+  [cold_sector] 拦截 600406 国电南瑞: 板块 '电网自动化' 在 cold_sectors 中
+  [cold_sector] 拦截 000400 许继电气: 板块 '电网自动化' 在 cold_sectors 中
+  [cold_sector] 拦截 601318 中国平安: 板块 '保险' 在 cold_sectors 中
+  [cold_sector] 拦截 600938 中国海油: 板块 '化工' 在 cold_sectors 中
+  [cold_sector] 拦截 600062 华润双鹤: 板块 '化学制剂' 在 cold_sectors 中
+  [cold_sector] 拦截 605599 菜百股份: 板块 '珠宝首饰' 在 cold_sectors 中
+  [cold_sector] 拦截 000513 丽珠集团: 板块 '化学制剂' 在 cold_sectors 中
+  [cold_sector] 拦截 603976 正川股份: 板块 '医疗器械' 在 cold_sectors 中
+  [cold_sector] 拦截 600012 皖通高速: 板块 '高速公路' 在 cold_sectors 中
+  [cold_sector] 拦截 002223 鱼跃医疗: 板块 '医疗器械' 在 cold_sectors 中
+  [cold_sector] 拦截 603658 安图生物: 板块 '医疗器械' 在 cold_sectors 中
+[AAna 尾盘] 已记录 10 条推荐到 rec_feedback.csv (优化 #3)
+[AAna 尾盘] 筛选后候选: 20 只 (板块黑名单拦截 14 只)
+[2026-11-28 14:45:26] [daily_v24_recommend]   找到 10 只推荐
+[2026-11-28 14:45:26] [daily_v24_recommend]     001201 东瑞股份 score=100
+[2026-11-28 14:45:26] [daily_v24_recommend]     000902 新洋丰 score=77
+[2026-11-28 14:45:26] [daily_v24_recommend]     002727 一心堂 score=77
+[2026-11-28 14:45:26] [daily_v24_recommend]     002242 九阳股份 score=72
+[2026-11-28 14:45:26] [daily_v24_recommend]     600660 福耀玻璃 score=72
+[2026-11-28 14:45:26] [daily_v24_recommend]     600598 北大荒 score=72
+[2026-11-28 14:45:26] [daily_v24_recommend]     000888 峨眉山Ａ score=72
+[2026-11-28 14:45:26] [daily_v24_recommend]     600150 中国船舶 score=67
+[2026-11-28 14:45:26] [daily_v24_recommend]     603187 海容冷链 score=67
+[2026-11-28 14:45:26] [daily_v24_recommend]     603595 东尼电子 score=67
+[2026-11-28 14:45:26] [daily_v24_recommend] [2/4] 调用 paper_trading.record_buy() 建仓...
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 001201 东瑞股份 @17.17 100股
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 000902 新洋丰 @14.99 100股
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 002727 一心堂 @13.37 100股
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 002242 九阳股份 @42.15 100股
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 600660 福耀玻璃 @55.13 100股
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 600598 北大荒 @13.15 100股
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 000888 峨眉山Ａ @10.76 100股
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 600150 中国船舶 @35.29 100股
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 603187 海容冷链 @10.43 100股
+[2026-11-28 14:45:26] [daily_v24_recommend]     建仓 603595 东尼电子 @26.28 100股
+[2026-11-28 14:45:26] [daily_v24_recommend] [3/4] 生成 Markdown 报告...
+[2026-11-28 14:45:26] [daily_v24_recommend]   报告已存: /Users/cai/code/AAna/reports/2026-11-28-v24-尾盘推荐.md
+[2026-11-28 14:45:26] [daily_v24_recommend] [4/4] 推送飞书...
+[2026-11-28 14:45:29] [daily_v24_recommend] ✅ 飞书推送成功
+[2026-11-28 14:45:29] [daily_v24_recommend] ✅ 完成
+[2026-11-28 14:45:29] [daily_v24_recommend] ============================================================
+[2026-11-29 14:45:00] [daily_v24_recommend] ============================================================
+[2026-11-29 14:45:00] [daily_v24_recommend] AAna v2.4 尾盘推荐启动 (dry_run=False)
+[情绪] ⚠️ 指数 创业板指 涨跌 +11.61% 超出合理范围，丢弃
+[情绪] 涨停:422 跌停:42 指数均值:+5.05% [数据源:ths]
+[情绪] 极端 | 涨停422 跌停42 | 建议仓位85%
+[2026-11-29 14:45:03] [daily_v24_recommend] ✅ 守卫通过: 情绪=极端/仓位=85%
+[2026-11-29 14:45:03] [daily_v24_recommend] [1/4] 调用 aana_afternoon_screen.screen_afternoon_stocks()...
+[strategy_policy] source=rec_tuning threshold=63 top_n=10 hold=1d blacklist=[semi,其他化学制品,其他家用轻工,印制电路板,影视动漫,房地产开发,装修装饰,造纸,铅锌] tuning_age=1.8d
+  [strategy_policy] 阈值 65→63 (next_day_strategy, 含昨日根因调参)
+  [strategy_policy] 板块黑名单 9 个: semi,其他化学制品,其他家用轻工,印制电路板,影视动漫,房地产开发,装修装饰,造纸,铅锌 (生产者判定 9 个 + 自动发现 0 个, 自动发现门槛 n≥10 且胜率<35%)
+  [next_day_strategy] 加载 cold_sectors: ['珠宝首饰', '化学制剂', '医疗器械', '高速公路', '化工'] (+3 more)
+  [next_day_strategy] 加载 weak_sectors: ['semi', '其他化学制品', '其他家用轻工', '印制电路板', '影视动漫'] (+4 more)
+[AAna 尾盘] 14:45:03 开始尾盘选股...
+[Eastmoney] 报告不存在: /Users/cai/code/AAna/reports/2026-11-29-选股报告.md
+[Eastmoney] 报告不存在: /Users/cai/code/AAna/reports/2026-11-28-选股报告.md
+[Source] sina OK (800 只, 10.5s)
+  [源3b] 涨幅榜 sina 主板合格仅 0 只 → 触发主板全量扫描
+  [源3b] 东财主板扫描 3000 只 → 区间过滤 1363 只, 新增 1363 只
+  [源3b] 候选池截断至 60 只 (composite_score 倒序)
+  [源3] 全市场涨幅榜 (sina, 原始800→过滤60): 新增 60 只
+[AAna 尾盘] 候选股票总数: 60 只
+  [cold_sector] 拦截 601601 中国太保: 板块 '保险' 在 cold_sectors 中
+  [cold_sector] 拦截 600406 国电南瑞: 板块 '电网自动化' 在 cold_sectors 中
+  [cold_sector] 拦截 000400 许继电气: 板块 '电网自动化' 在 cold_sectors 中
+  [cold_sector] 拦截 601318 中国平安: 板块 '保险' 在 cold_sectors 中
+  [cold_sector] 拦截 600938 中国海油: 板块 '化工' 在 cold_sectors 中
+  [cold_sector] 拦截 600062 华润双鹤: 板块 '化学制剂' 在 cold_sectors 中
+  [cold_sector] 拦截 605599 菜百股份: 板块 '珠宝首饰' 在 cold_sectors 中
+  [cold_sector] 拦截 000513 丽珠集团: 板块 '化学制剂' 在 cold_sectors 中
+  [cold_sector] 拦截 603976 正川股份: 板块 '医疗器械' 在 cold_sectors 中
+  [cold_sector] 拦截 600012 皖通高速: 板块 '高速公路' 在 cold_sectors 中
+  [cold_sector] 拦截 002223 鱼跃医疗: 板块 '医疗器械' 在 cold_sectors 中
+  [cold_sector] 拦截 603658 安图生物: 板块 '医疗器械' 在 cold_sectors 中
+[AAna 尾盘] 已记录 10 条推荐到 rec_feedback.csv (优化 #3)
+[AAna 尾盘] 筛选后候选: 20 只 (板块黑名单拦截 14 只)
+[2026-11-29 14:45:36] [daily_v24_recommend]   找到 10 只推荐
+[2026-11-29 14:45:36] [daily_v24_recommend]     001201 东瑞股份 score=100
+[2026-11-29 14:45:36] [daily_v24_recommend]     000902 新洋丰 score=77
+[2026-11-29 14:45:36] [daily_v24_recommend]     002727 一心堂 score=77
+[2026-11-29 14:45:36] [daily_v24_recommend]     002242 九阳股份 score=72
+[2026-11-29 14:45:36] [daily_v24_recommend]     600660 福耀玻璃 score=72
+[2026-11-29 14:45:36] [daily_v24_recommend]     600598 北大荒 score=72
+[2026-11-29 14:45:36] [daily_v24_recommend]     000888 峨眉山Ａ score=72
+[2026-11-29 14:45:36] [daily_v24_recommend]     600150 中国船舶 score=67
+[2026-11-29 14:45:36] [daily_v24_recommend]     603187 海容冷链 score=67
+[2026-11-29 14:45:36] [daily_v24_recommend]     603595 东尼电子 score=67
+[2026-11-29 14:45:36] [daily_v24_recommend] [2/4] 调用 paper_trading.record_buy() 建仓...
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 001201 东瑞股份 @17.17 100股
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 000902 新洋丰 @14.99 100股
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 002727 一心堂 @13.37 100股
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 002242 九阳股份 @42.15 100股
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 600660 福耀玻璃 @55.13 100股
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 600598 北大荒 @13.15 100股
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 000888 峨眉山Ａ @10.76 100股
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 600150 中国船舶 @35.29 100股
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 603187 海容冷链 @10.43 100股
+[2026-11-29 14:45:36] [daily_v24_recommend]     建仓 603595 东尼电子 @26.28 100股
+[2026-11-29 14:45:36] [daily_v24_recommend] [3/4] 生成 Markdown 报告...
+[2026-11-29 14:45:36] [daily_v24_recommend]   报告已存: /Users/cai/code/AAna/reports/2026-11-29-v24-尾盘推荐.md
+[2026-11-29 14:45:36] [daily_v24_recommend] [4/4] 推送飞书...
+[2026-11-29 14:45:39] [daily_v24_recommend] ✅ 飞书推送成功
+[2026-11-29 14:45:39] [daily_v24_recommend] ✅ 完成
+[2026-11-29 14:45:39] [daily_v24_recommend] ============================================================

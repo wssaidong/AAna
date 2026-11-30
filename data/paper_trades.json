@@ -7392,9 +7392,420 @@
       "reason": "止损/止盈/到期",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "001201",
+      "name": "东瑞股份",
+      "action": "buy",
+      "price": 17.17,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "000902",
+      "name": "新洋丰",
+      "action": "buy",
+      "price": 14.99,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 77",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "002727",
+      "name": "一心堂",
+      "action": "buy",
+      "price": 13.37,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 77",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "002242",
+      "name": "九阳股份",
+      "action": "buy",
+      "price": 42.15,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 72",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "600660",
+      "name": "福耀玻璃",
+      "action": "buy",
+      "price": 55.13,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 72",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "600598",
+      "name": "北大荒",
+      "action": "buy",
+      "price": 13.15,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 72",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "000888",
+      "name": "峨眉山Ａ",
+      "action": "buy",
+      "price": 10.76,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 72",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "600150",
+      "name": "中国船舶",
+      "action": "buy",
+      "price": 35.29,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 67",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "603187",
+      "name": "海容冷链",
+      "action": "buy",
+      "price": 10.43,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 67",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "code": "603595",
+      "name": "东尼电子",
+      "action": "buy",
+      "price": 26.28,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 67",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "001201",
+      "name": "东瑞股份",
+      "action": "sell",
+      "price": 17.01,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -16.0,
+      "pnl_pct": -0.93
+    },
+    {
+      "date": "2026-11-29",
+      "code": "000902",
+      "name": "新洋丰",
+      "action": "sell",
+      "price": 14.85,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -14.0,
+      "pnl_pct": -0.93
+    },
+    {
+      "date": "2026-11-29",
+      "code": "002727",
+      "name": "一心堂",
+      "action": "sell",
+      "price": 13.2,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -17.0,
+      "pnl_pct": -1.27
+    },
+    {
+      "date": "2026-11-29",
+      "code": "002242",
+      "name": "九阳股份",
+      "action": "sell",
+      "price": 42.82,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 67.0,
+      "pnl_pct": 1.59
+    },
+    {
+      "date": "2026-11-29",
+      "code": "600660",
+      "name": "福耀玻璃",
+      "action": "sell",
+      "price": 55.0,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -13.0,
+      "pnl_pct": -0.24
+    },
+    {
+      "date": "2026-11-29",
+      "code": "600598",
+      "name": "北大荒",
+      "action": "sell",
+      "price": 12.95,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -20.0,
+      "pnl_pct": -1.52
+    },
+    {
+      "date": "2026-11-29",
+      "code": "000888",
+      "name": "峨眉山Ａ",
+      "action": "sell",
+      "price": 10.65,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -11.0,
+      "pnl_pct": -1.02
+    },
+    {
+      "date": "2026-11-29",
+      "code": "600150",
+      "name": "中国船舶",
+      "action": "sell",
+      "price": 34.6,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -69.0,
+      "pnl_pct": -1.96
+    },
+    {
+      "date": "2026-11-29",
+      "code": "603187",
+      "name": "海容冷链",
+      "action": "sell",
+      "price": 10.25,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -18.0,
+      "pnl_pct": -1.73
+    },
+    {
+      "date": "2026-11-29",
+      "code": "603595",
+      "name": "东尼电子",
+      "action": "sell",
+      "price": 25.0,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -128.0,
+      "pnl_pct": -4.87
+    },
+    {
+      "date": "2026-11-29",
+      "code": "001201",
+      "name": "东瑞股份",
+      "action": "buy",
+      "price": 17.17,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "000902",
+      "name": "新洋丰",
+      "action": "buy",
+      "price": 14.99,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 77",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "002727",
+      "name": "一心堂",
+      "action": "buy",
+      "price": 13.37,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 77",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "002242",
+      "name": "九阳股份",
+      "action": "buy",
+      "price": 42.15,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 72",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "600660",
+      "name": "福耀玻璃",
+      "action": "buy",
+      "price": 55.13,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 72",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "600598",
+      "name": "北大荒",
+      "action": "buy",
+      "price": 13.15,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 72",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "000888",
+      "name": "峨眉山Ａ",
+      "action": "buy",
+      "price": 10.76,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 72",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "600150",
+      "name": "中国船舶",
+      "action": "buy",
+      "price": 35.29,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 67",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "603187",
+      "name": "海容冷链",
+      "action": "buy",
+      "price": 10.43,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 67",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "code": "603595",
+      "name": "东尼电子",
+      "action": "buy",
+      "price": 26.28,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 67",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "001201": {
+      "date": "2026-11-29",
+      "name": "东瑞股份",
+      "shares": 100,
+      "entry_price": 17.17,
+      "highest_price": 17.17,
+      "entry_date": "2026-11-29"
+    },
+    "000902": {
+      "date": "2026-11-29",
+      "name": "新洋丰",
+      "shares": 100,
+      "entry_price": 14.99,
+      "highest_price": 14.99,
+      "entry_date": "2026-11-29"
+    },
+    "002727": {
+      "date": "2026-11-29",
+      "name": "一心堂",
+      "shares": 100,
+      "entry_price": 13.37,
+      "highest_price": 13.37,
+      "entry_date": "2026-11-29"
+    },
+    "002242": {
+      "date": "2026-11-29",
+      "name": "九阳股份",
+      "shares": 100,
+      "entry_price": 42.15,
+      "highest_price": 42.15,
+      "entry_date": "2026-11-29"
+    },
+    "600660": {
+      "date": "2026-11-29",
+      "name": "福耀玻璃",
+      "shares": 100,
+      "entry_price": 55.13,
+      "highest_price": 55.13,
+      "entry_date": "2026-11-29"
+    },
+    "600598": {
+      "date": "2026-11-29",
+      "name": "北大荒",
+      "shares": 100,
+      "entry_price": 13.15,
+      "highest_price": 13.15,
+      "entry_date": "2026-11-29"
+    },
+    "000888": {
+      "date": "2026-11-29",
+      "name": "峨眉山Ａ",
+      "shares": 100,
+      "entry_price": 10.76,
+      "highest_price": 10.76,
+      "entry_date": "2026-11-29"
+    },
+    "600150": {
+      "date": "2026-11-29",
+      "name": "中国船舶",
+      "shares": 100,
+      "entry_price": 35.29,
+      "highest_price": 35.29,
+      "entry_date": "2026-11-29"
+    },
+    "603187": {
+      "date": "2026-11-29",
+      "name": "海容冷链",
+      "shares": 100,
+      "entry_price": 10.43,
+      "highest_price": 10.43,
+      "entry_date": "2026-11-29"
+    },
+    "603595": {
+      "date": "2026-11-29",
+      "name": "东尼电子",
+      "shares": 100,
+      "entry_price": 26.28,
+      "highest_price": 26.28,
+      "entry_date": "2026-11-29"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
