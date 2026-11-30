@@ -6935,3 +6935,22 @@ AttributeError: 'list' object has no attribute 'get'
 [2026-11-29 14:45:39] [daily_v24_recommend] ============================================================
 [2026-11-30 14:45:00] [daily_v24_recommend] ============================================================
 [2026-11-30 14:45:00] [daily_v24_recommend] AAna v2.4 尾盘推荐启动 (dry_run=False)
+[情绪] 涨停:226 跌停:23 指数均值:+2.76% [数据源:ths]
+[情绪] 极端 | 涨停226 跌停23 | 建议仓位85%
+[2026-11-30 14:45:02] [daily_v24_recommend] ✅ 守卫通过: 情绪=极端/仓位=85%
+[2026-11-30 14:45:02] [daily_v24_recommend] [1/4] 调用 aana_afternoon_screen.screen_afternoon_stocks()...
+[strategy_policy] source=rec_tuning threshold=63 top_n=10 hold=1d blacklist=[semi,其他化学制品,其他家用轻工,印制电路板,影视动漫,房地产开发,装修装饰,造纸,铅锌] tuning_age=2.8d
+  [strategy_policy] 阈值 65→63 (next_day_strategy, 含昨日根因调参)
+  [strategy_policy] 板块黑名单 9 个: semi,其他化学制品,其他家用轻工,印制电路板,影视动漫,房地产开发,装修装饰,造纸,铅锌 (生产者判定 9 个 + 自动发现 0 个, 自动发现门槛 n≥10 且胜率<35%)
+  [next_day_strategy] 加载 cold_sectors: ['珠宝首饰', '化学制剂', '医疗器械', '高速公路', '化工'] (+3 more)
+  [next_day_strategy] 加载 weak_sectors: ['semi', '其他化学制品', '其他家用轻工', '印制电路板', '影视动漫'] (+4 more)
+[AAna 尾盘] 14:45:02 开始尾盘选股...
+[Eastmoney] 报告 Top10: []
+[Eastmoney] 报告不存在: /Users/cai/code/AAna/reports/2026-11-29-选股报告.md
+[Source] sina OK (800 只, 9.2s)
+  [源3b] 涨幅榜 sina 主板合格仅 0 只 → 触发主板全量扫描
+[Eastmoney主板扫描] Page 1 failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  [源3] 全市场涨幅榜 (sina, 原始800→过滤0): 新增 0 只
+[AAna 尾盘] 候选股票池为空，跳过尾盘选股
+[2026-11-30 14:45:12] [daily_v24_recommend] ⚠️  无推荐（score<63 的票全部过滤）
+[2026-11-30 14:45:15] [daily_v24_recommend] ✅ 飞书推送成功
