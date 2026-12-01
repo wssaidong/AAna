@@ -13,12 +13,13 @@
     "影视动漫",
     "装修装饰",
     "医疗器械",
+    "电子系统组装",
     "保险"
   ],
-  "total_records": 532,
-  "overall_win_rate": 50.75187969924813,
+  "total_records": 542,
+  "overall_win_rate": 50.7380073800738,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-11-30T20:00:51.995318",
+  "generated_at": "2026-12-01T16:02:20.858533",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -30,20 +31,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 325,
-      "win_count": 179,
-      "win_rate": 55.07692307692308,
-      "avg_change": 1.1396307692307697,
+      "count": 335,
+      "win_count": 184,
+      "win_rate": 54.92537313432836,
+      "avg_change": 1.1091044776119408,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 532,
-      "win_count": 270,
-      "win_rate": 50.75187969924813,
-      "avg_change": 0.4460714285714293
+      "count": 542,
+      "win_count": 275,
+      "win_rate": 50.7380073800738,
+      "avg_change": 0.4400000000000006
     }
   },
   "sector_stats": {
@@ -218,10 +219,10 @@
     "银行": {
       "sector": "银行",
       "sector_name": "",
-      "count": 4,
-      "win_count": 3,
-      "win_rate": 75.0,
-      "avg_change": 1.3125
+      "count": 5,
+      "win_count": 4,
+      "win_rate": 80.0,
+      "avg_change": 1.3199999999999998
     },
     "造纸": {
       "sector": "造纸",
@@ -634,10 +635,10 @@
     "电子零部件制造": {
       "sector": "电子零部件制造",
       "sector_name": "",
-      "count": 4,
+      "count": 5,
       "win_count": 3,
-      "win_rate": 75.0,
-      "avg_change": 3.99
+      "win_rate": 60.0,
+      "avg_change": 2.8040000000000003
     },
     "金属制品": {
       "sector": "金属制品",
@@ -746,10 +747,10 @@
     "乳品": {
       "sector": "乳品",
       "sector_name": "",
-      "count": 2,
-      "win_count": 1,
-      "win_rate": 50.0,
-      "avg_change": 0.03999999999999998
+      "count": 3,
+      "win_count": 2,
+      "win_rate": 66.66666666666666,
+      "avg_change": 0.4466666666666666
     },
     "工程机械": {
       "sector": "工程机械",
@@ -906,10 +907,10 @@
     "黄金": {
       "sector": "黄金",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 1,
-      "win_rate": 100.0,
-      "avg_change": 1.05
+      "win_rate": 50.0,
+      "avg_change": 0.43500000000000005
     },
     "其它专用机械": {
       "sector": "其它专用机械",
@@ -1066,10 +1067,10 @@
     "电子系统组装": {
       "sector": "电子系统组装",
       "sector_name": "",
-      "count": 2,
+      "count": 3,
       "win_count": 1,
-      "win_rate": 50.0,
-      "avg_change": 1.6399999999999997
+      "win_rate": 33.33333333333333,
+      "avg_change": 0.9966666666666665
     },
     "保险": {
       "sector": "保险",
@@ -1150,6 +1151,46 @@
       "win_count": 2,
       "win_rate": 100.0,
       "avg_change": 0.23
+    },
+    "民爆用品": {
+      "sector": "民爆用品",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -2.83
+    },
+    "高压设备": {
+      "sector": "高压设备",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": 0.0
+    },
+    "有色金属": {
+      "sector": "有色金属",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 1,
+      "win_rate": 100.0,
+      "avg_change": 0.04
+    },
+    "饲料": {
+      "sector": "饲料",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 1,
+      "win_rate": 100.0,
+      "avg_change": 0.76
+    },
+    "化学原料药": {
+      "sector": "化学原料药",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 1,
+      "win_rate": 100.0,
+      "avg_change": 3.0
     }
   }
 }

@@ -1,6 +1,6 @@
 {
-  "date_for": "2026-12-01",
-  "score_threshold": 63,
+  "date_for": "2026-12-02",
+  "score_threshold": 60,
   "hold_days": 1,
   "weak_sectors": [
     "semi",
@@ -12,23 +12,15 @@
     "印制电路板",
     "影视动漫",
     "房地产开发",
+    "电子系统组装",
     "装修装饰",
     "造纸",
     "铅锌"
   ],
-  "position_final": 45,
+  "position_final": 50,
   "position_base": 50,
   "watchlist": [],
-  "cold_sectors": [
-    "民爆用品",
-    "电子系统组装",
-    "高压设备",
-    "有色金属",
-    "饲料",
-    "乳品",
-    "黄金",
-    "化学原料药"
-  ],
+  "cold_sectors": [],
   "tuning_log": [
     {
       "source": "rec_tuning",
@@ -47,32 +39,22 @@
         "影视动漫",
         "装修装饰",
         "医疗器械",
+        "电子系统组装",
         "保险"
       ]
     },
     {
       "source": "daily_root_cause",
       "action": "applied",
-      "threshold_delta": 3,
-      "position_delta": -5,
+      "threshold_delta": 0,
+      "position_delta": 0,
       "weak_sectors_added": [],
       "watchlist": [],
-      "cold_sectors": [
-        "民爆用品",
-        "电子系统组装",
-        "高压设备",
-        "有色金属",
-        "饲料",
-        "乳品",
-        "黄金",
-        "化学原料药"
-      ],
-      "reasons": [
-        "E. 冷启动盲区: 8 只来自 8 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['民爆用品', '电子系统组装', '高压设备', '有色金属', '饲料']"
-      ]
+      "cold_sectors": [],
+      "reasons": []
     }
   ],
-  "generated_at": "2026-11-30T16:10:49",
+  "generated_at": "2026-12-01T16:10:51",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
