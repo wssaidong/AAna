@@ -8052,9 +8052,200 @@
       "reason": "止损/止盈/到期",
       "pnl": -20.0,
       "pnl_pct": -0.51
+    },
+    {
+      "date": "2026-12-03",
+      "code": "002179",
+      "name": "中航光电",
+      "action": "buy",
+      "price": 35.84,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "603928",
+      "name": "兴业股份",
+      "action": "buy",
+      "price": 13.12,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "605318",
+      "name": "法狮龙",
+      "action": "buy",
+      "price": 90.43,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "600410",
+      "name": "华胜天成",
+      "action": "buy",
+      "price": 25.12,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 95",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "002261",
+      "name": "拓维信息",
+      "action": "buy",
+      "price": 30.63,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 95",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "000962",
+      "name": "东方钽业",
+      "action": "buy",
+      "price": 37.55,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "002819",
+      "name": "东方中科",
+      "action": "buy",
+      "price": 19.82,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "605189",
+      "name": "富春染织",
+      "action": "buy",
+      "price": 15.31,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "600962",
+      "name": "国投电子",
+      "action": "buy",
+      "price": 20.94,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "002368",
+      "name": "太极股份",
+      "action": "buy",
+      "price": 13.04,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "002179": {
+      "date": "2026-12-03",
+      "name": "中航光电",
+      "shares": 100,
+      "entry_price": 35.84,
+      "highest_price": 35.88,
+      "entry_date": "2026-12-03"
+    },
+    "603928": {
+      "date": "2026-12-03",
+      "name": "兴业股份",
+      "shares": 100,
+      "entry_price": 13.12,
+      "highest_price": 13.12,
+      "entry_date": "2026-12-03"
+    },
+    "605318": {
+      "date": "2026-12-03",
+      "name": "法狮龙",
+      "shares": 100,
+      "entry_price": 90.43,
+      "highest_price": 90.43,
+      "entry_date": "2026-12-03"
+    },
+    "600410": {
+      "date": "2026-12-03",
+      "name": "华胜天成",
+      "shares": 100,
+      "entry_price": 25.12,
+      "highest_price": 25.12,
+      "entry_date": "2026-12-03"
+    },
+    "002261": {
+      "date": "2026-12-03",
+      "name": "拓维信息",
+      "shares": 100,
+      "entry_price": 30.63,
+      "highest_price": 30.88,
+      "entry_date": "2026-12-03"
+    },
+    "000962": {
+      "date": "2026-12-03",
+      "name": "东方钽业",
+      "shares": 100,
+      "entry_price": 37.55,
+      "highest_price": 37.55,
+      "entry_date": "2026-12-03"
+    },
+    "002819": {
+      "date": "2026-12-03",
+      "name": "东方中科",
+      "shares": 100,
+      "entry_price": 19.82,
+      "highest_price": 19.82,
+      "entry_date": "2026-12-03"
+    },
+    "605189": {
+      "date": "2026-12-03",
+      "name": "富春染织",
+      "shares": 100,
+      "entry_price": 15.31,
+      "highest_price": 15.31,
+      "entry_date": "2026-12-03"
+    },
+    "600962": {
+      "date": "2026-12-03",
+      "name": "国投电子",
+      "shares": 100,
+      "entry_price": 20.94,
+      "highest_price": 20.94,
+      "entry_date": "2026-12-03"
+    },
+    "002368": {
+      "date": "2026-12-03",
+      "name": "太极股份",
+      "shares": 100,
+      "entry_price": 13.04,
+      "highest_price": 13.04,
+      "entry_date": "2026-12-03"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -10025,6 +10216,128 @@
       "total_pnl_pct": -2.59,
       "realized_pnl": -2594.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-03",
+      "cash": 67226.0,
+      "position_value": 30197.0,
+      "total_value": 97423.0,
+      "daily_pnl": 17.0,
+      "total_pnl": -2577.0,
+      "total_pnl_pct": -2.58,
+      "realized_pnl": -2594.0,
+      "positions": [
+        {
+          "code": "002179",
+          "name": "中航光电",
+          "shares": 100,
+          "entry_price": 35.84,
+          "current_price": 35.88,
+          "highest_price": 35.88,
+          "unreal_pnl": 4.0,
+          "unreal_pct": 0.11,
+          "days_held": 0
+        },
+        {
+          "code": "603928",
+          "name": "兴业股份",
+          "shares": 100,
+          "entry_price": 13.12,
+          "current_price": 13.12,
+          "highest_price": 13.12,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "605318",
+          "name": "法狮龙",
+          "shares": 100,
+          "entry_price": 90.43,
+          "current_price": 90.43,
+          "highest_price": 90.43,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600410",
+          "name": "华胜天成",
+          "shares": 100,
+          "entry_price": 25.12,
+          "current_price": 25.0,
+          "highest_price": 25.12,
+          "unreal_pnl": -12.0,
+          "unreal_pct": -0.48,
+          "days_held": 0
+        },
+        {
+          "code": "002261",
+          "name": "拓维信息",
+          "shares": 100,
+          "entry_price": 30.63,
+          "current_price": 30.88,
+          "highest_price": 30.88,
+          "unreal_pnl": 25.0,
+          "unreal_pct": 0.82,
+          "days_held": 0
+        },
+        {
+          "code": "000962",
+          "name": "东方钽业",
+          "shares": 100,
+          "entry_price": 37.55,
+          "current_price": 37.55,
+          "highest_price": 37.55,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002819",
+          "name": "东方中科",
+          "shares": 100,
+          "entry_price": 19.82,
+          "current_price": 19.82,
+          "highest_price": 19.82,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "605189",
+          "name": "富春染织",
+          "shares": 100,
+          "entry_price": 15.31,
+          "current_price": 15.31,
+          "highest_price": 15.31,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600962",
+          "name": "国投电子",
+          "shares": 100,
+          "entry_price": 20.94,
+          "current_price": 20.94,
+          "highest_price": 20.94,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002368",
+          "name": "太极股份",
+          "shares": 100,
+          "entry_price": 13.04,
+          "current_price": 13.04,
+          "highest_price": 13.04,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        }
+      ]
     }
   ]
 }
