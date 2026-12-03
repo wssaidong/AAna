@@ -7942,90 +7942,119 @@
       "reason": "AAna v2.4 尾盘评分 93",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "code": "000678",
+      "name": "襄阳轴承",
+      "action": "sell",
+      "price": 20.36,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 21.0,
+      "pnl_pct": 1.04
+    },
+    {
+      "date": "2026-12-03",
+      "code": "603629",
+      "name": "利通电子",
+      "action": "sell",
+      "price": 71.31,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -53.0,
+      "pnl_pct": -0.74
+    },
+    {
+      "date": "2026-12-03",
+      "code": "002843",
+      "name": "泰嘉股份",
+      "action": "sell",
+      "price": 16.4,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -53.0,
+      "pnl_pct": -3.13
+    },
+    {
+      "date": "2026-12-03",
+      "code": "603118",
+      "name": "共进股份",
+      "action": "sell",
+      "price": 14.9,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -10.0,
+      "pnl_pct": -0.67
+    },
+    {
+      "date": "2026-12-03",
+      "code": "002990",
+      "name": "盛视科技",
+      "action": "sell",
+      "price": 35.95,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -20.0,
+      "pnl_pct": -0.55
+    },
+    {
+      "date": "2026-12-03",
+      "code": "002536",
+      "name": "飞龙股份",
+      "action": "sell",
+      "price": 29.78,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 14.0,
+      "pnl_pct": 0.47
+    },
+    {
+      "date": "2026-12-03",
+      "code": "600869",
+      "name": "远东股份",
+      "action": "sell",
+      "price": 13.5,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -17.0,
+      "pnl_pct": -1.24
+    },
+    {
+      "date": "2026-12-03",
+      "code": "600105",
+      "name": "永鼎股份",
+      "action": "sell",
+      "price": 23.94,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -6.0,
+      "pnl_pct": -0.25
+    },
+    {
+      "date": "2026-12-03",
+      "code": "600172",
+      "name": "黄河旋风",
+      "action": "sell",
+      "price": 10.46,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -16.0,
+      "pnl_pct": -1.51
+    },
+    {
+      "date": "2026-12-03",
+      "code": "002837",
+      "name": "英维克",
+      "action": "sell",
+      "price": 38.88,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -20.0,
+      "pnl_pct": -0.51
     }
   ],
-  "positions": {
-    "000678": {
-      "date": "2026-12-02",
-      "name": "襄阳轴承",
-      "shares": 100,
-      "entry_price": 20.15,
-      "highest_price": 20.15,
-      "entry_date": "2026-12-02"
-    },
-    "603629": {
-      "date": "2026-12-02",
-      "name": "利通电子",
-      "shares": 100,
-      "entry_price": 71.84,
-      "highest_price": 71.84,
-      "entry_date": "2026-12-02"
-    },
-    "002843": {
-      "date": "2026-12-02",
-      "name": "泰嘉股份",
-      "shares": 100,
-      "entry_price": 16.93,
-      "highest_price": 16.93,
-      "entry_date": "2026-12-02"
-    },
-    "603118": {
-      "date": "2026-12-02",
-      "name": "共进股份",
-      "shares": 100,
-      "entry_price": 15.0,
-      "highest_price": 15.0,
-      "entry_date": "2026-12-02"
-    },
-    "002990": {
-      "date": "2026-12-02",
-      "name": "盛视科技",
-      "shares": 100,
-      "entry_price": 36.15,
-      "highest_price": 36.15,
-      "entry_date": "2026-12-02"
-    },
-    "002536": {
-      "date": "2026-12-02",
-      "name": "飞龙股份",
-      "shares": 100,
-      "entry_price": 29.64,
-      "highest_price": 29.64,
-      "entry_date": "2026-12-02"
-    },
-    "600869": {
-      "date": "2026-12-02",
-      "name": "远东股份",
-      "shares": 100,
-      "entry_price": 13.67,
-      "highest_price": 13.67,
-      "entry_date": "2026-12-02"
-    },
-    "600105": {
-      "date": "2026-12-02",
-      "name": "永鼎股份",
-      "shares": 100,
-      "entry_price": 24.0,
-      "highest_price": 24.01,
-      "entry_date": "2026-12-02"
-    },
-    "600172": {
-      "date": "2026-12-02",
-      "name": "黄河旋风",
-      "shares": 100,
-      "entry_price": 10.62,
-      "highest_price": 10.62,
-      "entry_date": "2026-12-02"
-    },
-    "002837": {
-      "date": "2026-12-02",
-      "name": "英维克",
-      "shares": 100,
-      "entry_price": 39.08,
-      "highest_price": 39.12,
-      "entry_date": "2026-12-02"
-    }
-  },
+  "positions": {},
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -9985,6 +10014,17 @@
           "days_held": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "cash": 97406.0,
+      "position_value": 0.0,
+      "total_value": 97406.0,
+      "daily_pnl": -159.0,
+      "total_pnl": -2594.0,
+      "total_pnl_pct": -2.59,
+      "realized_pnl": -2594.0,
+      "positions": []
     }
   ]
 }
