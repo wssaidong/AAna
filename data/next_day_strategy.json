@@ -1,5 +1,5 @@
 {
-  "date_for": "2026-12-03",
+  "date_for": "2026-12-04",
   "score_threshold": 63,
   "hold_days": 1,
   "weak_sectors": [
@@ -21,10 +21,13 @@
   "position_base": 50,
   "watchlist": [],
   "cold_sectors": [
-    "机械设备",
-    "终端设备",
-    "计算机设备",
-    "磨具磨料"
+    "其他化学原料",
+    "其他建材",
+    "IT服务",
+    "金属新材料",
+    "棉纺",
+    "农产品加工",
+    "无机盐"
   ],
   "tuning_log": [
     {
@@ -56,17 +59,20 @@
       "weak_sectors_added": [],
       "watchlist": [],
       "cold_sectors": [
-        "机械设备",
-        "终端设备",
-        "计算机设备",
-        "磨具磨料"
+        "其他化学原料",
+        "其他建材",
+        "IT服务",
+        "金属新材料",
+        "棉纺",
+        "农产品加工",
+        "无机盐"
       ],
       "reasons": [
-        "E. 冷启动盲区: 5 只来自 4 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['机械设备', '终端设备', '计算机设备', '磨具磨料']"
+        "E. 冷启动盲区: 8 只来自 7 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['其他化学原料', '其他建材', 'IT服务', '金属新材料', '棉纺']"
       ]
     }
   ],
-  "generated_at": "2026-12-02T16:10:51",
+  "generated_at": "2026-12-03T16:10:52",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
