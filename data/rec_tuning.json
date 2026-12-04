@@ -16,10 +16,10 @@
     "电子系统组装",
     "保险"
   ],
-  "total_records": 552,
-  "overall_win_rate": 50.18115942028986,
+  "total_records": 563,
+  "overall_win_rate": 49.91119005328597,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-12-03T20:00:56.271416",
+  "generated_at": "2026-12-04T16:01:40.104680",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -31,20 +31,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 345,
-      "win_count": 186,
-      "win_rate": 53.91304347826087,
-      "avg_change": 1.030260869565218,
+      "count": 356,
+      "win_count": 190,
+      "win_rate": 53.37078651685393,
+      "avg_change": 0.9367134831460678,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 552,
-      "win_count": 277,
-      "win_rate": 50.18115942028986,
-      "avg_change": 0.4028442028985513
+      "count": 563,
+      "win_count": 281,
+      "win_rate": 49.91119005328597,
+      "avg_change": 0.35595026642984073
     }
   },
   "sector_stats": {
@@ -331,10 +331,10 @@
     "航空装备": {
       "sector": "航空装备",
       "sector_name": "",
-      "count": 5,
-      "win_count": 2,
-      "win_rate": 40.0,
-      "avg_change": -0.5060000000000001
+      "count": 6,
+      "win_count": 3,
+      "win_rate": 50.0,
+      "avg_change": -0.27333333333333343
     },
     "水泥制造": {
       "sector": "水泥制造",
@@ -531,18 +531,18 @@
     "仪器仪表": {
       "sector": "仪器仪表",
       "sector_name": "",
-      "count": 6,
+      "count": 7,
       "win_count": 6,
-      "win_rate": 100.0,
-      "avg_change": 7.32
+      "win_rate": 85.71428571428571,
+      "avg_change": 6.195714285714287
     },
     "移动互联网服务": {
       "sector": "移动互联网服务",
       "sector_name": "",
-      "count": 8,
-      "win_count": 4,
-      "win_rate": 50.0,
-      "avg_change": -0.2750000000000001
+      "count": 9,
+      "win_count": 5,
+      "win_rate": 55.55555555555556,
+      "avg_change": 0.2877777777777777
     },
     "软饮料": {
       "sector": "软饮料",
@@ -1003,10 +1003,10 @@
     "IT服务": {
       "sector": "IT服务",
       "sector_name": "",
-      "count": 1,
-      "win_count": 1,
-      "win_rate": 100.0,
-      "avg_change": 1.66
+      "count": 3,
+      "win_count": 2,
+      "win_rate": 66.66666666666666,
+      "avg_change": 2.5833333333333335
     },
     "房屋建设": {
       "sector": "房屋建设",
@@ -1019,10 +1019,10 @@
     "其他化学原料": {
       "sector": "其他化学原料",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 1,
-      "win_rate": 100.0,
-      "avg_change": 10.04
+      "win_rate": 50.0,
+      "avg_change": 0.02999999999999936
     },
     "自然景点": {
       "sector": "自然景点",
@@ -1207,6 +1207,46 @@
       "win_count": 0,
       "win_rate": 0.0,
       "avg_change": -0.38
+    },
+    "其他建材": {
+      "sector": "其他建材",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 1,
+      "win_rate": 100.0,
+      "avg_change": 3.58
+    },
+    "金属新材料": {
+      "sector": "金属新材料",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -6.89
+    },
+    "棉纺": {
+      "sector": "棉纺",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -5.54
+    },
+    "农产品加工": {
+      "sector": "农产品加工",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -4.67
+    },
+    "无机盐": {
+      "sector": "无机盐",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -9.69
     }
   }
 }

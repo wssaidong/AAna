@@ -1,6 +1,6 @@
 {
-  "date_for": "2026-12-04",
-  "score_threshold": 63,
+  "date_for": "2026-12-05",
+  "score_threshold": 60,
   "hold_days": 1,
   "weak_sectors": [
     "semi",
@@ -17,18 +17,10 @@
     "造纸",
     "铅锌"
   ],
-  "position_final": 45,
+  "position_final": 50,
   "position_base": 50,
   "watchlist": [],
-  "cold_sectors": [
-    "其他化学原料",
-    "其他建材",
-    "IT服务",
-    "金属新材料",
-    "棉纺",
-    "农产品加工",
-    "无机盐"
-  ],
+  "cold_sectors": [],
   "tuning_log": [
     {
       "source": "rec_tuning",
@@ -54,25 +46,15 @@
     {
       "source": "daily_root_cause",
       "action": "applied",
-      "threshold_delta": 3,
-      "position_delta": -5,
+      "threshold_delta": 0,
+      "position_delta": 0,
       "weak_sectors_added": [],
       "watchlist": [],
-      "cold_sectors": [
-        "其他化学原料",
-        "其他建材",
-        "IT服务",
-        "金属新材料",
-        "棉纺",
-        "农产品加工",
-        "无机盐"
-      ],
-      "reasons": [
-        "E. 冷启动盲区: 8 只来自 7 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['其他化学原料', '其他建材', 'IT服务', '金属新材料', '棉纺']"
-      ]
+      "cold_sectors": [],
+      "reasons": []
     }
   ],
-  "generated_at": "2026-12-03T16:10:52",
+  "generated_at": "2026-12-04T16:10:53",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
