@@ -4,12 +4,6 @@
       "name": "三安光电",
       "records": [
         {
-          "date": "2026-07-01",
-          "change": 0.38,
-          "hit": false,
-          "sector": "semi"
-        },
-        {
           "date": "2026-07-03",
           "change": -0.05,
           "hit": false,
@@ -182,6 +176,12 @@
           "change": 0.12,
           "hit": false,
           "sector": "semi"
+        },
+        {
+          "date": "2026-12-04",
+          "change": -5.52,
+          "hit": false,
+          "sector": "semi"
         }
       ],
       "consecutive_bad": 0
@@ -189,12 +189,6 @@
     "002049": {
       "name": "紫光国微",
       "records": [
-        {
-          "date": "2026-07-15",
-          "change": -0.17,
-          "hit": false,
-          "sector": "semi"
-        },
         {
           "date": "2026-07-17",
           "change": 0.14,
@@ -368,6 +362,12 @@
           "change": 4.59,
           "hit": true,
           "sector": "semi"
+        },
+        {
+          "date": "2026-12-04",
+          "change": -0.63,
+          "hit": false,
+          "sector": "semi"
         }
       ],
       "consecutive_bad": 0
@@ -375,12 +375,6 @@
     "600584": {
       "name": "长电科技",
       "records": [
-        {
-          "date": "2026-07-01",
-          "change": -1.85,
-          "hit": false,
-          "sector": "semi"
-        },
         {
           "date": "2026-07-03",
           "change": 2.76,
@@ -554,6 +548,12 @@
           "change": -2.28,
           "hit": false,
           "sector": "semi"
+        },
+        {
+          "date": "2026-12-04",
+          "change": -3.94,
+          "hit": false,
+          "sector": "semi"
         }
       ],
       "consecutive_bad": 3
@@ -561,12 +561,6 @@
     "603667": {
       "name": "五洲新春",
       "records": [
-        {
-          "date": "2026-07-13",
-          "change": 2.67,
-          "hit": true,
-          "sector": "robot"
-        },
         {
           "date": "2026-07-16",
           "change": 2.19,
@@ -740,6 +734,12 @@
           "change": 1.91,
           "hit": false,
           "sector": "robot"
+        },
+        {
+          "date": "2026-12-04",
+          "change": -4.47,
+          "hit": false,
+          "sector": "robot"
         }
       ],
       "consecutive_bad": 0
@@ -777,12 +777,6 @@
     "002836": {
       "name": "新宏泽",
       "records": [
-        {
-          "date": "2026-07-13",
-          "change": 0.11,
-          "hit": false,
-          "sector": "robot"
-        },
         {
           "date": "2026-07-16",
           "change": 1.41,
@@ -956,6 +950,12 @@
           "change": 0.48,
           "hit": true,
           "sector": "robot"
+        },
+        {
+          "date": "2026-12-04",
+          "change": -5.53,
+          "hit": false,
+          "sector": "robot"
         }
       ],
       "consecutive_bad": 0
@@ -993,12 +993,6 @@
     "002230": {
       "name": "科大讯飞",
       "records": [
-        {
-          "date": "2026-07-29",
-          "change": 0.23,
-          "hit": false,
-          "sector": "ai_chip"
-        },
         {
           "date": "2026-07-30",
           "change": 0.68,
@@ -1172,6 +1166,12 @@
           "change": 0.71,
           "hit": false,
           "sector": "ai_chip"
+        },
+        {
+          "date": "2026-12-04",
+          "change": -1.11,
+          "hit": false,
+          "sector": "robot"
         }
       ],
       "consecutive_bad": 0
@@ -1648,12 +1648,6 @@
       "name": "海康威视",
       "records": [
         {
-          "date": "2026-07-28",
-          "change": 1.18,
-          "hit": false,
-          "sector": "ai_chip"
-        },
-        {
           "date": "2026-07-29",
           "change": -0.88,
           "hit": false,
@@ -1826,6 +1820,12 @@
           "change": -0.32,
           "hit": true,
           "sector": "ai_app"
+        },
+        {
+          "date": "2026-12-04",
+          "change": 0.21,
+          "hit": true,
+          "sector": "ai_app"
         }
       ],
       "consecutive_bad": 0
@@ -1833,12 +1833,6 @@
     "600570": {
       "name": "恒生电子",
       "records": [
-        {
-          "date": "2026-06-25",
-          "change": 0.85,
-          "hit": false,
-          "sector": "ai_app"
-        },
         {
           "date": "2026-06-26",
           "change": 0.58,
@@ -2011,6 +2005,12 @@
           "date": "2026-12-03",
           "change": 1.84,
           "hit": true,
+          "sector": "ai_app"
+        },
+        {
+          "date": "2026-12-04",
+          "change": 5.14,
+          "hit": false,
           "sector": "ai_app"
         }
       ],
@@ -2580,11 +2580,6 @@
       "name": "半导体设备",
       "records": [
         {
-          "date": "2026-07-01",
-          "avg_change": -0.5833333333333334,
-          "hit_rate": 33.33333333333333
-        },
-        {
           "date": "2026-07-03",
           "avg_change": 0.9033333333333333,
           "hit_rate": 33.33333333333333
@@ -2728,6 +2723,11 @@
           "date": "2026-12-03",
           "avg_change": 0.81,
           "hit_rate": 33.33333333333333
+        },
+        {
+          "date": "2026-12-04",
+          "avg_change": -3.3633333333333333,
+          "hit_rate": 0.0
         }
       ]
     },
@@ -2890,11 +2890,6 @@
       "name": "人形机器人",
       "records": [
         {
-          "date": "2026-07-13",
-          "avg_change": 0.495,
-          "hit_rate": 50.0
-        },
-        {
           "date": "2026-07-16",
           "avg_change": 1.5324999999999998,
           "hit_rate": 25.0
@@ -3038,17 +3033,17 @@
           "date": "2026-12-02",
           "avg_change": 0.8225,
           "hit_rate": 50.0
+        },
+        {
+          "date": "2026-12-04",
+          "avg_change": -3.703333333333333,
+          "hit_rate": 0.0
         }
       ]
     },
     "ai_app": {
       "name": "AI应用",
       "records": [
-        {
-          "date": "2026-06-25",
-          "avg_change": 0.615,
-          "hit_rate": 0.0
-        },
         {
           "date": "2026-06-26",
           "avg_change": 0.31999999999999995,
@@ -3193,6 +3188,11 @@
           "date": "2026-12-03",
           "avg_change": 0.76,
           "hit_rate": 100.0
+        },
+        {
+          "date": "2026-12-04",
+          "avg_change": 2.675,
+          "hit_rate": 50.0
         }
       ]
     },
@@ -3364,6 +3364,7 @@
     "2026-11-30",
     "2026-12-01",
     "2026-12-02",
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-04"
   ]
 }
