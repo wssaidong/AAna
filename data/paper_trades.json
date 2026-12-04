@@ -8162,90 +8162,119 @@
       "reason": "AAna v2.4 尾盘评分 93",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-04",
+      "code": "002179",
+      "name": "中航光电",
+      "action": "sell",
+      "price": 36.05,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 21.0,
+      "pnl_pct": 0.59
+    },
+    {
+      "date": "2026-12-04",
+      "code": "603928",
+      "name": "兴业股份",
+      "action": "sell",
+      "price": 13.01,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -11.0,
+      "pnl_pct": -0.84
+    },
+    {
+      "date": "2026-12-04",
+      "code": "605318",
+      "name": "法狮龙",
+      "action": "sell",
+      "price": 89.82,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -61.0,
+      "pnl_pct": -0.67
+    },
+    {
+      "date": "2026-12-04",
+      "code": "600410",
+      "name": "华胜天成",
+      "action": "sell",
+      "price": 25.52,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 40.0,
+      "pnl_pct": 1.59
+    },
+    {
+      "date": "2026-12-04",
+      "code": "002261",
+      "name": "拓维信息",
+      "action": "sell",
+      "price": 30.46,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -17.0,
+      "pnl_pct": -0.56
+    },
+    {
+      "date": "2026-12-04",
+      "code": "000962",
+      "name": "东方钽业",
+      "action": "sell",
+      "price": 37.98,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 43.0,
+      "pnl_pct": 1.15
+    },
+    {
+      "date": "2026-12-04",
+      "code": "002819",
+      "name": "东方中科",
+      "action": "sell",
+      "price": 20.14,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 32.0,
+      "pnl_pct": 1.61
+    },
+    {
+      "date": "2026-12-04",
+      "code": "605189",
+      "name": "富春染织",
+      "action": "sell",
+      "price": 15.35,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 4.0,
+      "pnl_pct": 0.26
+    },
+    {
+      "date": "2026-12-04",
+      "code": "600962",
+      "name": "国投电子",
+      "action": "sell",
+      "price": 21.0,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 6.0,
+      "pnl_pct": 0.29
+    },
+    {
+      "date": "2026-12-04",
+      "code": "002368",
+      "name": "太极股份",
+      "action": "sell",
+      "price": 13.2,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 16.0,
+      "pnl_pct": 1.23
     }
   ],
-  "positions": {
-    "002179": {
-      "date": "2026-12-03",
-      "name": "中航光电",
-      "shares": 100,
-      "entry_price": 35.84,
-      "highest_price": 35.88,
-      "entry_date": "2026-12-03"
-    },
-    "603928": {
-      "date": "2026-12-03",
-      "name": "兴业股份",
-      "shares": 100,
-      "entry_price": 13.12,
-      "highest_price": 13.12,
-      "entry_date": "2026-12-03"
-    },
-    "605318": {
-      "date": "2026-12-03",
-      "name": "法狮龙",
-      "shares": 100,
-      "entry_price": 90.43,
-      "highest_price": 90.43,
-      "entry_date": "2026-12-03"
-    },
-    "600410": {
-      "date": "2026-12-03",
-      "name": "华胜天成",
-      "shares": 100,
-      "entry_price": 25.12,
-      "highest_price": 25.12,
-      "entry_date": "2026-12-03"
-    },
-    "002261": {
-      "date": "2026-12-03",
-      "name": "拓维信息",
-      "shares": 100,
-      "entry_price": 30.63,
-      "highest_price": 30.88,
-      "entry_date": "2026-12-03"
-    },
-    "000962": {
-      "date": "2026-12-03",
-      "name": "东方钽业",
-      "shares": 100,
-      "entry_price": 37.55,
-      "highest_price": 37.55,
-      "entry_date": "2026-12-03"
-    },
-    "002819": {
-      "date": "2026-12-03",
-      "name": "东方中科",
-      "shares": 100,
-      "entry_price": 19.82,
-      "highest_price": 19.82,
-      "entry_date": "2026-12-03"
-    },
-    "605189": {
-      "date": "2026-12-03",
-      "name": "富春染织",
-      "shares": 100,
-      "entry_price": 15.31,
-      "highest_price": 15.31,
-      "entry_date": "2026-12-03"
-    },
-    "600962": {
-      "date": "2026-12-03",
-      "name": "国投电子",
-      "shares": 100,
-      "entry_price": 20.94,
-      "highest_price": 20.94,
-      "entry_date": "2026-12-03"
-    },
-    "002368": {
-      "date": "2026-12-03",
-      "name": "太极股份",
-      "shares": 100,
-      "entry_price": 13.04,
-      "highest_price": 13.04,
-      "entry_date": "2026-12-03"
-    }
-  },
+  "positions": {},
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -10338,6 +10367,17 @@
           "days_held": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "cash": 97479.0,
+      "position_value": 0.0,
+      "total_value": 97479.0,
+      "daily_pnl": 56.0,
+      "total_pnl": -2521.0,
+      "total_pnl_pct": -2.52,
+      "realized_pnl": -2521.0,
+      "positions": []
     }
   ]
 }
