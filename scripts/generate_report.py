@@ -1782,8 +1782,8 @@ REC_TUNING = {
     "score_threshold": 60,
     "hold_days": 1,
     "weak_sectors": ['造纸', '铅锌', '化学制剂', 'semi', '印制电路板', '其他化学制品', '房地产开发', '其他家用轻工', '影视动漫', '装修装饰', '医疗器械', '电子系统组装', '保险'],
-    "overall_win_rate": 50.7,
-    "total_records": 542,
-    "generated_at": "2026-12-01T20:00:53.097062",
+    "overall_win_rate": 49.9,
+    "total_records": 563,
+    "generated_at": "2026-12-07T20:01:01.326802",
 }
 # === REC_OPTIMIZER_TUNING_END ===
