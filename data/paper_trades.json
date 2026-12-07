@@ -8272,9 +8272,200 @@
       "reason": "止损/止盈/到期",
       "pnl": 16.0,
       "pnl_pct": 1.23
+    },
+    {
+      "date": "2026-12-07",
+      "code": "002727",
+      "name": "一心堂",
+      "action": "buy",
+      "price": 13.94,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "code": "002708",
+      "name": "光洋股份",
+      "action": "buy",
+      "price": 27.05,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "code": "000338",
+      "name": "潍柴动力",
+      "action": "buy",
+      "price": 18.34,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "code": "603993",
+      "name": "洛阳钼业",
+      "action": "buy",
+      "price": 12.22,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "code": "002439",
+      "name": "启明星辰",
+      "action": "buy",
+      "price": 15.04,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "code": "000063",
+      "name": "中兴通讯",
+      "action": "buy",
+      "price": 26.9,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "code": "600031",
+      "name": "三一重工",
+      "action": "buy",
+      "price": 18.42,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "code": "600362",
+      "name": "江西铜业",
+      "action": "buy",
+      "price": 28.88,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "code": "600900",
+      "name": "长江电力",
+      "action": "buy",
+      "price": 31.06,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "code": "600206",
+      "name": "有研新材",
+      "action": "buy",
+      "price": 41.59,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "002727": {
+      "date": "2026-12-07",
+      "name": "一心堂",
+      "shares": 100,
+      "entry_price": 13.94,
+      "highest_price": 13.94,
+      "entry_date": "2026-12-07"
+    },
+    "002708": {
+      "date": "2026-12-07",
+      "name": "光洋股份",
+      "shares": 100,
+      "entry_price": 27.05,
+      "highest_price": 27.05,
+      "entry_date": "2026-12-07"
+    },
+    "000338": {
+      "date": "2026-12-07",
+      "name": "潍柴动力",
+      "shares": 100,
+      "entry_price": 18.34,
+      "highest_price": 18.34,
+      "entry_date": "2026-12-07"
+    },
+    "603993": {
+      "date": "2026-12-07",
+      "name": "洛阳钼业",
+      "shares": 100,
+      "entry_price": 12.22,
+      "highest_price": 12.22,
+      "entry_date": "2026-12-07"
+    },
+    "002439": {
+      "date": "2026-12-07",
+      "name": "启明星辰",
+      "shares": 100,
+      "entry_price": 15.04,
+      "highest_price": 15.04,
+      "entry_date": "2026-12-07"
+    },
+    "000063": {
+      "date": "2026-12-07",
+      "name": "中兴通讯",
+      "shares": 100,
+      "entry_price": 26.9,
+      "highest_price": 26.9,
+      "entry_date": "2026-12-07"
+    },
+    "600031": {
+      "date": "2026-12-07",
+      "name": "三一重工",
+      "shares": 100,
+      "entry_price": 18.42,
+      "highest_price": 18.42,
+      "entry_date": "2026-12-07"
+    },
+    "600362": {
+      "date": "2026-12-07",
+      "name": "江西铜业",
+      "shares": 100,
+      "entry_price": 28.88,
+      "highest_price": 28.88,
+      "entry_date": "2026-12-07"
+    },
+    "600900": {
+      "date": "2026-12-07",
+      "name": "长江电力",
+      "shares": 100,
+      "entry_price": 31.06,
+      "highest_price": 31.06,
+      "entry_date": "2026-12-07"
+    },
+    "600206": {
+      "date": "2026-12-07",
+      "name": "有研新材",
+      "shares": 100,
+      "entry_price": 41.59,
+      "highest_price": 41.59,
+      "entry_date": "2026-12-07"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -10400,6 +10591,128 @@
       "total_pnl_pct": -2.52,
       "realized_pnl": -2521.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-07",
+      "cash": 74135.0,
+      "position_value": 23343.0,
+      "total_value": 97478.0,
+      "daily_pnl": -1.0,
+      "total_pnl": -2522.0,
+      "total_pnl_pct": -2.52,
+      "realized_pnl": -2521.0,
+      "positions": [
+        {
+          "code": "002727",
+          "name": "一心堂",
+          "shares": 100,
+          "entry_price": 13.94,
+          "current_price": 13.94,
+          "highest_price": 13.94,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002708",
+          "name": "光洋股份",
+          "shares": 100,
+          "entry_price": 27.05,
+          "current_price": 27.05,
+          "highest_price": 27.05,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "000338",
+          "name": "潍柴动力",
+          "shares": 100,
+          "entry_price": 18.34,
+          "current_price": 18.34,
+          "highest_price": 18.34,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603993",
+          "name": "洛阳钼业",
+          "shares": 100,
+          "entry_price": 12.22,
+          "current_price": 12.21,
+          "highest_price": 12.22,
+          "unreal_pnl": -1.0,
+          "unreal_pct": -0.08,
+          "days_held": 0
+        },
+        {
+          "code": "002439",
+          "name": "启明星辰",
+          "shares": 100,
+          "entry_price": 15.04,
+          "current_price": 15.04,
+          "highest_price": 15.04,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "000063",
+          "name": "中兴通讯",
+          "shares": 100,
+          "entry_price": 26.9,
+          "current_price": 26.9,
+          "highest_price": 26.9,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600031",
+          "name": "三一重工",
+          "shares": 100,
+          "entry_price": 18.42,
+          "current_price": 18.42,
+          "highest_price": 18.42,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600362",
+          "name": "江西铜业",
+          "shares": 100,
+          "entry_price": 28.88,
+          "current_price": 28.88,
+          "highest_price": 28.88,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600900",
+          "name": "长江电力",
+          "shares": 100,
+          "entry_price": 31.06,
+          "current_price": 31.06,
+          "highest_price": 31.06,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600206",
+          "name": "有研新材",
+          "shares": 100,
+          "entry_price": 41.59,
+          "current_price": 41.59,
+          "highest_price": 41.59,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        }
+      ]
     }
   ]
 }
