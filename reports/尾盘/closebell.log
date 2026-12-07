@@ -7376,3 +7376,99 @@ AttributeError: 'list' object has no attribute 'get'
 [2026-12-06 14:45:08] [daily_v24_recommend] ✅ 飞书推送成功
 [2026-12-07 14:45:00] [daily_v24_recommend] ============================================================
 [2026-12-07 14:45:00] [daily_v24_recommend] AAna v2.4 尾盘推荐启动 (dry_run=False)
+[情绪] 腾讯指数源失败: HTTPSConnectionPool(host='qt.gtimg.cn', port=443): Read timed out. (read timeout=8)
+[情绪] 东财指数源失败: HTTPSConnectionPool(host='push2.eastmoney.com', port=443): Read timed out. (read timeout=8)
+[情绪] ❌ 指数数据双源 fallback
+[情绪] 未知 | 涨停0 跌停0 | 建议仓位50%
+[2026-12-07 14:45:18] [daily_v24_recommend] ✅ 守卫通过: 情绪=未知/仓位=50%
+[2026-12-07 14:45:18] [daily_v24_recommend] [1/4] 调用 aana_afternoon_screen.screen_afternoon_stocks()...
+[strategy_policy] source=rec_tuning threshold=60 top_n=10 hold=1d blacklist=[semi,保险,其他化学制品,其他家用轻工,化学制剂,医疗器械,印制电路板,影视动漫,房地产开发,电子系统组装,装修装饰,造纸,铅锌] tuning_age=2.8d
+  [strategy_policy] 阈值 65→60 (next_day_strategy, 含昨日根因调参)
+  [strategy_policy] 板块黑名单 13 个: semi,保险,其他化学制品,其他家用轻工,化学制剂,医疗器械,印制电路板,影视动漫,房地产开发,电子系统组装,装修装饰,造纸,铅锌 (生产者判定 13 个 + 自动发现 0 个, 自动发现门槛 n≥10 且胜率<35%)
+  [next_day_strategy] 加载 weak_sectors: ['semi', '保险', '其他化学制品', '其他家用轻工', '化学制剂'] (+8 more)
+[AAna 尾盘] 14:45:18 开始尾盘选股...
+[Eastmoney] 报告 Top10: []
+[Eastmoney] 报告不存在: /Users/cai/code/AAna/reports/2026-12-06-选股报告.md
+[Sina] Page 4 failed: HTTPConnectionPool(host='vip.stock.finance.sina.com.cn', port=80): Read timed out. (read timeout=8)
+[Source] sina OK (120 只, 15.0s)
+  [源3b] 涨幅榜 sina 主板合格仅 17 只 → 触发主板全量扫描
+[Eastmoney主板扫描] Page 1 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 7 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 8 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 9 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 10 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 11 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 20 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 21 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 22 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 23 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 24 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 35 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 36 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 37 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 38 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[Eastmoney主板扫描] Page 39 failed after 3 tries: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  [源3b] 东财主板扫描 2238 只 → 区间过滤 1066 只, 新增 1066 只
+  [源3b] 候选池截断至 60 只 (composite_score 倒序)
+  [源3] 全市场涨幅榜 (sina, 原始120→过滤60): 新增 60 只
+[AAna 尾盘] 候选股票总数: 60 只
+[K线] 603883 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000729 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002727 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603001 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002086 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002142 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002639 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600690 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600410 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 601086 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000792 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000933 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 601601 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600989 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600160 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002714 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600030 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 601088 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 601166 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002708 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600418 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000338 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000960 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000001 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 601009 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002241 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 601939 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002156 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600259 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603799 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[AAna 尾盘] 已记录 10 条推荐到 rec_feedback.csv (优化 #3)
+[AAna 尾盘] 筛选后候选: 53 只 (板块黑名单拦截 3 只)
+[2026-12-07 14:48:58] [daily_v24_recommend]   找到 10 只推荐
+[2026-12-07 14:48:58] [daily_v24_recommend]     002727 一心堂 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend]     002708 光洋股份 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend]     000338 潍柴动力 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend]     603993 洛阳钼业 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend]     002439 启明星辰 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend]     000063 中兴通讯 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend]     600031 三一重工 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend]     600362 江西铜业 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend]     600900 长江电力 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend]     600206 有研新材 score=100
+[2026-12-07 14:48:58] [daily_v24_recommend] [2/4] 调用 paper_trading.record_buy() 建仓...
+[2026-12-07 14:48:58] [daily_v24_recommend]     建仓 002727 一心堂 @13.94 100股
+[2026-12-07 14:48:58] [daily_v24_recommend]     建仓 002708 光洋股份 @27.05 100股
+[2026-12-07 14:48:58] [daily_v24_recommend]     建仓 000338 潍柴动力 @18.34 100股
+[2026-12-07 14:48:58] [daily_v24_recommend]     建仓 603993 洛阳钼业 @12.22 100股
+[2026-12-07 14:48:59] [daily_v24_recommend]     建仓 002439 启明星辰 @15.04 100股
+[2026-12-07 14:48:59] [daily_v24_recommend]     建仓 000063 中兴通讯 @26.9 100股
+[2026-12-07 14:48:59] [daily_v24_recommend]     建仓 600031 三一重工 @18.42 100股
+[2026-12-07 14:48:59] [daily_v24_recommend]     建仓 600362 江西铜业 @28.88 100股
+[2026-12-07 14:48:59] [daily_v24_recommend]     建仓 600900 长江电力 @31.06 100股
+[2026-12-07 14:48:59] [daily_v24_recommend]     建仓 600206 有研新材 @41.59 100股
+[2026-12-07 14:48:59] [daily_v24_recommend] [3/4] 生成 Markdown 报告...
+[2026-12-07 14:48:59] [daily_v24_recommend]   报告已存: /Users/cai/code/AAna/reports/2026-12-07-v24-尾盘推荐.md
+[2026-12-07 14:48:59] [daily_v24_recommend] [4/4] 推送飞书...
+[2026-12-07 14:49:02] [daily_v24_recommend] ✅ 飞书推送成功
+[2026-12-07 14:49:02] [daily_v24_recommend] ✅ 完成
+[2026-12-07 14:49:02] [daily_v24_recommend] ============================================================
