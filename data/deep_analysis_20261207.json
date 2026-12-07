@@ -1,0 +1,442 @@
+{
+ "date": "2026-12-07",
+ "base_date": "2026-12-04",
+ "report": "/Users/cai/code/AAna/reports/2026-12-07-选股报告.md",
+ "report_note": "12-07 周一盘前版 (08:03:34, 涨跌幅=昨收=12-04 收盘口径), Top10 空表 = 冰点短路 (设计内)",
+ "report_size": 5414,
+ "report_mtime": "2026-12-07T08:05:25",
+ "report_top10": 0,
+ "report_empty_reason": "12-04 大跌日情绪 20 冰点 / 仓位 10% / 停止交易 → 冰点短路 (设计内)",
+ "working_pool_source": "/Users/cai/code/AAna/data/deep_analysis_20261204.json",
+ "trading_day": true,
+ "session": "premarket_monday",
+ "generated": "2026-12-07T08:35:24",
+ "run_id": "01a24de8-b0a9-7380-88f3-119dafc86707",
+ "trading_legs": {
+  "weekday": "周一",
+  "report_today": true,
+  "briefing_today": true,
+  "last_trading_day": "2026-12-04"
+ },
+ "trading_legs_ok": true,
+ "briefing_check": {
+  "brief": "/Users/cai/code/AAna/reports/2026-12-07/盘前/2026-12-07_0830_早盘简报.md",
+  "exists": true,
+  "sh_price_claimed": 3618.69,
+  "sh_change_claimed": "-1.24%",
+  "verdict": "简报上证 3618.69 -1.24% = 腾讯收盘快照真值, 无代码碰撞异常"
+ },
+ "frozen_base": {
+  "idx_close_pct": {
+   "sh000001": -1.24,
+   "sz399001": -3.03,
+   "sz399006": -4.48,
+   "sh000688": -1.6
+  },
+  "four_avg": -2.59,
+  "sh_close_pct": -1.24,
+  "mk_avg_all": -2.52,
+  "sentiment_snap": {
+   "score": 20,
+   "label": "冰点",
+   "position": 0.1,
+   "zt_count": 39,
+   "dt_count": 4,
+   "trade_advice": "停止交易"
+  },
+  "sh_close_point": 3618.69,
+  "live_check_sh": {
+   "price": 3618.69,
+   "chg_pct": -1.24,
+   "consistent": true
+  }
+ },
+ "pool_am_1204_review3": {
+  "source": "data/deep_analysis_20261204.json 早盘深度池 ×5 (12-04 08:30)",
+  "judged_on": "2026-12-04",
+  "review_type": "三次冻结复核 (盘前无新行情; 对照 12-05/12-06 冻结复核, 零漂移核验)",
+  "zero_drift": true,
+  "stats": {
+   "mean_chg": -0.56,
+   "n_pos": 2,
+   "n_beat_four": 2,
+   "n_beat_sh": 2,
+   "n_beat_mkt": 2,
+   "alpha_vs_sh": 0.68,
+   "alpha_vs_four": 2.03,
+   "alpha_vs_mkt": 1.96
+  },
+  "results": [
+   {
+    "code": "002414",
+    "name": "高德红外",
+    "deep": 80.2,
+    "rating": "买入",
+    "rank": 1,
+    "stop": 10.84,
+    "target": 11.74,
+    "sector": "其他电子",
+    "sector_wr": "80.0% (4/5)",
+    "expect_chg": -4.03,
+    "note": "Top1 · 20261204ZZ gid=2206 建仓腿",
+    "close": 10.73,
+    "chg_pct": -4.03,
+    "ts": "20261204161433",
+    "drift": false,
+    "sat_drift": false,
+    "law_pass_base": false,
+    "stop_broken": true,
+    "pos": false,
+    "beat_four": false,
+    "beat_sh": false,
+    "beat_mkt": false
+   },
+   {
+    "code": "002026",
+    "name": "山东威达",
+    "deep": 75.4,
+    "rating": "买入",
+    "rank": 2,
+    "stop": 14.18,
+    "target": null,
+    "sector": "机械基础件",
+    "sector_wr": "85.7% (6/7)",
+    "expect_chg": 9.99,
+    "note": "除守卫外唯一铁律形式达标者 (12-04 涨停), 守卫冰点拦截",
+    "close": 16.08,
+    "chg_pct": 9.99,
+    "ts": "20261204161500",
+    "drift": false,
+    "sat_drift": false,
+    "law_pass_base": true,
+    "stop_broken": false,
+    "pos": true,
+    "beat_four": true,
+    "beat_sh": true,
+    "beat_mkt": true
+   },
+   {
+    "code": "603109",
+    "name": "神驰机电",
+    "deep": 67.2,
+    "rating": "增持",
+    "rank": 3,
+    "stop": 16.74,
+    "target": null,
+    "sector": "汽车零部件",
+    "sector_wr": "73.2% (30/41)",
+    "expect_chg": -8.29,
+    "note": "12-04 全池最弱 -8.29, 负盈利不过线",
+    "close": 15.83,
+    "chg_pct": -8.29,
+    "ts": "20261204161433",
+    "drift": false,
+    "sat_drift": false,
+    "law_pass_base": false,
+    "stop_broken": true,
+    "pos": false,
+    "beat_four": false,
+    "beat_sh": false,
+    "beat_mkt": false
+   },
+   {
+    "code": "605378",
+    "name": "野马电池",
+    "deep": 51.7,
+    "rating": "中性",
+    "rank": 4,
+    "stop": 16.18,
+    "target": null,
+    "sector": "储能设备",
+    "sector_wr": "50.0% (1/2)",
+    "expect_chg": -5.28,
+    "note": "评级不过线 + 负盈利 + 破止损",
+    "close": 15.8,
+    "chg_pct": -5.28,
+    "ts": "20261204161458",
+    "drift": false,
+    "sat_drift": false,
+    "law_pass_base": false,
+    "stop_broken": true,
+    "pos": false,
+    "beat_four": false,
+    "beat_sh": false,
+    "beat_mkt": false
+   },
+   {
+    "code": "000409",
+    "name": "云鼎科技",
+    "deep": 44.4,
+    "rating": "减持",
+    "rank": 5,
+    "stop": 9.7,
+    "target": null,
+    "sector": "综合",
+    "sector_wr": "100.0% (2/2)",
+    "expect_chg": 4.8,
+    "note": "胜出腿全过但评级 44.4 减持不过线",
+    "close": 10.48,
+    "chg_pct": 4.8,
+    "ts": "20261204161430",
+    "drift": false,
+    "sat_drift": false,
+    "law_pass_base": true,
+    "stop_broken": false,
+    "pos": true,
+    "beat_four": true,
+    "beat_sh": true,
+    "beat_mkt": true
+   }
+  ]
+ },
+ "guard": {
+  "snap": {
+   "is_ice_point": true,
+   "sentiment_label": "冰点",
+   "sentiment_score": 20,
+   "position_ratio": 0.1,
+   "data_source_fallback": false,
+   "reason": "情绪=冰点/仓位=10%"
+  },
+  "live": {
+   "score": 20,
+   "label": "冰点",
+   "is_ice_point": true,
+   "data_source_fallback": false
+  },
+  "guard_pass": false
+ },
+ "sector_winrates_readonly": {
+  "generated": "2026-12-04",
+  "overall": 49.91119005328597,
+  "total_records": 563,
+  "sectors": 150,
+  "rows": [
+   {
+    "code": "002414",
+    "sector": "其他电子",
+    "win_rate": "80.0% (4/5)",
+    "consistent_with_pool_record": true
+   },
+   {
+    "code": "002026",
+    "sector": "机械基础件",
+    "win_rate": "85.7% (6/7)",
+    "consistent_with_pool_record": true
+   },
+   {
+    "code": "603109",
+    "sector": "汽车零部件",
+    "win_rate": "73.2% (30/41)",
+    "consistent_with_pool_record": true
+   },
+   {
+    "code": "605378",
+    "sector": "储能设备",
+    "win_rate": "50.0% (1/2)",
+    "consistent_with_pool_record": true
+   },
+   {
+    "code": "000409",
+    "sector": "综合",
+    "win_rate": "100.0% (2/2)",
+    "consistent_with_pool_record": true
+   }
+  ]
+ },
+ "top1_verdict": {
+  "code": "002414",
+  "name": "高德红外",
+  "group": "20261204ZZ (gid=2206)",
+  "deep_1204": 80.2,
+  "rating_1204": "买入",
+  "close_1204": 10.73,
+  "chg_pct_1204": -4.03,
+  "law_legs": {
+   "positive_profit": false,
+   "beat_four": false,
+   "beat_sh": false,
+   "beat_mkt_avg": false
+  },
+  "verdict": "铁律未达标 (维持 12-05/12-06 判决): 当日未胜出 (vs 四均/上证/大盘均 三腿全败) + 负盈利 — 深度 Top1 次日大跌日高位回吐, 评分与实盘背离已由当日成绩证伪",
+  "law_pass": false,
+  "top1_law_verdict": "fail_1204",
+  "stop_1204": 10.84,
+  "stop_broken": true,
+  "stop_action": "破位即出, 卖出腿归 daily_v24_sell; 今日 09:30 开盘后以实时价执行观察"
+ },
+ "prev_group_tracking": {
+  "code": "600520",
+  "name": "三佳科技",
+  "group": "20261203ZZ (gid=2181)",
+  "close_1204": 23.3,
+  "chg_pct_1204": -4.15,
+  "stop": 24.5,
+  "stop_broken": true
+ },
+ "held_exposure": [
+  {
+   "code": "002414",
+   "name": "高德红外",
+   "channels": [
+    {
+     "group": "20261204ZZ",
+     "gid": 2206,
+     "leg": "12-04 早盘腿",
+     "stop": 10.84
+    }
+   ],
+   "close": 10.73,
+   "chg_pct": -4.03,
+   "stop_state": "破位 (10.84 已破, 收 10.73) → 开盘后 daily_v24_sell 执行观察"
+  },
+  {
+   "code": "600520",
+   "name": "三佳科技",
+   "channels": [
+    {
+     "group": "20261203ZZ",
+     "gid": 2181,
+     "leg": "12-03 早盘腿",
+     "stop": 24.5
+    }
+   ],
+   "close": 23.3,
+   "chg_pct": -4.15,
+   "stop_state": "破位 (24.5 已破, 收 23.30) → 开盘后 daily_v24_sell 执行观察"
+  }
+ ],
+ "form_ok_but_guard_blocked": [
+  "002026"
+ ],
+ "next_actions": "09:30 开盘后双腿破位执行观察 (daily_v24_sell 实时价); 盘中 closebell 情绪回暖 ≥60 为双闸观察窗, 本日官方结论 0 推荐不变",
+ "recommend": null,
+ "eligible_pool": [],
+ "results": [
+  {
+   "code": "002414",
+   "name": "高德红外",
+   "deep": 80.2,
+   "rating": "买入",
+   "rank": 1,
+   "stop": 10.84,
+   "target": 11.74,
+   "sector": "其他电子",
+   "sector_wr": "80.0% (4/5)",
+   "expect_chg": -4.03,
+   "note": "Top1 · 20261204ZZ gid=2206 建仓腿",
+   "close": 10.73,
+   "chg_pct": -4.03,
+   "ts": "20261204161433",
+   "drift": false,
+   "sat_drift": false,
+   "law_pass_base": false,
+   "stop_broken": true,
+   "pos": false,
+   "beat_four": false,
+   "beat_sh": false,
+   "beat_mkt": false
+  },
+  {
+   "code": "002026",
+   "name": "山东威达",
+   "deep": 75.4,
+   "rating": "买入",
+   "rank": 2,
+   "stop": 14.18,
+   "target": null,
+   "sector": "机械基础件",
+   "sector_wr": "85.7% (6/7)",
+   "expect_chg": 9.99,
+   "note": "除守卫外唯一铁律形式达标者 (12-04 涨停), 守卫冰点拦截",
+   "close": 16.08,
+   "chg_pct": 9.99,
+   "ts": "20261204161500",
+   "drift": false,
+   "sat_drift": false,
+   "law_pass_base": true,
+   "stop_broken": false,
+   "pos": true,
+   "beat_four": true,
+   "beat_sh": true,
+   "beat_mkt": true
+  },
+  {
+   "code": "603109",
+   "name": "神驰机电",
+   "deep": 67.2,
+   "rating": "增持",
+   "rank": 3,
+   "stop": 16.74,
+   "target": null,
+   "sector": "汽车零部件",
+   "sector_wr": "73.2% (30/41)",
+   "expect_chg": -8.29,
+   "note": "12-04 全池最弱 -8.29, 负盈利不过线",
+   "close": 15.83,
+   "chg_pct": -8.29,
+   "ts": "20261204161433",
+   "drift": false,
+   "sat_drift": false,
+   "law_pass_base": false,
+   "stop_broken": true,
+   "pos": false,
+   "beat_four": false,
+   "beat_sh": false,
+   "beat_mkt": false
+  },
+  {
+   "code": "605378",
+   "name": "野马电池",
+   "deep": 51.7,
+   "rating": "中性",
+   "rank": 4,
+   "stop": 16.18,
+   "target": null,
+   "sector": "储能设备",
+   "sector_wr": "50.0% (1/2)",
+   "expect_chg": -5.28,
+   "note": "评级不过线 + 负盈利 + 破止损",
+   "close": 15.8,
+   "chg_pct": -5.28,
+   "ts": "20261204161458",
+   "drift": false,
+   "sat_drift": false,
+   "law_pass_base": false,
+   "stop_broken": true,
+   "pos": false,
+   "beat_four": false,
+   "beat_sh": false,
+   "beat_mkt": false
+  },
+  {
+   "code": "000409",
+   "name": "云鼎科技",
+   "deep": 44.4,
+   "rating": "减持",
+   "rank": 5,
+   "stop": 9.7,
+   "target": null,
+   "sector": "综合",
+   "sector_wr": "100.0% (2/2)",
+   "expect_chg": 4.8,
+   "note": "胜出腿全过但评级 44.4 减持不过线",
+   "close": 10.48,
+   "chg_pct": 4.8,
+   "ts": "20261204161430",
+   "drift": false,
+   "sat_drift": false,
+   "law_pass_base": true,
+   "stop_broken": false,
+   "pos": true,
+   "beat_four": true,
+   "beat_sh": true,
+   "beat_mkt": true
+  }
+ ],
+ "eastmoney_sync": {
+  "action": "skip",
+  "reason": "0 推荐 (当日报告空表冰点短路 + 守卫拦截 + 无滚动 PM 池) → 不创建 20261207ZZ; 裸日期组链亦 0 标的不同步",
+  "groups_20261207_occupied": {}
+ }
+}
