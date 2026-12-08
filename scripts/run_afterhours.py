@@ -249,8 +249,23 @@ def filter_real_themes(counter, top_n=10):
             if t != "ST板块" and not is_pseudo_theme(t)][:top_n]
 
 
-def _ths_industry_page(session, page, url_tmpl, headers, retries=4):
+def _ths_industry_page(session, page, url_tmpl, headers, retries=4,
+                        headers_factory=None):
     """抓同花顺行业板块单页，带 WAF 重试。
+
+    ⚠️ **2026-11-30 新增（v1.46）**: `headers_factory` —— **每次重试都换一份
+    新的 v-cookie**。同花顺的 WAF 挡板是**按 cookie 判定**的：同一份 cookie
+    被挡后，后续重试拿到的是**同一张挡板页**，重试 4 次全部失败。
+    实测（2026-11-30）：固定 cookie 重试 → 6 次里 3 次整轮失败、
+    2 次只拿到第 1 页（50/90）；**每次重试换新 cookie** → 6/6 稳定拿到 90/90。
+
+    这个截断不是"少几个板块"的小事 —— 页面按涨跌幅**降序**排列，
+    只拿到第 1 页（涨幅前 50）意味着**整个跌幅榜缺失**：
+    2026-11-30 实测截断时"跌幅 Bottom5"显示为
+    医疗服务 **+2.65%** / 轨交设备 +2.67% / 医疗器械 +2.81% …—
+    **全是上涨的板块被标成"跌幅榜"**，而真正的跌幅榜
+    （公路铁路运输 -0.72% / 银行 -0.65%）在没抓到的第 2 页。
+    与 v1.28（东财涨幅/跌幅榜标签与内容相反）**同族**。
 
     ⚠️ 2026-11-04 实战: 同花顺对无 v-cookie 的请求会**间歇性**返回 WAF 挡板页
     (实测 http 无 cookie 只有 4/6 次成功)。挡板页仍含 `<tbody>` 与一行占位
@@ -266,12 +281,24 @@ def _ths_industry_page(session, page, url_tmpl, headers, retries=4):
       1. 带 v-cookie 请求（实测 6/6 稳定，挡板率 0）
       2. 逐页重试，挡板页（无 page_info / 无有效板块名）视为失败重试
       3. 校验完整性：总行数与 page_info 声明的分页规模一致才返回
+      4. ⚠️ 2026-11-30（v1.46）：重试时**换新 v-cookie**（headers_factory）——
+         挡板按 cookie 判定，同一份 cookie 重试仍是同一张挡板页
     """
     import time
 
     for attempt in range(retries):
         try:
-            r = session.get(url_tmpl.format(page=page), headers=headers, timeout=15)
+            # ⚠️ 2026-11-30（v1.46）: 每次重试换一份**新的** v-cookie。
+            # 同花顺挡板按 cookie 判定 —— 同一份 cookie 被挡后，重试拿到的
+            # 还是同一张挡板页，retries 次全废（实测固定 cookie 6 轮里
+            # 3 轮整轮失败、2 轮只拿到第 1 页 50/90；换新 cookie 后 6/6 拿全）。
+            _h = headers
+            if headers_factory is not None:
+                try:
+                    _h = headers_factory()
+                except Exception:
+                    _h = headers
+            r = session.get(url_tmpl.format(page=page), headers=_h, timeout=15)
             text = r.text
             # 挡板页判定：没有分页信息，或表格里没有真实板块名
             if 'class="page_info"' not in text:
@@ -331,6 +358,17 @@ def _industry_ranking_ths(top_n=10):
           且失真方式很隐蔽（不报错、有数据、只是不完整）。
     改为自带 WAF 重试 + 完整性校验的直接抓取（见 _ths_industry_page）。
 
+    ⚠️ **2026-11-30 新增（v1.46）**: 重试时**换新 v-cookie**（挡板按 cookie 判定，
+    固定 cookie 重试 = 同一张挡板页重试）。实测当日固定 cookie 6 轮里
+    **3 轮整轮失败、2 轮只拿到第 1 页（50/90）**；换新 cookie 后 **6/6 拿全 90/90**。
+
+    ⚠️ **截断的危害（v1.46 记录）**: 页面按涨跌幅**降序**排列，只拿到第 1 页
+    （涨幅前 50）意味着**整个跌幅榜缺失** —— 2026-11-30 实测截断时战报输出
+    「跌幅 Bottom5：医疗服务 **+2.65%** / 轨交设备 +2.67% / …」，**全是上涨的
+    板块被标成"跌幅榜"**，而真正的跌幅榜（公路铁路运输 -0.72% / 银行 -0.65%）
+    在没抓到的第 2 页。与 v1.28（东财涨幅/跌幅榜标签与内容相反）**同族**。
+    因此本函数在拿不满时**必须**如实披露，且**不得**用残缺数据渲染跌幅榜。
+
     返回契约与东财一致: {top, bottom, total, fetched, universe, source}
       - top:    涨幅榜（降序）
       - bottom: 跌幅榜（升序，最差在前）
@@ -342,10 +380,25 @@ def _industry_ranking_ths(top_n=10):
         from akshare.stock_feature.stock_board_industry_ths import _get_file_content_ths
 
         # 同花顺需要 JS 生成的 v cookie，无 cookie 会间歇性撞 WAF
-        headers = {
-            "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                           "(KHTML, like Gecko) Chrome/89.0.4389.90 Safari/537.36"),
-        }
+        _UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+               "(KHTML, like Gecko) Chrome/89.0.4389.90 Safari/537.36")
+        headers = {"User-Agent": _UA}
+
+        def _mk_headers():
+            """生成一份**带新 v-cookie** 的请求头（v1.46）。
+
+            同花顺 WAF 按 cookie 判定：同一份 cookie 被挡后，后续请求拿到的
+            还是同一张挡板页 —— 换新 cookie 才是真正有效的重试。
+            """
+            h = {"User-Agent": _UA}
+            try:
+                js = MiniRacer()
+                js.eval(_get_file_content_ths("ths.js"))
+                h["Cookie"] = f"v={js.call('v')}"
+            except Exception:
+                h.update(headers)
+            return h
+
         try:
             _js = MiniRacer()
             _js.eval(_get_file_content_ths("ths.js"))
@@ -358,7 +411,8 @@ def _industry_ranking_ths(top_n=10):
         sess = _rq.Session()
         page, total_pages = 1, 0
         while page <= 10:
-            page_rows, total_pages = _ths_industry_page(sess, page, url_tmpl, headers)
+            page_rows, total_pages = _ths_industry_page(
+                sess, page, url_tmpl, headers, headers_factory=_mk_headers)
             if not page_rows:
                 err = (err + "; " if err else "") + f"第 {page} 页抓取失败（WAF 挡板或超时）"
                 break
@@ -383,12 +437,23 @@ def _industry_ranking_ths(top_n=10):
     dedup = {r["name"]: r for r in rows}
     rows = list(dedup.values())
     rows.sort(key=lambda x: -x["change_pct"])
+    # ⚠️ 2026-11-30（v1.46）: `complete` —— 数据是否覆盖全部 90 个板块。
+    # **不完整时 `bottom` 不是真正的跌幅榜**（页面按涨幅降序，
+    # 只拿到前 50 时 `bottom` 是"涨幅榜的第 46~50 名"，全是上涨板块）。
+    # 展示层必须据此如实披露，不得把它标成"跌幅榜"。
+    complete = len(rows) >= 80
     result = {
         "top": rows[:top_n],
         "bottom": list(reversed(rows[-top_n:])) if rows else [],
         "total": len(rows),
         "fetched": len(rows),
         "universe": 90,
+        "complete": complete,
+        # ⚠️ 2026-12-01 新增（v1.47）: 全量收涨/收跌板块数（同花顺全 90 个）。
+        # 2026-12-01 实测: 真实 18/90 收涨，而 `top` 只是前 top_n 名切片，
+        # 从切片反推会少报 → 战报写"收涨板块 10/90"（事实性错误）。
+        "up_boards": sum(1 for r in rows if r["change_pct"] > 0),
+        "down_boards": sum(1 for r in rows if r["change_pct"] < 0),
         "source": "ths",
     }
     if err:
@@ -457,6 +522,83 @@ def filter_tiny_industry_boards(rows, min_constituents=3):
     return kept, dropped
 
 
+def _industry_ranking_tx(top_n=10):
+    """腾讯行业板块 fallback（**第三级**，v1.46 新增）。
+
+    ⚠️ **2026-11-30 新增（v1.46）**: 东财 push2 全域断连 + 同花顺被 WAF
+    按 IP 拦截时，"行业今日全貌"整段丢失。腾讯 `proxy.finance.qq.com`
+    的行业排行接口在同花顺被封时仍可用，实测当日 31 个**申万一级**行业
+    全部取到（电子 +6.66% / 机械设备 +6.21% / … / 银行 -1.25%），
+    与同花顺 90 板块口径**方向一致**（电子链领涨、银行/煤炭垫底）。
+
+    ⚠️ 口径差异必须披露: 腾讯是**申万一级（31 个）**，同花顺是**行业
+    （90 个）**，东财是 **496 个（含申万多层级）** —— 三者板块粒度不同，
+    榜单条目**不可直接横向对比**。故展示层标注"腾讯行业（申万一级）"。
+
+    返回契约与东财/同花顺一致: {top, bottom, total, fetched, universe,
+    complete, source, error}
+      - top:    涨幅榜（降序）
+      - bottom: 跌幅榜（升序，最差在前）
+    """
+    rows, err = [], ""
+    try:
+        import requests as _rq
+        url = ("https://proxy.finance.qq.com/cgi/cgi-bin/rank/pt/getRank?"
+               "board_type=hy&sort_type=price&direct=down&offset=0&count=100")
+        r = _rq.get(url, headers={
+            "User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                           "AppleWebKit/537.36 (KHTML, like Gecko) "
+                           "Chrome/120.0 Safari/537.36"),
+            "Referer": "https://gu.qq.com/",
+        }, timeout=15)
+        r.encoding = "utf-8"
+        d = r.json()
+        if d.get("code") != 0:
+            err = f"腾讯行业接口返回 code={d.get('code')} msg={d.get('msg')}"
+        else:
+            data = d.get("data") or {}
+            universe = int(data.get("total") or 0)
+            for x in data.get("rank_list") or []:
+                # ⚠️ 字段辨析（2026-11-30 实测）: 腾讯行业条目里
+                #   `zdf` = **涨跌幅%**（今日）; `zd` 是另一个量纲（成交额类），
+                #   早期误用 `zd` 会拿到 +427.81 这种明显错误的数字。
+                try:
+                    pct = float(x.get("zdf"))
+                except (TypeError, ValueError):
+                    continue
+                rows.append({"name": x.get("name", ""), "change_pct": pct,
+                             "code": x.get("code", ""), "up_count": 0,
+                             "down_count": 0})
+            if not rows:
+                err = "腾讯行业接口未取到有效板块行"
+    except Exception as e:
+        return {"top": [], "bottom": [], "total": 0, "fetched": 0,
+                "universe": 0, "complete": False, "source": "tx",
+                "error": f"腾讯行业接口失败: {e}"}
+
+    if not rows:
+        return {"top": [], "bottom": [], "total": 0, "fetched": 0,
+                "universe": 0, "complete": False, "source": "tx",
+                "error": f"腾讯行业接口未取到有效数据: {err or '未知原因'}"}
+
+    rows.sort(key=lambda x: -x["change_pct"])
+    universe = max(len(rows), 31)
+    return {
+        "top": rows[:top_n],
+        "bottom": list(reversed(rows[-top_n:])),
+        "total": len(rows),
+        "fetched": len(rows),
+        "universe": universe,
+        # ⚠️ 2026-12-01 新增（v1.47）: 全量收涨/收跌板块数（腾讯全 31 个）。
+        "up_boards": sum(1 for r in rows if r["change_pct"] > 0),
+        "down_boards": sum(1 for r in rows if r["change_pct"] < 0),
+        # 腾讯一次返回全部板块 → 天然完整（无分页截断问题）
+        "complete": True,
+        "source": "tx",
+        "error": err,
+    }
+
+
 def get_industry_ranking(top_n=10):
     """东财行业涨跌 — 用 ds.industry_comparison（已内置 fid=f3 排序 + 全量分页）
 
@@ -501,13 +643,37 @@ def get_industry_ranking(top_n=10):
                 "total": ths["total"],
                 "returned": ths["fetched"],
                 "universe": ths["universe"],
+                # ⚠️ 2026-11-30（v1.46）: 透传 `complete` —— 同花顺只取到
+                # 部分页时 bottom 不是真跌幅榜，展示层必须如实披露。
+                "complete": ths.get("complete", True),
+                # ⚠️ 2026-12-01 新增（v1.47）: 全量收涨/收跌板块数透传。
+                "up_boards": ths.get("up_boards"),
+                "down_boards": ths.get("down_boards"),
                 "source": "ths",
                 "error": error,
+            }
+        # ⚠️ 2026-11-30（v1.46）: 同花顺也被 WAF 按 IP 拦截 → 腾讯兜底
+        # （申万一级 31 个）。实测同日两源方向一致（电子链领涨、银行垫底）。
+        tx = _industry_ranking_tx(top_n)
+        if tx.get("top"):
+            tx["error"] = (f"{error} | 同花顺: {ths.get('error', '无数据')}")
+            return {
+                "top": tx["top"],
+                "bottom": tx["bottom"],
+                "total": tx["total"],
+                "returned": tx["fetched"],
+                "universe": tx["universe"],
+                "complete": True,
+                "up_boards": tx.get("up_boards"),
+                "down_boards": tx.get("down_boards"),
+                "source": "tx",
+                "error": tx["error"],
             }
         return {
             "top": [], "bottom": [], "total": 0, "returned": 0, "universe": 0,
             "source": "none",
-            "error": f"{error} | 同花顺行业兜底也失败: {ths.get('error', '无数据')}",
+            "error": (f"{error} | 同花顺行业兜底也失败: {ths.get('error', '无数据')}"
+                      f" | 腾讯行业兜底也失败: {tx.get('error', '无数据')}"),
         }
 
     return {
@@ -516,6 +682,23 @@ def get_industry_ranking(top_n=10):
         "total": raw.get("total", len(top) + len(bottom)),
         "returned": raw.get("fetched", len(top) + len(bottom)),
         "universe": raw.get("universe", raw.get("total", 0)),
+        # ⚠️ 2026-12-03 新增（v1.47）: 东财路径也必须透传 `complete`。
+        # v1.46 只给**同花顺 fallback** 加了完整性守卫（`complete = len(rows) >= 80`），
+        # 东财路径**没有**这道守卫 —— 而东财 `industry_comparison()` 的分页是
+        # `except: break`（单页失败即**静默截断**），实测 2026-12-03 只取到
+        # **200/496** 个板块（500 个排名里的前 200 = 涨幅靠前的一段）→
+        # `bottom` 其实是"**已取到的前 200 名里最差的几条**"，**全是上涨的**
+        # （实测 +0.72%~+0.74%）→ 战报输出「跌幅 Bottom5：商用载货车 +0.72% /
+        # 其他家居用品 +0.73% / …」，**把上涨板块标成跌幅榜** ——
+        # 与 v1.28（东财涨跌榜标签与内容相反）、v1.46（同花顺截断）**同族**，
+        # 且当时**只有 200 个板块**在涨幅前段，真正的领跌板块全在没取到的页里。
+        # 修复：fetched < universe 时标记 complete=False → 展示层
+        # （`_industry_bottom_rows()`）**不得**把它当跌幅榜渲染。
+        "complete": (raw.get("fetched", 0) >= (raw.get("universe") or raw.get("total", 0))
+                     if (raw.get("universe") or raw.get("total", 0)) else True),
+        # ⚠️ 2026-12-01 新增（v1.47）: 全量收涨/收跌板块数透传（东财口径）。
+        "up_boards": raw.get("up_boards"),
+        "down_boards": raw.get("down_boards"),
         "source": source,
         "error": error,
         "tiny_dropped": tiny_dropped,
@@ -1575,7 +1758,7 @@ def _growth_bottom_industries(industry):
     元件/半导体/电子化学品/通信设备/自动化设备，恰好撞上，但不可依赖）。
     """
     ind = industry or {}
-    bottom = ind.get("bottom") or []
+    bottom = _industry_bottom_rows(ind)
     if bottom:
         names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in bottom[:3])
         return f"今日跌幅榜集中在 {names}"
@@ -1627,15 +1810,51 @@ def _kc50_lead_themes(themes, n=4):
     return "（当日题材热度榜未识别到明确的科创链题材，需人工确认强势方向）"
 
 
+def _industry_bottom_rows(industry):
+    """行业**跌幅榜**行 —— 数据不完整时返回空列表（单一真源，v1.46 新增）。
+
+    ⚠️ **2026-11-30 新增（v1.46）**: 同花顺行业页按涨跌幅**降序**排列，
+    只抓到第 1 页（50/90）时，`bottom` 实际是"**涨幅榜第 46~50 名**"——
+    全是**上涨**的板块。2026-11-30 实测截断时战报输出
+    「跌幅 Bottom5：医疗服务 **+2.65%** / 轨交设备 +2.67% …」
+    以及「红利防御板块走弱（医疗服务 +2.65%）」——
+    **把上涨板块说成领跌**，而真正的跌幅榜（公路铁路运输 -0.72% /
+    银行 -0.65%）在没抓到的第 2 页。与 v1.28（东财涨幅/跌幅榜标签与
+    内容相反）**同族**。
+
+    所有消费跌幅榜的 helper（`_defensive_weak_industries` /
+    `_growth_bottom_industries` / 展示层）必须经由本函数取数，
+    数据残缺时**一律当作无跌幅榜** → 各 helper 走"数据缺失"分支如实说明，
+    **绝不**把上涨板块当作领跌方向输出。
+    """
+    ind = industry or {}
+    if ind.get("complete") is False:
+        return []
+    return ind.get("bottom") or []
+
+
 def _defensive_weak_industries(industry):
     """成长领涨日：真实走弱的防御/红利板块（数据驱动，不写死板块）。
 
     ⚠️ v1.31 旧代码写死"白酒/证券/银行/保险等红利防御板块全线下跌"，
     同样是 10-28 当天的快照。改为从跌幅榜里筛出红利/防御相关关键词，
     命中则列出真实板块名与涨跌幅；没命中则如实说明"跌幅榜未见红利防御居前"。
+
+    ⚠️ **2026-12-08 新增（v1.49）**: 旧代码只要在跌幅榜里**命中关键词**就说
+    "红利防御板块走弱"，**不看涨跌幅正负** → 2026-12-08 实战（88/90 板块收涨、
+    仅白酒 -0.67% / 银行 -0.25% 收跌）输出「红利防御板块走弱（白酒 -0.67% /
+    银行 -0.25% / **保险 +0.76%** / **机场航运 +1.06%**）」——把**上涨**的板块
+    说成"走弱"，**标签与它自己打印的数字直接打架**（v1.42 在
+    `_defensive_strong_industries()` 已修过"领涨"侧，此处是**镜像盲区**）。
+
+    修复: 分流三种情形 ——
+      ① 有**真正下跌**（change_pct < 0）的红利板块 → 才叫"走弱"，只列跌的；
+      ② 红利板块全在跌幅榜但**仍为正** → 如实说"相对滞涨但仍收涨"，
+         并披露全市场收涨/收跌板块数，说明这是**普涨日的相对落后**而非杀跌；
+      ③ 完全没命中 → 原有兜底文案。
     """
     ind = industry or {}
-    bottom = ind.get("bottom") or []
+    bottom = _industry_bottom_rows(ind)
     defense_kw = ("银行", "保险", "证券", "白酒", "贵金属", "煤炭", "石油", "石油开采",
                   "燃气", "电力", "公用事业", "高速公路", "机场", "航运", "港口",
                   # ⚠️ 2026-11-09 新增: 焦炭/动力煤 是煤炭的申万子板块，
@@ -1644,13 +1863,90 @@ def _defensive_weak_industries(industry):
                   # 焦炭板块（战报"行业全貌"里排 #1 的板块在建议里消失）。
                   "焦炭", "动力煤")
     hits = [r for r in bottom if any(k in str(r.get("name", "")) for k in defense_kw)]
-    if hits:
-        names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in hits[:4])
+    # ⚠️ v1.49: 只有**真的下跌**（负涨跌幅）才配叫"走弱"。
+    down_hits = [r for r in hits if float(r.get("change_pct", 0)) < 0]
+    if down_hits:
+        names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in down_hits[:4])
         return f"红利防御板块走弱（{names}）"
+    if hits:
+        # 命中但全为正 → 普涨日里的"相对滞涨"，**不得**说成走弱。
+        names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in hits[:4])
+        _up = ind.get("up_boards")
+        _down = ind.get("down_boards")
+        _total = ind.get("total") or ind.get("universe") or len(bottom)
+        if _up is not None and _down is not None:
+            _cnt = f"全市场 {_up}/{_total} 板块收涨、仅 {_down} 个收跌"
+        else:
+            _cnt = "全市场多数板块收涨"
+        return (f"红利防御方向相对滞涨但**仍在上涨**（{names}；{_cnt}）—— "
+                "这是普涨格局中的相对落后，**不是防御方向被砸盘**，"
+                "对冲需求不强，别把它当避险主线")
     if bottom:
         names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in bottom[:3])
         return f"跌幅榜以 {names} 为主，红利防御未见系统性杀跌但同样缺乏资金关注"
     return "红利防御板块今日涨跌幅数据缺失，无法确认防御方向强弱"
+
+
+def _defensive_hedge_note(industry):
+    """红利对冲是否"买在弱势侧" —— 按当日**真实涨跌**生成，不写死。
+
+    ⚠️ **2026-12-08 新增（v1.49）**: 成长领涨分支的建议里**写死**了
+    「「央企/红利对冲」在成长领涨日**恰好买在弱势侧**」—— 这句话只在
+    "红利防御真的下跌"时成立。2026-12-08 实战：90 个板块 **88 个收涨**，
+    红利侧仅白酒 -0.67% / 银行 -0.25% 微跌，**保险 +0.76% / 机场航运 +1.06%
+    都在涨** —— 战报却写"恰好买在弱势侧"，把一次**普涨日里的相对落后**
+    说成"防御盘被砸"，与它自己打印的正涨跌幅直接打架。
+
+    与 v1.34（"中性区间" vs 实测 Alpha 反向）、v1.42（"领涨"含负数）
+    同族纪律：**建议里的每个判断都必须由当日数据反证或证实**。
+
+    返回: 一句简短说明（红利是否真的下跌 / 只是相对滞涨）。
+    """
+    ind = industry or {}
+    bottom = _industry_bottom_rows(ind)
+    defense_kw = ("银行", "保险", "证券", "白酒", "贵金属", "煤炭", "石油", "石油开采",
+                  "燃气", "电力", "公用事业", "高速公路", "机场", "航运", "港口",
+                  "焦炭", "动力煤")
+    hits = [r for r in bottom if any(k in str(r.get("name", "")) for k in defense_kw)]
+    down = [r for r in hits if float(r.get("change_pct", 0)) < 0]
+    if down:
+        return "「央企/红利对冲」在成长领涨日恰好买在弱势侧"
+    if hits:
+        return ("「央企/红利对冲」今日**并非买在杀跌侧**（红利侧仅相对滞涨，"
+                "仍为上涨），对冲价值有限，勿因「成长领涨」就机械切防御")
+    return ("今日跌幅榜未见红利防御居前，「央企/红利对冲」缺少明确的对冲标的，"
+            "防御方向按当日真实强弱选")
+
+
+def _breadth_phrase(industry, lead="属成长主导的**结构性**上涨"):
+    """市场宽度短语 —— 按当日**真实收涨/收跌板块数**生成，不写死"非普涨"。
+
+    ⚠️ **2026-12-08 新增（v1.49）**: 成长领涨分支的建议里**写死**了
+    「属成长主导的**结构性**上涨，**非普涨**」—— 2026-12-08 实战：
+    90 个行业板块 **88 个收涨**（仅白酒 -0.67% / 银行 -0.25% 收跌），
+    这是**普涨格局**（虽然成长强于主板），战报却写"非普涨"，
+    与同屏"88/90 板块收涨"直接打架。
+
+    与 v1.34/v1.42/v1.49 同族纪律：**建议里的每个判断都必须由当日数据反证**。
+    这里描述的是**板块宽度**（多少板块在涨），与"指数间强弱分化"是两件事，
+    两者要分开说。
+
+    参数 lead: 该分支自己的主线描述（各分支措辞不同），宽度短语接在其后。
+    """
+    ind = industry or {}
+    up = ind.get("up_boards")
+    down = ind.get("down_boards")
+    total = ind.get("total") or ind.get("universe")
+    if up is None or down is None or not total:
+        return f"{lead}（板块宽度数据缺失，未作普涨/分化判定）"
+    if up / total >= 0.8:
+        return (f"{lead}，但**板块面普涨**（{up}/{total} 个板块收涨，"
+                f"仅 {down} 个收跌），强弱分化体现在指数之间而非板块之间")
+    if up / total >= 0.5:
+        return (f"{lead}（{up}/{total} 个板块收涨，{down} 个收跌），"
+                f"涨势集中在成长方向")
+    return (f"{lead}（仅 {up}/{total} 个板块收涨，{down} 个收跌），"
+            f"普涨格局不成立")
 
 
 def _growth_lead_spread(cyb_pct, kc50_pct, sh_pct):
@@ -1748,6 +2044,37 @@ def _cyb_single_surge(cyb_pct, kc50_pct, other_idx_pcts):
         return False
     other_ex_cyb_avg = (sum(other_idx_pcts) + kc50_pct) / (len(other_idx_pcts) + 1)
     return (cyb_pct - other_ex_cyb_avg) >= 1.5
+
+
+def _cyb_single_dump(cyb_pct, kc50_pct, other_idx_pcts):
+    """**创业板单点独跌型**判定（v1.48 新增，v1.44 独涨层的**镜像**）。
+
+    ⚠️ 2026-12-04 实战: v1.42 加了「科创50 单点独涨型」、v1.44 加了
+    「创业板 单点独涨型」，但**下跌方向的镜像**（创业板独跌、科创50 未同步）
+    一直没有对应检测层。2026-12-04 实测:
+
+      创业板 **-4.48%** / 深证 -3.03% / 中小100 -2.56% / 科创50 **-1.60%** /
+      沪深300 -1.33% / 上证 -1.24%；全市场 **88/90 板块下跌**
+
+    v1.14/v1.22/v1.24/v1.27/v1.28/v1.34 全部落空 → 战报标「📉 震荡偏弱」，
+    把"**创业板单点重挫 + 主板/红利抗跌**"这一当天最重要的结构**整段丢掉**
+    （四大核心均值 -2.59% 距极端情绪阈值 -3.0% 差 0.41pp，正是 v1.34 记录过的
+    "五层检测全部以 0.27~0.86pp 的差距落空"同族缺陷）。
+
+    判定（绝对阈值 + 价差口径并用，遵 v1.34 纪律）:
+      1. 创业板 ≤ -3.0%（绝对杀跌强度）
+      2. 科创50 > -3.0%（**未同步**深跌 → 排除"成长方向集体杀跌"）
+      3. 创业板 相对**其余指数**（剔除创业板本身，含科创50）均值落后 ≥ 1.5pp
+         （价差口径 —— 保证是"单点"而非全市场普跌）
+    """
+    if cyb_pct > -3.0:
+        return False
+    if kc50_pct <= -3.0:                   # 科创50 同步深跌 → 不是"单点"
+        return False
+    if not other_idx_pcts:
+        return False
+    other_ex_cyb_avg = (sum(other_idx_pcts) + kc50_pct) / (len(other_idx_pcts) + 1)
+    return (other_ex_cyb_avg - cyb_pct) >= 1.5
 
 
 def _pool_advice_line(hit_rows, positives, avg, sh_pct, t1=None):
@@ -1890,6 +2217,14 @@ def classify_market_feature(market_avg, sh_pct, cyb_pct, kc50_pct, gap_rows,
             # 资金抱团**；v1.31/v1.33/v1.35 的成长领涨检测**全部要求科创50 参与**
             # → 科创50 一翻绿即落空 → 战报标"➡️ 震荡"，丢掉当天最重要的结构。
             base = "📈 创业板 单点独涨型（科创50未同步，主板滞涨，结构性分化）"
+        elif _cyb_single_dump(cyb_pct, kc50_pct, other_idx_pcts):
+            # ⚠️ 2026-12-04 新增（v1.48）: **创业板 单点独跌型** —— v1.44
+            # 「创业板 单点独涨型」的**镜像场景**（下跌方向），此前没有对应层。
+            # 2026-12-04 实战: 创业板 **-4.48%** / 科创50 -1.60% / 上证 -1.24%
+            # / 深证 -3.03% —— 创业板单点重挫而科创50与主板抗跌；全市场 88/90
+            # 板块下跌。v1.14/v1.22/v1.24/v1.27/v1.28/v1.34 全部落空 → 标
+            # "震荡偏弱"，丢掉"创业板独跌 + 红利抗跌"这一当天最重要的结构。
+            base = "📉 创业板 单点独跌型（科创50未同步，主板抗跌，结构性分化）"
         elif sh_pct > 1.5:
             base = "📈 强势行情"
         elif sh_pct < -1.0:
@@ -1954,6 +2289,48 @@ def _theme_group_split(hit_rows, theme_overlap_detail):
     }
 
 
+def _theme_concentration(themes, ct):
+    """题材集中度（**单一真源**，v1.47 新增）。
+
+    返回 (max_cnt, total_themes, top_theme)：
+      - max_cnt:     当日题材最高频次（涨停股出现次数）
+      - total_themes:题材总数（不同题材个数）
+      - top_theme:   频次最高的题材名
+
+    ⚠️ 2026-12-01 实战（v1.47）: 「行业今日全貌」段按 `max_cnt < 4`
+    决定是否披露"今日无绝对主线"，而「明日观察要点」的三个分支却
+    **无条件**写死"**无绝对主线**" / "涨停高度分散" —— 同屏自相矛盾。
+    2026-12-01 实测: 题材最高频次 **8 次**（稀土永磁，环比 11-30 **↑8**，
+    涨幅榜前二 金属新材料 +3.71% / 小金属 +2.79% 与之印证），全貌段
+    按阈值**未**提示无主线，建议段却写"题材最高频次 8 次，**无绝对主线**"
+    —— 同一屏既说有主线又说没有主线。
+
+    修复: 判定阈值与措辞全部收敛到本函数，两处共用，结构上不可能再打架。
+    """
+    counts = {t: int(ct.get(t, 0)) for t in (themes or [])}
+    if not counts:
+        return 0, 0, None
+    top_theme = max(counts, key=lambda k: counts[k])
+    return counts[top_theme], len(counts), top_theme
+
+
+def _main_line_note(themes, ct, hot_count):
+    """主线集中度措辞（数据驱动，v1.47 新增）。
+
+    按 v1.43 的既定阈值（最高频次 < 4 → 无绝对主线）生成，与
+    「行业今日全貌」段的披露规则**共用同一判定**（`_theme_concentration`）。
+    """
+    max_cnt, total_themes, top_theme = _theme_concentration(themes, ct)
+    if max_cnt <= 0:
+        return "今日题材热度数据缺失，无法判断主线强度"
+    if max_cnt < 4:
+        return (f"全天涨停 {hot_count} 只，题材最高频次仅 **{max_cnt} 次**"
+                f"（题材总数 {total_themes}）—— **无绝对主线**，不建议据此追高")
+    return (f"全天涨停 {hot_count} 只，题材最高频次 **{max_cnt} 次**"
+            f"（{top_theme}，题材总数 {total_themes}）—— "
+            f"**有相对主线**（{top_theme}），集中度有限，不宜追高")
+
+
 def _chase_band_hint(hit_rows):
     """「回避追高」条里的**昨日涨幅区间**（数据驱动，v1.45 新增）。
 
@@ -1997,14 +2374,24 @@ def _defensive_direction_crash_day(industry):
     top = ind.get("top") or []
     total = ind.get("total") or ind.get("universe") or len(top)
     up = [r for r in top if float(r.get("change_pct", 0)) > 0]
+    # ⚠️ 2026-12-01 新增（v1.47）: 收涨板块数必须取**全量**统计。
+    # 旧代码从 `top`（前 top_n 名切片）反推 → 当收涨板块数 > top_n 时
+    # **少报**（2026-12-01 实测真实 18/90，切片只数到 10 → 战报写
+    # "收涨板块 10/90"）。数据层已提供全量 up_boards，优先用它；
+    # 数据层缺失时（旧契约/测试夹具）才回退到切片口径并如实标注。
+    _up_total = ind.get("up_boards")
+    _count_exact = _up_total is not None
+    if not _count_exact:
+        _up_total = len(up)
     if not up:
         return ("全市场无板块收涨（涨幅榜首位也为负）—— 今日**无抗跌方向**可言，"
                 "以空仓/极低仓位应对，别硬凑防御盘")
     names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in up[:4])
-    if len(up) <= 4:
-        return (f"全市场仅 **{len(up)}/{total}** 个板块收涨（{names}）—— "
+    _cnt_txt = f"{_up_total}/{total}" if _count_exact else f"{_up_total}/{total}（按涨幅榜切片估算）"
+    if _up_total <= 4:
+        return (f"全市场仅 **{_cnt_txt}** 个板块收涨（{names}）—— "
                 "抗跌方向仅此一线且涨幅微弱，**不构成有效防御**，勿把它当避险主线")
-    return (f"收涨板块 {len(up)}/{total} 个，抗跌方向：{names} —— "
+    return (f"收涨板块 {_cnt_txt} 个，抗跌方向：{names} —— "
             "仅作观察，不宜重仓")
 
 
@@ -2034,6 +2421,34 @@ def _single_stock_drag(hit_rows, threshold_pct=-7.0, min_pp=1.0):
     if (avg_without - avg_with) < min_pp:
         return None
     return (worst[0], worst[1], float(worst[3]), avg_without, avg_with)
+
+
+def _limit_down_threshold(code):
+    """该代码所属板块的**跌停幅度**（负数）。
+
+    ⚠️ 2026-12-04 新增（v1.48）: 判定"是否真的跌停"必须按**板块涨跌幅限制**，
+    不能一律用 -10%。主板 ±10% / 创业板·科创板 ±20% / 北交所 ±30%。
+    """
+    c = str(code or "")
+    if c.startswith(("300", "301", "688", "689")):
+        return -19.8      # 创业板 / 科创板 20cm
+    if c.startswith(("4", "8", "920")):
+        return -29.8      # 北交所 30cm
+    return -9.8           # 主板 10cm
+
+
+def _drag_label(code, pct):
+    """独力拖累标的的**措辞**（数据驱动，v1.48 新增）。
+
+    ⚠️ 2026-12-04 实战: 旧代码在归因标签里**写死"跌停"**，但
+    `_single_stock_drag()` 的阈值是 **-7%** —— 于是 -8.29% 这类
+    "深度杀跌但并未封跌停"的标的被说成"跌停"（2026-12-04 实测
+    603109 神驰机电 **-8.29%**，主板跌停应为 -10.00%）→ **事实性错误**，
+    且与同屏正文"单只标的独力杀跌"打架（说错话但不报错家族）。
+
+    修复: 按**该股所属板块的跌停幅度**判定，未封跌停则如实说"重挫"。
+    """
+    return "跌停" if float(pct) <= _limit_down_threshold(code) else "重挫"
 
 
 def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg_neg,
@@ -2125,7 +2540,20 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                           f"未命中的 {_split['n_miss']} 只均值 {_split['avg_miss']:+.2f}%"
                           f"（差 {_split['spread']:+.2f}pp）—— 拖累集中在**题材方向本身**"
                           if _split else "题材组拆分样本不足，无法定位拖累方向")
-                    mode, label = "⑩-j", "模式⑩-j 候选池局部崩盘（大盘未崩，题材方向被集中抛售）"
+                    # ⚠️ 2026-12-03 修订（v1.47）: 与 v1.38/v1.39/v1.41/v1.42 **同一纪律**
+                    # —— "题材方向被集中抛售"是**结论**，必须由组间收益差证据支撑。
+                    # 旧代码在此分支**无条件**写死该结论，但当 `_split is None`
+                    # （命中组/未命中组有一侧为空 —— 例如候选池全部持有主线题材，
+                    # 2026-12-03 实战：3/3 概念级命中、miss_group 为空 → 返回 None）
+                    # 时正文恰恰打印的是"题材组拆分样本不足，无法定位拖累方向"，
+                    # 而尾部 in_hot 分支还会追加"属题材对但未涨停，非题材错配"
+                    # → **标签与正文同屏自相矛盾**（说错话但不报错家族）。
+                    # 修复：仅在有证据（_split 存在且 spread<=0）时断言"题材方向被
+                    # 集中抛售"；无证据时如实说"拖累方向待定"。
+                    if _split:
+                        mode, label = "⑩-j", "模式⑩-j 候选池局部崩盘（大盘未崩，题材方向被集中抛售）"
+                    else:
+                        mode, label = "⑩-j", "模式⑩-j 候选池局部崩盘（大盘未崩，拖累方向待定）"
                     attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%（破 -3%）、"
                             f"Alpha {alpha:+.2f}pp（{_alpha_zone(alpha)}）；大盘**未崩**"
                             f"（四大核心均值 {market_avg:+.2f}%，未达极端情绪阈值 -3%）—— "
@@ -2213,8 +2641,14 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
             if _split_c and _split_c["spread"] > 0:
                 # 题材命中组跑赢 → 题材选择有效，不得断言"题材错配"。
                 if _drag:
-                    mode, label = "①/⑥*", ("模式①/⑥* 防御属性抗跌 + 单只跌停独力拖累"
-                                           "（题材选择有效，非题材错配）")
+                    # ⚠️ 2026-12-04 修订（v1.48）: "跌停"改为**数据驱动**
+                    # （`_drag_label()` 按该股所属板块的跌停幅度判定）。
+                    # 旧标签**写死"跌停"**，但拖累阈值是 -7% —— 2026-12-04
+                    # 实测 603109 神驰机电 **-8.29%**（主板跌停应为 -10.00%）
+                    # 被说成"跌停"，与同屏正文的"独力杀跌"打架。
+                    mode, label = "①/⑥*", (
+                        f"模式①/⑥* 防御属性抗跌 + 单只{_drag_label(_drag[0], _drag[2])}"
+                        "独力拖累（题材选择有效，非题材错配）")
                     attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
                             f"Alpha {alpha:+.2f}pp、正负差距 {gap:.2f}pp（低分化）、"
                             f"baseline 均值 {baseline_avg:+.2f}%（无追高）—— "
@@ -2408,10 +2842,20 @@ def generate_full_report(date_str):
     print("      拉东财行业板块涨跌…")
     industry = get_industry_ranking(10)
     if industry.get("total"):
-        source_label = "push2delay fallback" if "push2delay" in industry.get("source", "") else "push2"
-        print(f"      东财行业 {industry.get('returned', 0)}/{industry['total']} 个（{source_label}）")
+        # ⚠️ 2026-11-30（v1.46）: 按**真实来源**打标签 —— 旧代码非 push2 一律
+        # 打成"东财行业"，同花顺/腾讯降级时日志与实际数据源不符。
+        _src = industry.get("source", "")
+        if _src == "ths":
+            source_label = "同花顺 fallback"
+        elif _src == "tx":
+            source_label = "腾讯 fallback（申万一级）"
+        elif "push2delay" in _src:
+            source_label = "push2delay fallback"
+        else:
+            source_label = "push2"
+        print(f"      行业 {industry.get('returned', 0)}/{industry['total']} 个（{source_label}）")
     else:
-        print(f"      ⚠️ 东财行业降级失败: {industry.get('error', '无数据')}")
+        print(f"      ⚠️ 行业降级失败: {industry.get('error', '无数据')}")
 
     print("      拉今日龙虎榜…")
     dragon = get_daily_dragon_tiger(date_str)
@@ -2526,7 +2970,8 @@ def generate_full_report(date_str):
         f"{REPORT_DIR}/{date_str}/盘中/{date_str}_1445_尾盘分析.md",
         f"{REPORT_DIR}/{date_str}-尾盘选股.md",
     ]
-    gap_md, has_gap, gap_rows, gap_source = realtime_gap_alert(indices, candidate_paths)
+    gap_md, has_gap, gap_rows, gap_source = realtime_gap_alert(
+        indices, candidate_paths, date_str=date_str)
 
     # ⚠️ v1.32 候选池偏差归因（需 gap_rows 判断是否有尾盘跳水）
     tail_dive = bool(gap_rows) and min(r[3] for r in gap_rows) <= -3.5
@@ -2598,32 +3043,244 @@ def generate_full_report(date_str):
     return feishu_md, full_md
 
 
-def realtime_gap_alert(indices, tail_paths, threshold_pct=2.0):
+# ============================================================
+# v2026-12-02 (P0): 14:45 时点差模块加固
+#   ① 指数点位 sanity check —— 沿用 scripts/generate_report.py 的 _BAD_INDEX 思路
+#      （指数点位量级异常 ⇒ 该行其实是**个股**，必须丢弃，不能拿它算 Δ）
+#   ② 独立权威源 —— 新浪 1 分钟 K 线 14:45 快照 + hq.sinajs.cn 昨收，
+#      用来交叉校验 md 文件的 14:45 指数列（文件优先，分钟线兜底 + 纠错）
+# ============================================================
+
+# 指数 → 新浪 symbol（沪深300 用 sh000300；仓库内部 key 沿用 sz399300）
+GAP_SINA_SYMBOLS = {
+    "sh000001": "sh000001",   # 上证指数
+    "sz399001": "sz399001",   # 深证成指
+    "sz399006": "sz399006",   # 创业板指
+    "sz399005": "sz399005",   # 中小100
+    "sz399300": "sh000300",   # 沪深300
+    "sh000688": "sh000688",   # 科创50
+}
+
+# 指数点位合理下限（个股价位通常 <100，指数在千位以上；科创50 点位更低）
+GAP_INDEX_PRICE_MIN = {
+    "sh000001": 1000.0, "sz399001": 1000.0, "sz399006": 1000.0,
+    "sz399005": 1000.0, "sz399300": 1000.0, "sh000688": 500.0,
+}
+GAP_INDEX_PRICE_MAX = 100000.0
+
+# 文件 14:45 值 vs 权威分钟线快照的允许偏差（超过即判定文件指数列不可信）
+GAP_AUTH_MISMATCH_PP = 1.0
+GAP_AUTH_LABEL = "新浪分钟线 14:45 快照（独立校验）"
+
+
+class _GapSource(str):
+    """gap_source：仍是路径字符串（兼容既有调用），附带可信度标签/披露文本。
+
+    - label:      对外展示的数据源名（如"新浪分钟线 14:45 快照（独立校验）"）
+    - disclosure: 需向用户明示的说明（文件指数列失真/与权威值不一致等）
+    - authoritative: 14:45 数值是否来自权威分钟线快照
+    - bad_rows:   被判定为失真的指数行 [(名称, 价格), ...]
+    """
+
+    label: str
+    disclosure: str
+    authoritative: bool
+    bad_rows: list
+
+    def __new__(cls, path, label=None, disclosure=None,
+                authoritative=False, bad_rows=None):
+        obj = super().__new__(cls, path or "")
+        obj.label = label
+        obj.disclosure = disclosure
+        obj.authoritative = authoritative
+        obj.bad_rows = list(bad_rows or [])
+        return obj
+
+
+def _gap_price_plausible(index_key, price):
+    """指数点位合理性检查（fail-closed）。
+
+    个股价位通常 <100，指数在千位以上（科创50 也在 500 以上）。
+    与 scripts/generate_report.py 的 _BAD_INDEX 守卫同源思路。
+    """
+    lo = GAP_INDEX_PRICE_MIN.get(index_key, 1000.0)
+    return lo <= price <= GAP_INDEX_PRICE_MAX
+
+
+def _gap_row_price(row_text):
+    """从指数行里提取价位（¥12.16 / 3653.22）。返回 float 或 None。
+
+    只在两种情形采信价位，避免把成交额/日期等数字误当点位：
+      ① 带 ¥/￥ 的单元格（报告里的标准写法）；
+      ② 紧跟指数名的第一列（纯数字，可带"点"后缀）。
+    其它位置/形态的数字一律视为"无价位列" → 保持旧行为（不判废）。
+    """
+    cells = [c.strip() for c in row_text.split("|")]
+    for i, c in enumerate(cells):
+        if not c or "%" in c:
+            continue
+        if c[0] in "¥￥":
+            m = re.fullmatch(r"[¥￥]\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*点?位?", c)
+        elif i == 0:
+            m = re.fullmatch(r"([0-9][0-9,]*(?:\.[0-9]+)?)\s*点?位?", c)
+        else:
+            m = None
+        if m:
+            try:
+                return float(m.group(1).replace(",", ""))
+            except ValueError:
+                return None
+    return None
+
+
+def _gap_find_index_row(content, aliases):
+    """在 md 内容里找某个指数的行 → (涨跌幅%, 价位或 None)；找不到返回 None。
+
+    ⚠️ v1.5 修复: regex 必须跨管道 .*?（不是 [^|]*?）—— 涨跌幅与指数名之间
+    隔着"¥价位"列，regex 必须能跨过中间的管道。
+    ⚠️ v2026-12-02: 一并抽出该行的价位列，供点位 sanity check 使用。
+    """
+    for alias in aliases:
+        for m in re.finditer(rf"\|\s*{re.escape(alias)}\s*\|([^\n]*)", content):
+            rest = m.group(1)
+            pm = re.search(r"([+-]?\d+\.\d+)\s*%", rest)
+            if not pm:
+                continue
+            return float(pm.group(1)), _gap_row_price(rest)
+    return None
+
+
+def _gap_should_verify(date_str, used_path):
+    """是否允许发起权威源网络校验。
+
+    ⚠️ 只对**真实同日报告**开启（REPORT_DIR 下、日期=今天）：
+      - 权威分钟线接口只服务最近交易日，非同日数据不可用；
+      - 合成/临时文件（单测用）绝不能触发网络请求。
+    显式传 verify_authoritative=True / authoritative={...} 可绕过此判断。
+    """
+    if not date_str or not used_path:
+        return False
+    try:
+        if date_str != datetime.now().strftime("%Y-%m-%d"):
+            return False
+        import os as _os2
+        return _os2.path.abspath(used_path).startswith(
+            _os2.path.abspath(REPORT_DIR) + _os2.sep)
+    except Exception:
+        return False
+
+
+def _sina_gap_prev_closes(symbols, timeout=8):
+    """新浪实时快照取昨收（hq.sinajs.cn 字段 [2]=昨收，[3]=当前价）。"""
+    url = "https://hq.sinajs.cn/list=" + ",".join(symbols)
+    resp = requests.get(url, timeout=timeout,
+                        headers={"User-Agent": UA,
+                                 "Referer": "https://finance.sina.com.cn"})
+    resp.encoding = "gbk"
+    out = {}
+    for line in (resp.text or "").strip().split("\n"):
+        if "=" not in line:
+            continue
+        sym = line.split("=")[0].split("_")[-1].strip()
+        parts = line.split("=")[1].strip('";\n ').split(",")
+        if len(parts) < 3:
+            continue
+        try:
+            out[sym] = float(parts[2])
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def _sina_gap_minute_bars(symbol, timeout=8):
+    """新浪 1 分钟 K 线（bar 时间戳为该分钟结束时刻）。"""
+    url = ("https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_{sym}/"
+           "CN_MarketDataService.getKLineData"
+           "?symbol={sym}&scale=1&ma=no&datalen=1023").format(sym=symbol)
+    resp = requests.get(url, timeout=timeout, headers={"User-Agent": UA})
+    text = resp.text or ""
+    i, j = text.find("["), text.rfind("]")
+    if i < 0 or j <= i:
+        return []
+    try:
+        import json as _json
+        return _json.loads(text[i:j + 1]) or []
+    except Exception:
+        return []
+
+
+def _fetch_gap_authoritative_snapshot(date_str, timeout=8):
+    """独立权威 14:45 快照：{指数key: 当日 14:45 涨跌幅(%)}；不可用返回 None。
+
+    ⚠️ 该接口只覆盖**最近几个交易日**，且 hq.sinajs.cn 的昨收只对**当前交易日**
+    有意义 —— 因此只允许当日同日使用（其它日期一律返回 None，退回文件解析）。
+    任何异常都静默降级为 None，绝不让网络故障打断战报生成。
+    """
+    try:
+        if not date_str:
+            return None
+        if date_str != datetime.now().strftime("%Y-%m-%d"):
+            return None
+        prev = _sina_gap_prev_closes(sorted(set(GAP_SINA_SYMBOLS.values())),
+                                     timeout=timeout)
+        if not prev:
+            return None
+        out = {}
+        for key, sym in GAP_SINA_SYMBOLS.items():
+            base = prev.get(sym)
+            if not base:
+                continue
+            bar = None
+            for b in _sina_gap_minute_bars(sym, timeout=timeout):
+                if str(b.get("day", "")).startswith(f"{date_str} 14:45"):
+                    bar = b
+                    break
+            if not bar:
+                continue
+            try:
+                close = float(bar["close"])
+            except (TypeError, ValueError, KeyError):
+                continue
+            out[key] = (close - base) / base * 100
+        return out or None
+    except Exception as exc:
+        print(f"[AAna] ⚠️ 权威 14:45 快照获取失败（降级为文件解析）: {exc}")
+        return None
+
+
+def _safe_fetch_authoritative(date_str, timeout=8):
+    """权威快照获取的**绝对安全**包装：任何异常都降级为 None，绝不打断战报。"""
+    try:
+        return _fetch_gap_authoritative_snapshot(date_str, timeout=timeout)
+    except Exception as exc:
+        print(f"[AAna] ⚠️ 权威 14:45 快照获取异常（降级为文件解析）: {exc}")
+        return None
+
+
+def realtime_gap_alert(indices, tail_paths, threshold_pct=2.0,
+                       date_str=None, authoritative=None,
+                       verify_authoritative=None):
     """对比 14:45 尾盘报告 vs 15:00 收盘数据。
-    Returns (md, has_alert) — 差距 >= 2pp 时返回警示md。
+    Returns (md, has_alert, rows, gap_source) — 差距 >= 2pp 时返回警示md。
     2026-06-11 实测科创50 14:45 +9.71% → 15:00 +0.62% 差 -9.09pp（巨幅反转！必须警示）。
 
     ⚠️ v1.13 关键修复:
     - tail_paths 改为路径列表（盘中优先 + 尾盘选股 fallback）
     - 只列已抓取到的指数（盘中报告指数列不固定）
     - regex 必须跨管道 .*?（v1.5 修复）
+
+    ⚠️ v2026-12-02 (P0) 加固:
+    - **指数点位 sanity check**：md 行里带价位时，价位量级不像指数（<1000，
+      科创50 <500）⇒ 该行其实是**个股**（上游把 000001→平安银行、
+      000688→国城矿业 写进了指数列）⇒ 丢弃该行，且**整列**视为不可信。
+    - **独立权威源交叉校验**：新浪 1 分钟 K 线 14:45 快照（+ hq 昨收）作为
+      第二数据源；与文件值偏差 >1pp 或文件存在失真行时，改用权威值并**明示**
+      文件指数列不可信；文件可信且一致时行为与旧版完全一致。
+    - 拿不到权威源时**fail closed**：文件指数列有失真行就不输出 Δ 结论。
     """
     import os as _os
     if isinstance(tail_paths, str):
         tail_paths = [tail_paths]
-    tail_content = None
-    used_path = None
-    for p in tail_paths:
-        if p and _os.path.exists(p):
-            try:
-                with open(p) as f:
-                    tail_content = f.read()
-                used_path = p
-                break
-            except Exception:
-                continue
-    if not tail_content:
-        return "", False, [], None
     name_map = {"sh000001": "上证指数", "sz399001": "深证成指",
                 "sz399006": "创业板指", "sz399005": "中小100",
                 "sz399300": "沪深300", "sh000688": "科创50"}
@@ -2639,27 +3296,157 @@ def realtime_gap_alert(indices, tail_paths, threshold_pct=2.0):
         "sz399300": ["沪深300", "沪深 300"],
         "sh000688": ["科创50", "科创 50"],
     }
-    rows, has_alert = [], False
-    for k, name in name_map.items():
-        # ⚠️ v1.5 修复: regex 必须跨管道 .*?（不是 [^|]*?）
-        m = None
-        for alias in name_aliases.get(k, [name]):
-            m = re.search(rf"\|\s*{re.escape(alias)}\s*\|.*?([+-]?\d+\.\d+)\s*%", tail_content)
-            if m:
-                break
-        if not m:
-            # ⚠️ v1.13 修复: 跳过缺失指数（如盘中报告无沪深300/中小100）
+    # ⚠️ 2026-12-07 修复（v1.49）: 候选路径必须**按"能否解析出指数行"筛选**，
+    # 不是按"文件是否存在"。上游 14:45 报告常年存在，但取数失败时
+    # `afternoon_analysis()` 只写了个空表头（"| 指数 | 涨跌 |" 之后无数据行），
+    # 旧代码在**第一个存在的文件**就 break → parsed=[] → 直接无行返回 →
+    # 战报打印"无 14:45 盘中报告且尾盘选股.md 不可用"——**两句话都是假的**：
+    # 14:45 报告确实存在，`尾盘选股.md` 也确实有 4 行可用指数（14:55 快照）。
+    # 修复: 逐个候选尝试，取**第一个真能解析出指数行**的文件；存在但无指数行
+    # 的源记入 `empty_sources`，供上层如实披露（"存在但指数列为空"）。
+    parsed = []          # [{key,name,v1445,price}] —— 文件解析结果（含价位）
+    used_path = None
+    tail_content = None
+    empty_sources = []   # 存在但解析不出任何指数行的候选源
+    for p in tail_paths:
+        if not p or not _os.path.exists(p):
             continue
-        v1445 = float(m.group(1))
+        try:
+            with open(p) as f:
+                content = f.read()
+        except Exception:
+            continue
+        rows_here = []
+        for k, name in name_map.items():
+            found = _gap_find_index_row(content, name_aliases.get(k, [name]))
+            if not found:
+                # ⚠️ v1.13 修复: 跳过缺失指数（如盘中报告无沪深300/中小100）
+                continue
+            rows_here.append({"key": k, "name": name,
+                              "v1445": found[0], "price": found[1]})
+        if rows_here:
+            parsed = rows_here
+            used_path = p
+            tail_content = content
+            break
+        empty_sources.append(p)
+    if not parsed and not empty_sources:
+        return "", False, [], None
+
+    # ---- ① 指数点位 sanity check（fail-closed）----
+    # 上游曾把**个股**写进指数列（000001→平安银行 ¥12.16 / 000688→国城矿业
+    # ¥17.88）。这类行的点位量级根本不是指数 ⇒ 该行数值不可信，不得进 Δ 表。
+    corrupt = []
+    for p in parsed:
+        if p["price"] is None:
+            continue          # 无价位列 → 保持旧行为（不判废）
+        if not _gap_price_plausible(p["key"], p["price"]):
+            corrupt.append(p)
+    corrupt_keys = {p["key"] for p in corrupt}
+    good_rows = [p for p in parsed if p["key"] not in corrupt_keys]
+
+    # ---- ② 独立权威源（新浪 1 分钟 K 线 14:45 快照）交叉校验 ----
+    # 只有真实同日报告才发起网络请求（单测用的合成文件绝不触网）。
+    # ⚠️ v1.49: `used_path` 为 None（所有候选都没有指数行）时，仍允许用
+    # 第一个**存在**的候选源做准入判断 —— 否则"报告存在但指数列为空"的
+    # 场景下永远不会尝试权威快照，而它恰恰是唯一可用的 14:45 基准。
+    auth = None
+    _verify_path = used_path or (empty_sources[0] if empty_sources else None)
+    if authoritative is not None:
+        auth = authoritative or None          # 显式注入（测试/调用方指定）
+    elif verify_authoritative is True:
+        auth = _safe_fetch_authoritative(date_str)
+    elif verify_authoritative is not False and _gap_should_verify(date_str, _verify_path):
+        auth = _safe_fetch_authoritative(date_str)
+
+    # 文件值 vs 权威值：记录全部偏差（披露用），>1pp 判定为"实质性不一致"
+    diffs = []
+    if auth:
+        for p in good_rows:
+            a = auth.get(p["key"])
+            if a is None:
+                continue
+            diffs.append((p, a, abs(a - p["v1445"])))
+    material = [d for d in diffs if d[2] > GAP_AUTH_MISMATCH_PP]
+
+    base = _os.path.basename(used_path) if used_path else "14:45 盘中报告"
+    detail = []
+    if corrupt:
+        detail.append("指数列存在失真行（" + "；".join(
+            f"{p['name']} 价位 ¥{p['price']:.2f} 疑似个股串入（非指数点位）"
+            for p in corrupt) + "）")
+    if material:
+        detail.append(f"指数列与新浪分钟线 14:45 快照不一致（偏差 >{GAP_AUTH_MISMATCH_PP:.0f}pp：" + "；".join(
+            f"{p['name']} 文件 {p['v1445']:+.2f}% vs 权威 {a:+.2f}%（差 {d:.2f}pp）"
+            for p, a, d in material) + "）")
+
+    # ---- ③ 决定 Δ 表用哪份数据 ----
+    # 权威源与文件不一致（或文件本身有失真行）⇒ 以权威值为准，并明示文件不可信。
+    use_auth = bool(auth) and (bool(corrupt) or bool(material))
+    # ⚠️ 2026-12-07 新增（v1.49）: **文件一个指数行都没有**（上游 14:45 报告
+    # 指数列为空）但权威快照可用的场景 —— 旧代码此时 `parsed`/`good_rows` 均为空，
+    # table 为空 → 直接返回无行 → 战报只能打印"无法对比"。但权威快照本身
+    # 就是完整的 14:45 基准，完全够用 → 直接用权威源单独成表。
+    auth_only = (not parsed) and bool(auth)
+    if auth_only:
+        _auth_map = auth or {}
+        table = [(k, name_map[k], v) for k, v in _auth_map.items() if k in name_map]
+        src_label = GAP_AUTH_LABEL
+        disclosure = ("⚠️ 上游报告**存在但指数列为空**（取数失败时只写了一行表头），"
+                      "已改用新浪分钟线 14:45 快照（独立校验）作为 14:45 基准值；")
+    elif use_auth:
+        # 权威值逐指数取代文件值；权威源未覆盖且文件行本身可信的，保留文件值。
+        table = []
+        for p in parsed:
+            a = auth.get(p["key"])
+            if a is not None:
+                table.append((p["key"], p["name"], a))
+            elif p["key"] not in corrupt_keys:
+                table.append((p["key"], p["name"], p["v1445"]))
+            # 失真行且权威源未覆盖 ⇒ 丢弃该行（fail closed）
+        src_label = GAP_AUTH_LABEL
+        disclosure = (f"⚠️ {base} 的" + "、".join(detail) +
+                      "，该文件指数列不可信；已改用新浪分钟线 14:45 快照（独立校验）"
+                      "作为 14:45 基准值；")
+    else:
+        table = [(p["key"], p["name"], p["v1445"]) for p in good_rows]
+        src_label = None
+        if corrupt:
+            # 无权威源可校验 ⇒ fail closed：失真行不进 Δ 表，并明示该源不可信。
+            disclosure = (f"⚠️ {base} 的" + "；".join(detail) +
+                          "，该源 14:45 指数列不可信（无独立快照可交叉校验，"
+                          "以下数值未经独立验证）；以下 Δ 表仅含未被判定失真的"
+                          "指数，结论仅供参考；")
+        else:
+            disclosure = ""
+
+    rows, has_alert = [], False
+    for k, name, v1445 in table:
         v1500 = indices.get(k, {}).get("change_pct", 0)
         delta = v1500 - v1445
         if abs(delta) >= threshold_pct:
             has_alert = True
         rows.append((name, v1445, v1500, delta))
+    gap_source = _GapSource(used_path or (empty_sources[0] if empty_sources else None),
+                             label=src_label, disclosure=disclosure,
+                             authoritative=bool(use_auth or auth_only),
+                             bad_rows=[(p["name"], p["price"]) for p in corrupt])
     if not rows:
-        return "", False, [], used_path
+        # ⚠️ v1.49: 报告存在但指数列为空、且权威源也取不到 —— 必须如实说清
+        # "文件存在但无指数行"，不能笼统归为"无 14:45 盘中报告"（那会让人
+        # 以为报告没生成，实际是上游取数失败导致指数表为空）。
+        if empty_sources:
+            gap_source.disclosure = (
+                f"⚠️ {_os.path.basename(empty_sources[0])} **存在但指数列为空**"
+                "（上游取数失败时只写入表头），且新浪分钟线快照不可用 —— "
+                "无法计算 14:45→15:00 时点差；")
+        return "", False, [], gap_source
+    # ⚠️ fail closed: 文件指数列已判定失真、又没有权威源可替换时，**不输出**
+    # 自信的 Δ 结论（哪怕某行 Δ 超阈值）—— 上层只会看到披露文本。
+    if corrupt and not use_auth:
+        return "", False, rows, gap_source
     if not has_alert:
-        return "", False, rows, used_path
+        return "", False, rows, gap_source
     md = "\n⚠️ **数据口径警示**（14:45 尾盘 vs 15:00 收盘 时点差）\n\n"
     md += "| 指数 | 14:45 尾盘 | 15:00 收盘 | 时点差 | 方向 |\n"
     md += "|:----:|:---------:|:---------:|:------:|:----:|\n"
@@ -2672,8 +3459,13 @@ def realtime_gap_alert(indices, tail_paths, threshold_pct=2.0):
             arrow = "📉 修正"
         md += f"| {name} | {v1445:+.2f}% | {v1500:+.2f}% | {delta:+.2f} pp | {arrow} |\n"
     md += f"\n> 14:45 盘中建议与收盘差异 > {threshold_pct}pp，请以本盘后战报为准。\n"
-    md += f"> 数据源：{used_path}（共 {len(rows)}/6 指数）\n"
-    return md, True, rows, used_path
+    if use_auth:
+        md += f"> 数据源：{GAP_AUTH_LABEL}（共 {len(rows)}/6 指数）\n"
+    else:
+        md += f"> 数据源：{used_path}（共 {len(rows)}/6 指数）\n"
+    if disclosure:
+        md += f"> {disclosure}\n"
+    return md, True, rows, gap_source
 
 
 def phase12_section(date_str, rc, nd):
@@ -2778,27 +3570,96 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         )
         # ⚠️ 2026-10-21 修复: bottom 现在是"最差在前"（ds 端已排好），
         # 旧代码用 [-5:] 会取到跌幅榜里最不差的几条 → 跌幅榜标签与内容相反。
+        # ⚠️ 2026-11-30（v1.46）: 经 `_industry_bottom_rows()` 取数 ——
+        # 数据残缺（complete=False）时返回空，**不把上涨板块当跌幅榜渲染**。
         bottom_text = " / ".join(
-            f"{row['name']} {row['change_pct']:+.2f}%" for row in industry["bottom"][:5]
+            f"{row['name']} {row['change_pct']:+.2f}%"
+            for row in _industry_bottom_rows(industry)[:5]
         )
         # ⚠️ 2026-10-27 修复（来源标注缺陷）: 东财双域断连时降级到同花顺行业板块，
         # 旧代码硬编码"东财行业"标签 → 数据来自 THS 却标"东财"，来源标注失实。
         ind_source = industry.get("source", "")
         if ind_source == "ths":
             ind_label = "同花顺行业"
+        elif ind_source == "tx":
+            # ⚠️ 2026-11-30（v1.46）: 腾讯是**申万一级**（31 个），
+            # 与同花顺 90 / 东财 496 粒度不同 → 标注口径，避免横向误比。
+            ind_label = "腾讯行业（申万一级）"
         elif "push2" in ind_source:
             ind_label = "东财行业"
         else:
             ind_label = "行业"
         md += f"📈 **{ind_label}涨幅 Top5：** {top_text}\n"
-        md += f"📉 **{ind_label}跌幅 Bottom5：** {bottom_text}\n"
+        # ⚠️ 2026-11-30（v1.46）: **残缺数据不得渲染成"跌幅榜"**。
+        # 同花顺行业页按涨跌幅**降序**排列，只拿到第 1 页（50/90）时，
+        # `bottom` 实际是"涨幅榜第 46~50 名"—— 全是上涨的板块。
+        # 2026-11-30 实测截断时战报输出「跌幅 Bottom5：医疗服务 **+2.65%** /
+        # 轨交设备 +2.67% / …」，**把上涨板块标成跌幅榜**，
+        # 而真正的跌幅榜（公路铁路运输 -0.72% / 银行 -0.65%）在未抓到的第 2 页。
+        # 与 v1.28（东财涨幅/跌幅榜标签与内容相反）同族。
+        _ind_complete = industry.get("complete")
+        if _ind_complete is False:
+            md += (f"⚠️ **{ind_label}跌幅榜暂缺**（仅取到 "
+                   f"{industry.get('returned', 0)}/{industry.get('universe', 0)} 个板块，"
+                   "第 2 页被 WAF 拦截 —— 取到的都是**涨幅榜前段**，"
+                   "**不可当作跌幅榜**，真正的领跌板块未取到）\n")
+        else:
+            # ⚠️ **2026-12-08 新增（v1.49）**: 普涨日里"跌幅榜"可能**全是正数**
+            # —— 跌幅榜是**相对排序**（涨得最少的排前面），不是"下跌的板块"。
+            # 2026-12-08 实战：90 个板块 **88 个收涨**，仅白酒 -0.67% /
+            # 银行 -0.25% 收跌，但战报照常打印「📉 跌幅 Bottom5：白酒 -0.67% /
+            # 银行 -0.25% / **保险 +0.76%** / **机场航运 +1.06%** /
+            # **公路铁路运输 +1.47%**」—— 把**上涨**板块挂在"跌幅"标题下，
+            # 与 v1.28（东财标签与内容相反）/ v1.46（残缺数据当跌幅榜）同族。
+            # 修复: 当**末位仍为正**时改用中性标题"涨幅榜末位（今日普涨）"
+            # 并披露收涨/收跌板块数；只有真正含负数时才叫"跌幅 Bottom5"。
+            _b_rows = _industry_bottom_rows(industry)
+            _b_max = max((float(r.get("change_pct", 0)) for r in _b_rows), default=0.0)
+            _b_min = min((float(r.get("change_pct", 0)) for r in _b_rows), default=0.0)
+            _up_b = industry.get("up_boards")
+            _down_b = industry.get("down_boards")
+            _tot_b = industry.get("total") or industry.get("universe") or len(_b_rows)
+            _b_neg_n = sum(1 for r in _b_rows if float(r.get("change_pct", 0)) < 0)
+            if _b_rows and _b_max > 0:
+                # 榜单里**混有上涨板块** → "跌幅 Bottom5"这个标题不成立
+                # （2026-12-08: 白酒 -0.67% / 银行 -0.25% 之后紧跟
+                #  保险 +0.76% / 机场航运 +1.06% / 公路铁路运输 +1.47%）。
+                _cnt_b = (f"{_up_b}/{_tot_b} 板块收涨" if _up_b is not None
+                          else "全市场多数板块收涨")
+                _mixed = (f"其中仅 {_b_neg_n} 个实际下跌" if _b_neg_n else "无一下跌")
+                md += (f"📉 **{ind_label}涨幅榜末位（相对排序，非跌幅榜）：** "
+                       f"{bottom_text}\n> 口径：{_cnt_b}；末位{_mixed} —— "
+                       f"跌幅榜为**相对排序**（涨得最少者居前），"
+                       f"正数表示该板块**仍在上涨**。\n")
+            else:
+                md += f"📉 **{ind_label}跌幅 Bottom5：** {bottom_text}\n"
         if ind_source == "ths":
             md += (f"> 口径：东财行业板块不可用（{industry.get('error', '原因未知')}），"
                    f"已降级同花顺行业板块（{industry.get('returned', 0)}/"
                    f"{industry.get('universe', 0)} 个）。\n")
+        elif ind_source == "tx":
+            # ⚠️ 2026-11-30（v1.46）: 腾讯是**申万一级**（31 个），
+            # 与同花顺 90 / 东财 496 粒度不同 → 必须披露口径，
+            # 否则用户会拿申万一级的"电子 +6.66%"去和同花顺的
+            # "半导体 +7.56%"直接比大小（不同口径，不可比）。
+            md += (f"> 口径：东财行业板块不可用，已降级**腾讯行业（申万一级，"
+                   f"{industry.get('returned', 0)}/{industry.get('universe', 0)} 个）**。"
+                   f"⚠️ 申万一级只有 31 个板块，**粒度比同花顺 90 / 东财 496 粗**，"
+                   f"板块名与涨跌幅**不可与其它口径直接对比**"
+                   f"（同花顺亦被 WAF 拦截: {industry.get('error', '无数据')}）。\n")
         else:
             md += (f"> 口径：已分页拉取 {industry.get('returned', 0)}/{industry.get('universe', 0)} "
                    f"个行业板块（m:90+t:2 全量）。")
+            # ⚠️ 2026-12-03 新增（v1.47）: **分页被截断**时不得宣称"已分页拉取全量"。
+            # 东财 `industry_comparison()` 的分页是 `except: break`（单页失败即静默
+            # 截断），实测 2026-12-03 只取到 200/496 —— 旧文案仍写"已分页拉取
+            # 200/496 个行业板块（m:90+t:2 全量）"，**读起来像拉全了**，
+            # 而实际上只覆盖了涨幅靠前的 200 个（真正的领跌板块全在未取到的页）。
+            if industry.get("complete") is False:
+                md += (f"⚠️ **分页中途失败，实际只取到 "
+                       f"{industry.get('returned', 0)}/{industry.get('universe', 0)} "
+                       "个板块**（东财分页遇错即截断）—— 覆盖的是**涨幅前段**，"
+                       "**领跌板块未取到**，故上方不列跌幅榜。")
             # ⚠️ 2026-11-20 新增（v1.43）: 剔除迷你"伪行业"板块的数目须**如实披露**，
             # 否则用户无法判断榜单是否被 1~2 只成分股的板块占位。
             _tiny = int(industry.get("tiny_dropped") or 0)
@@ -2828,10 +3689,13 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
     # 且"明日观察要点"会据此建议"关注 AI漫剧/光刻胶 龙头"（等于建议用户
     # 去追一个当日只有 2 只涨停票支撑的伪主线）。
     # 披露规则: 最高频次 < 4 → 如实说明"无绝对主线"，不把低频次当主线推。
-    _max_theme_cnt = max((ct.get(t, 0) for t in themes), default=0)
+    # ⚠️ 2026-12-04 修订（v1.48）: 阈值与频次改由 `_theme_concentration()`
+    # **单一真源**提供 —— 旧代码在此处**另算一遍** `max(ct.get(t) for t in themes)`，
+    # 与「明日观察要点」段（v1.47 已改为复用 `_main_line_note()`）口径可能漂移。
+    _max_theme_cnt, _total_themes, _top_theme = _theme_concentration(themes, ct)
     if _max_theme_cnt and _max_theme_cnt < 4:
         md += (f"> ⚠️ **今日无绝对主线**：全天涨停仅 {hot_count} 只，题材最高频次仅 "
-               f"**{_max_theme_cnt} 次**（题材总数 {len(ct)}）—— 涨停高度分散，"
+               f"**{_max_theme_cnt} 次**（题材总数 {_total_themes}）—— 涨停高度分散，"
                f"上述题材**不构成可跟随的主线**，追高胜率低；"
                f"「明日观察要点」中的主线建议请按**低置信度**对待。\n")
 
@@ -3013,9 +3877,7 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         md += (f"3️⃣ **防御方向：** {_defensive_direction_crash_day(industry)}；"
                f"同时 {_growth_bottom_industries(industry)} 属杀跌重灾区，勿抄底\n")
         md += (f"　　**主线（低置信度）：** 观察{', '.join(themes[:4])}龙头次日溢价 —— "
-               f"今日涨停仅 {hot_count} 只、题材最高频次 "
-               f"{max((ct.get(t, 0) for t in themes), default=0)} 次，"
-               f"涨停高度分散，**不宜据此追高**\n")
+               f"{_main_line_note(themes, ct, hot_count)}\n")
     elif market_avg < -3.0:
         md += f"1️⃣ **大盘性质：** ⚠️ 极端情绪日！四大指数平均 {market_avg:+.2f}%，关注明日缩量止跌信号\n"
         md += f"2️⃣ **回避：** {_chase_band_hint(hit_rows)}（系统性杀跌时回吐最明显）\n"
@@ -3025,11 +3887,17 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
     elif max_delta >= 3.5:
         md += f"1️⃣ **大盘性质：** 📈 假平稳真急涨型！最大正时点差 {max_delta:+.2f}pp，14:45 谨慎判断被收盘强势推翻；明日先验量能，避免高潮追涨\n"
         md += f"2️⃣ **主线持续性：** {', '.join(themes[:3])}龙头若高开不回落且成交不萎缩50%，反弹结构延续；集体低开则防一日游\n"
-        continuation = (f"{sum(1 for r in hit_rows if r[4] < 0)}/{len(hit_rows)}延续性转弱"
-                        if hit_rows else "候选池缺失")
-        md += (f"3️⃣ **候选池修正：** {len(positives)}/{len(hit_rows)}命中但"
-               f"仅较上证 {avg - sh_pct:+.2f}pp、较四大核心指数 {avg - market_avg:+.2f}pp；"
-               f"{continuation}，不追昨日+4%强势股，优先今日新主线回踩确认标的\n")
+        # ⚠️ 2026-11-30 新增（v1.46）: 本分支原先**自己拼**候选池文案:
+        #   f"{len(positives)}/{len(hit_rows)}命中但仅较上证 {avg - sh_pct:+.2f}pp…"
+        # 当日候选池为空（冰点守卫短路）时 `avg` 是**空集的 0.0** → 战报输出
+        # 「0/0命中但仅较上证 -1.89pp、较四大核心指数 -3.67pp」——
+        # **给用户一个不存在的平均值**，且无视同屏已算出的 T+1 闭环复核
+        # （2026-11-30 实测 0/2 = 0.0% / 均值 -0.77% / 超额 -2.65pp）。
+        # 这正是 v1.44 抽出 `_pool_advice_line()` 要根治的缺陷，但**该分支
+        # 当时没被改到**（v1.45 的教训：修「先验证据再断言」必须遍历全部
+        # 同族分支）。此处改为复用 `_pool_advice_line()` 单一真源。
+        md += (f"3️⃣ **候选池修正：** {_pool_advice_line(hit_rows, positives, avg, sh_pct, t1)}；"
+               f"回避 {_chase_band_hint(hit_rows)}，优先今日新主线回踩确认标的\n")
     elif min_delta <= -3.5:
         md += f"1️⃣ **大盘性质：** ⚠️ 假突破后尾盘跳水型！最深时点差 {min_delta:+.2f}pp，盘中建议已被收盘推翻\n"
         md += "2️⃣ **回避：** 追高强势股与高Beta小盘股，先看次日开盘量能\n"
@@ -3043,8 +3911,7 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
                f"今日是**跌多涨少**的结构，防御板块相对抗跌即为当日有效方向；"
                f"同时 {_growth_bottom_industries(industry)} 属杀跌重灾区，勿抄底\n")
         md += (f"　　**主线（低置信度）：** 关注{', '.join(themes[:3])}能否扛住杀跌 —— "
-               f"今日涨停仅 {hot_count} 只、题材最高频次 {max((ct.get(t, 0) for t in themes), default=0)} 次，"
-               f"**无绝对主线**，不建议据此追高\n")
+               f"{_main_line_note(themes, ct, hot_count)}\n")
     elif (flip := _find_v_flip(gap_rows, market_avg)) is not None:
         # ⚠️ 2026-10-21 新增（v1.28）: 单点 V 型反转 → 盘中读数被收盘推翻
         # ⚠️ 2026-11-23 修订（v1.44）: 改用 `_find_v_flip()` **单一真源**。
@@ -3110,13 +3977,13 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         # 在这种日子里恰好买在今日最弱的板块（当日白酒/证券/银行/保险全跌）。
         md += (f"1️⃣ **大盘性质：** 📈 成长领涨型（结构性走强）—— 创业板 {cyb_pct:+.2f}% / "
                f"科创50 {kc50_pct:+.2f}% 明显强于上证 {sh_pct:+.2f}%，"
-               f"四大核心指数均值 {market_avg:+.2f}%；属成长主导的**结构性**上涨，"
-               f"非普涨，明日看点是成长能否延续、主板能否补涨\n")
+               f"四大核心指数均值 {market_avg:+.2f}%；{_breadth_phrase(industry)}，"
+               f"明日看点是成长能否延续、主板能否补涨\n")
         md += (f"2️⃣ **主线持续性：** {', '.join(themes[:3])} — 延续条件：龙头不跌停、"
                f"成交不萎缩50%；{_growth_top_industries(industry)}，"
                f"明日若成长高开回落而主板补涨，说明是单日资金切换而非趋势\n")
         md += (f"3️⃣ **防御方向：** ⚠️ 今日{_defensive_weak_industries(industry)}，"
-               "「央企/红利对冲」在成长领涨日恰好买在弱势侧 —— 明日防御应转向"
+               f"{_defensive_hedge_note(industry)} —— 明日防御应转向"
                f"**跟随主线的高景气分支**（当日涨幅榜前列："
                f"{_growth_top_branch_names(industry)}），红利仅作低位观察而非对冲盘\n")
     elif (kc50_pct >= 1.5 and cyb_pct <= 0.0 and other_5_avg is not None
@@ -3127,8 +3994,8 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         md += (f"1️⃣ **大盘性质：** 📈 科创50 单点独涨型（结构性分化）—— 科创50 "
                f"{kc50_pct:+.2f}% 独强，而创业板 {cyb_pct:+.2f}% / 上证 {sh_pct:+.2f}% "
                f"普跌（其余 5 指数均值 {other_5_avg:+.2f}%），四大核心均值仅 "
-               f"{market_avg:+.2f}%；属**单一方向（科创/半导体链）资金抱团**，"
-               f"非普涨，明日看点是科创50 能否延续、其余板块能否止跌\n")
+               f"{market_avg:+.2f}%；{_breadth_phrase(industry, '属**单一方向（科创/半导体链）资金抱团**')}，"
+               f"明日看点是科创50 能否延续、其余板块能否止跌\n")
         md += (f"2️⃣ **主线持续性：** {', '.join(themes[:3])} — 延续条件：龙头不跌停、"
                f"成交不萎缩50%；当日强势方向为 {_kc50_lead_themes(themes)}，"
                f"明日若科创50 高开回落而主板补涨，说明是单日资金切换而非趋势\n")
@@ -3148,8 +4015,8 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         md += (f"1️⃣ **大盘性质：** 📈 创业板 单点独涨型（结构性分化）—— 创业板 "
                f"{cyb_pct:+.2f}% 独强（深证 {sz_pct:+.2f}% 跟上），而科创50 "
                f"{kc50_pct:+.2f}% 翻绿、上证 {sh_pct:+.2f}% / 沪深300 {hs300_pct:+.2f}% "
-               f"滞涨，四大核心均值 {market_avg:+.2f}%；属**单一方向（创业板成长主线）"
-               f"资金抱团**，非普涨，明日看点是创业板能否延续、科创50/主板能否跟上\n")
+               f"滞涨，四大核心均值 {market_avg:+.2f}%；{_breadth_phrase(industry, '属**单一方向（创业板成长主线）资金抱团**')}，"
+               f"明日看点是创业板能否延续、科创50/主板能否跟上\n")
         md += (f"2️⃣ **主线持续性：** {', '.join(themes[:3])} — 延续条件：龙头不跌停、"
                f"成交不萎缩50%；当日强势方向为 {_cyb_lead_themes(themes)}，"
                f"明日若创业板高开回落而主板补涨，说明是单日资金切换而非趋势\n")
@@ -3157,15 +4024,44 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
                "红利/防御在成长单边走强日**没有对冲价值**，勿作底仓；仓位应集中在"
                f"**跟随创业板主线的成长分支**（当日涨幅榜前列："
                f"{_growth_top_branch_names(industry)}）；{_pool_advice_line(hit_rows, positives, avg, sh_pct, t1)}\n")
+    elif _cyb_single_dump(cyb_pct, kc50_pct, other_idx_pcts):
+        # ⚠️ 2026-12-04 新增（v1.48）: **创业板 单点独跌型** 建议分支 —— 与
+        # 上面「创业板 单点独涨型」是**镜像场景**（下跌方向），此前没有对应
+        # 建议分支 → 战报「市场特征」与「明日观察要点」两屏各说各话。
+        # 2026-12-04 实战: 创业板 **-4.48%** / 深证 -3.03% / 中小100 -2.56%
+        # / 科创50 -1.60% / 沪深300 -1.33% / 上证 -1.24%；全市场 **88/90
+        # 板块下跌**，仅白酒 +2.23% / 银行 +0.40% 收涨 → 杀跌高度集中在
+        # **创业板成长链**（电子化学品 -7.52% / 元件 -6.48% / 电池 -6.02% /
+        # 能源金属 -6.29%），主板与红利防御逆势抗跌。
+        # 建议必须指向"**回避创业板成长链 + 跟随当日真正抗跌方向**"，
+        # **不能**套用"红利防御对冲"（当日红利确实抗跌，但抗跌家数仅 2/90，
+        # 且涨幅微弱 → 必须如实披露其"不构成有效防御"，见 _defensive_direction_crash_day）。
+        md += (f"1️⃣ **大盘性质：** 📉 创业板 单点独跌型（结构性分化）—— 创业板 "
+               f"{cyb_pct:+.2f}% 单点重挫，而科创50 {kc50_pct:+.2f}% / 上证 "
+               f"{sh_pct:+.2f}% / 沪深300 {hs300_pct:+.2f}% 相对抗跌，四大核心均值 "
+               f"{market_avg:+.2f}%；杀跌**高度集中在创业板成长链**而非全市场普跌，"
+               f"明日看点是创业板链能否止跌、主板红利抗跌能否延续\n")
+        md += (f"2️⃣ **主线持续性：** {', '.join(themes[:3])} — 延续条件：龙头不跌停、"
+               f"成交不萎缩50%；{_growth_bottom_industries(industry)}，"
+               f"先看企稳再接\n")
+        md += (f"3️⃣ **防御方向：** {_defensive_direction_crash_day(industry)}；"
+               f"回避创业板成长链的追跌反弹，{_pool_advice_line(hit_rows, positives, avg, sh_pct, t1)}，"
+               f"回避 {_chase_band_hint(hit_rows)}\n")
     else:
         md += f"1️⃣ **大盘：** 上证 {sh_pct:+.2f}%，{'强势' if sh_pct > 1.5 else ('震荡偏弱' if sh_pct < -1 else '震荡')}；关注明日开盘30分钟量能\n"
         md += f"2️⃣ **主线：** {', '.join(themes[:3])} — 延续条件：龙头不跌停、成交不萎缩50%\n"
-        # ⚠️ 2026-11-09 修订（v1.36）: "央企/红利股作为底仓对冲"是**写死**的措辞。
-        # v1.31/v1.33/v1.35 已连续三次记录"红利对冲"建议买在当日最弱板块
-        # （写死的板块名/方向不随当日行情变）。本兜底分支是**最常走**的分支，
-        # 同样必须数据驱动: 按当日涨幅榜里的红利防御真实表现给方向。
+        # ⚠️ 2026-12-03 新增（v1.47）: 兜底分支**必须**给出候选池指引。
+        # 旧代码兜底分支只有"大盘/主线/防御方向"三条 —— 当日候选池**全军覆没**
+        # （2026-12-03 实战: 0/3 命中、均值 -3.39%、**3/3 负延续**、Δ均值
+        # -7.00pp、baseline 均值 +3.61%）时，"明日观察要点"整段**只字未提**
+        # 候选池 → 用户看完战报不知道池子为何全灭、该回避哪一类标的。
+        # 与 v1.44 `_pool_advice_line()` 同一纪律：**有数据就说数据**，
+        # 池子失效时必须显式给出失效证据 + 回避区间（`_chase_band_hint()`
+        # 按当日**真实 baseline** 给区间，不写死）。
         md += (f"3️⃣ **防御方向：** {_defensive_strong_industries(industry)} —— "
-               "防御方向按当日真实涨跌选，不要凭固定印象买红利\n")
+               "防御方向按当日真实涨跌选，不要凭固定印象买红利；"
+               f"{_pool_advice_line(hit_rows, positives, avg, sh_pct, t1)}，"
+               f"回避 {_chase_band_hint(hit_rows)}\n")
     if gap_md:
         # 外发正文只保留数据源文件名，不泄露本机绝对路径。
         gap_md = re.sub(r"(?<=数据源：)(?:/[^\s（]+/)+", "", gap_md)
@@ -3174,14 +4070,40 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         # ⚠️ 2026-10-27 修复（时点差静默缺失缺陷）: 未触发也必须显式披露
         # （skill v1.13/v1.19 规范），否则"盘中报告缺失的静默降级"与
         # "稳态日"在战报里不可区分。
+        # ⚠️ v2026-12-02: 权威源接管 / 文件指数列失真时，**不得**再打印
+        # _gap_source_warning() 的"真实盘中快照"背书 —— 那是对未核验源的信任断言。
         src_name = (gap_source or "").rsplit("/", 1)[-1]
         max_abs = max((abs(r[3]) for r in gap_rows), default=0.0)
-        src_warn = _gap_source_warning(gap_source, date_str)
+        _gs_label = getattr(gap_source, "label", None)
+        _gs_disc = getattr(gap_source, "disclosure", None)
+        if _gs_label:
+            # 14:45 数值来自权威分钟线快照 —— 数据源标签换成权威源，并披露文件问题
+            src_name = _gs_label
+            src_warn = (_gs_disc or "").rstrip("；") + "；"
+            tail = "最大 |Δ| {x:.2f}pp < 2.0pp 阈值未触发，盘中信号与收盘方向一致。"
+        elif _gs_disc:
+            # 文件指数列失真且无权威源可校验 —— 只披露，不背书
+            src_warn = _gs_disc
+            tail = ("最大 |Δ| {x:.2f}pp —— ⚠️ 该源指数列存在失真行，"
+                    "Δ 数值不可信，不作为时点差结论。")
+        else:
+            src_warn = _gap_source_warning(gap_source, date_str)
+            tail = "最大 |Δ| {x:.2f}pp < 2.0pp 阈值未触发，盘中信号与收盘方向一致。"
         md += (f"\n> 时点差：数据源 {src_name}（{len(gap_rows)}/6 指数）{src_warn}"
-               f"最大 |Δ| {max_abs:.2f}pp < 2.0pp 阈值未触发，盘中信号与收盘方向一致。\n")
+               + tail.format(x=max_abs) + "\n")
     else:
-        md += ("\n> 时点差：⚠️ 无 14:45 盘中报告且尾盘选股.md 不可用，"
-               "无法对比盘中→收盘；以下全部按 15:00 收盘数据复盘。\n")
+        # ⚠️ 2026-12-07 修复（v1.49）: 旧文案写死"无 14:45 盘中报告且尾盘选股.md
+        # 不可用"—— 2026-12-07 实战里**两句话都是假的**：14:45 报告确实存在
+        # （只是指数列为空），尾盘选股.md 也确实存在（14:55，有 4 行指数）。
+        # 现在按 gap_source.disclosure 如实区分三种情形：文件不存在 /
+        # 文件存在但指数列为空 / 权威源也取不到。
+        _disc_else = getattr(gap_source, "disclosure", None) if gap_source else None
+        if _disc_else:
+            md += (f"\n> 时点差：{_disc_else.rstrip('；')}；"
+                   "以下全部按 15:00 收盘数据复盘。\n")
+        else:
+            md += ("\n> 时点差：⚠️ 无 14:45 盘中报告且尾盘选股.md 不可用，"
+                   "无法对比盘中→收盘；以下全部按 15:00 收盘数据复盘。\n")
 
     # v2026-09-09 (Phase 12): 根因分析 + 次日调参摘要
     # 读 data/daily_root_cause.json + data/next_day_strategy.json, 拼成飞书卡片
