@@ -8492,9 +8492,200 @@
       "reason": "止损/止盈/到期",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "603306",
+      "name": "华懋科技",
+      "action": "buy",
+      "price": 44.48,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "603666",
+      "name": "亿嘉和",
+      "action": "buy",
+      "price": 30.05,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "600520",
+      "name": "三佳科技",
+      "action": "buy",
+      "price": 23.39,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "002979",
+      "name": "雷赛智能",
+      "action": "buy",
+      "price": 49.46,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "603696",
+      "name": "安记食品",
+      "action": "buy",
+      "price": 11.77,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "001360",
+      "name": "南矿集团",
+      "action": "buy",
+      "price": 18.15,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "002357",
+      "name": "富临运业",
+      "action": "buy",
+      "price": 10.07,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "000782",
+      "name": "恒申新材",
+      "action": "buy",
+      "price": 7.32,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "001331",
+      "name": "胜通能源",
+      "action": "buy",
+      "price": 27.32,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 90",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "603286",
+      "name": "日盈电子",
+      "action": "buy",
+      "price": 53.48,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 90",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "603306": {
+      "date": "2026-12-08",
+      "name": "华懋科技",
+      "shares": 100,
+      "entry_price": 44.48,
+      "highest_price": 44.48,
+      "entry_date": "2026-12-08"
+    },
+    "603666": {
+      "date": "2026-12-08",
+      "name": "亿嘉和",
+      "shares": 100,
+      "entry_price": 30.05,
+      "highest_price": 30.05,
+      "entry_date": "2026-12-08"
+    },
+    "600520": {
+      "date": "2026-12-08",
+      "name": "三佳科技",
+      "shares": 100,
+      "entry_price": 23.39,
+      "highest_price": 23.39,
+      "entry_date": "2026-12-08"
+    },
+    "002979": {
+      "date": "2026-12-08",
+      "name": "雷赛智能",
+      "shares": 100,
+      "entry_price": 49.46,
+      "highest_price": 49.46,
+      "entry_date": "2026-12-08"
+    },
+    "603696": {
+      "date": "2026-12-08",
+      "name": "安记食品",
+      "shares": 100,
+      "entry_price": 11.77,
+      "highest_price": 11.77,
+      "entry_date": "2026-12-08"
+    },
+    "001360": {
+      "date": "2026-12-08",
+      "name": "南矿集团",
+      "shares": 100,
+      "entry_price": 18.15,
+      "highest_price": 18.15,
+      "entry_date": "2026-12-08"
+    },
+    "002357": {
+      "date": "2026-12-08",
+      "name": "富临运业",
+      "shares": 100,
+      "entry_price": 10.07,
+      "highest_price": 10.07,
+      "entry_date": "2026-12-08"
+    },
+    "000782": {
+      "date": "2026-12-08",
+      "name": "恒申新材",
+      "shares": 100,
+      "entry_price": 7.32,
+      "highest_price": 7.32,
+      "entry_date": "2026-12-08"
+    },
+    "001331": {
+      "date": "2026-12-08",
+      "name": "胜通能源",
+      "shares": 100,
+      "entry_price": 27.32,
+      "highest_price": 27.32,
+      "entry_date": "2026-12-08"
+    },
+    "603286": {
+      "date": "2026-12-08",
+      "name": "日盈电子",
+      "shares": 100,
+      "entry_price": 53.48,
+      "highest_price": 53.48,
+      "entry_date": "2026-12-08"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -10764,6 +10955,128 @@
       "total_pnl_pct": -2.52,
       "realized_pnl": -2524.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-08",
+      "cash": 69927.0,
+      "position_value": 27549.0,
+      "total_value": 97476.0,
+      "daily_pnl": 0.0,
+      "total_pnl": -2524.0,
+      "total_pnl_pct": -2.52,
+      "realized_pnl": -2524.0,
+      "positions": [
+        {
+          "code": "603306",
+          "name": "华懋科技",
+          "shares": 100,
+          "entry_price": 44.48,
+          "current_price": 44.48,
+          "highest_price": 44.48,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603666",
+          "name": "亿嘉和",
+          "shares": 100,
+          "entry_price": 30.05,
+          "current_price": 30.05,
+          "highest_price": 30.05,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600520",
+          "name": "三佳科技",
+          "shares": 100,
+          "entry_price": 23.39,
+          "current_price": 23.39,
+          "highest_price": 23.39,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002979",
+          "name": "雷赛智能",
+          "shares": 100,
+          "entry_price": 49.46,
+          "current_price": 49.46,
+          "highest_price": 49.46,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603696",
+          "name": "安记食品",
+          "shares": 100,
+          "entry_price": 11.77,
+          "current_price": 11.77,
+          "highest_price": 11.77,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "001360",
+          "name": "南矿集团",
+          "shares": 100,
+          "entry_price": 18.15,
+          "current_price": 18.15,
+          "highest_price": 18.15,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002357",
+          "name": "富临运业",
+          "shares": 100,
+          "entry_price": 10.07,
+          "current_price": 10.07,
+          "highest_price": 10.07,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "000782",
+          "name": "恒申新材",
+          "shares": 100,
+          "entry_price": 7.32,
+          "current_price": 7.32,
+          "highest_price": 7.32,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "001331",
+          "name": "胜通能源",
+          "shares": 100,
+          "entry_price": 27.32,
+          "current_price": 27.32,
+          "highest_price": 27.32,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603286",
+          "name": "日盈电子",
+          "shares": 100,
+          "entry_price": 53.48,
+          "current_price": 53.48,
+          "highest_price": 53.48,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        }
+      ]
     }
   ]
 }
