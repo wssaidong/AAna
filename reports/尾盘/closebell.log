@@ -7474,3 +7474,126 @@ AttributeError: 'list' object has no attribute 'get'
 [2026-12-07 14:49:02] [daily_v24_recommend] ============================================================
 [2026-12-08 14:45:00] [daily_v24_recommend] ============================================================
 [2026-12-08 14:45:00] [daily_v24_recommend] AAna v2.4 尾盘推荐启动 (dry_run=False)
+[情绪] 涨停:106 跌停:5 指数均值:+1.24% [数据源:eastmoney_pool]
+[情绪] 亢奋 | 涨停106 跌停5 | 建议仓位85%
+[2026-12-08 14:45:01] [daily_v24_recommend] ✅ 守卫通过: 情绪=亢奋/仓位=85%
+[2026-12-08 14:45:01] [daily_v24_recommend] [1/4] 调用 aana_afternoon_screen.screen_afternoon_stocks()...
+[strategy_policy] source=rec_tuning threshold=63 top_n=10 hold=1d blacklist=[semi,保险,其他化学制品,其他家用轻工,化学制剂,医疗器械,印制电路板,影视动漫,房地产开发,电子系统组装,装修装饰,造纸,铅锌] tuning_age=0.8d
+  [strategy_policy] 阈值 65→63 (next_day_strategy, 含昨日根因调参)
+  [strategy_policy] 板块黑名单 13 个: semi,保险,其他化学制品,其他家用轻工,化学制剂,医疗器械,印制电路板,影视动漫,房地产开发,电子系统组装,装修装饰,造纸,铅锌 (生产者判定 13 个 + 自动发现 0 个, 自动发现门槛 n≥10 且胜率<35%)
+  [next_day_strategy] 加载 cold_sectors: ['其他稀有小金属', '工程机械', '铜', '水电', '非金属新材料']
+  [next_day_strategy] 加载 weak_sectors: ['semi', '保险', '其他化学制品', '其他家用轻工', '化学制剂'] (+8 more)
+[AAna 尾盘] 14:45:01 开始尾盘选股...
+[Eastmoney] 报告 Top10: ['600186', '002338']
+  [源1] 今日 Top10: 2 只
+[Source] sina OK (800 只, 13.7s)
+  [源3] 全市场涨幅榜 (sina, 原始800→过滤145): 新增 140 只
+[AAna 尾盘] 候选股票总数: 142 只
+[K线] 600186 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600316 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603358 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002046 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002436 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603306 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603608 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002625 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000975 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600520 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  [cold_sector] 拦截 000960 锡业股份: 板块 '其他稀有小金属' 在 cold_sectors 中
+[K线] 600489 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002979 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002842 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 001317 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002805 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603138 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603353 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603258 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 601020 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603666 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002903 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603696 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 003009 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 601069 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002683 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002645 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002785 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600315 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600877 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 001360 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 001257 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603738 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002965 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002875 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600855 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603088 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600865 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002186 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600721 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002465 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002872 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603320 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600151 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603601 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000504 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002687 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002910 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603655 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002201 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002264 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000007 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600986 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002520 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600416 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603330 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600509 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 001336 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600768 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002205 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002357 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002400 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002992 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002862 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600234 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603095 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 001379 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 001260 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600590 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002729 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002255 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002800 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 002795 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 000782 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 605366 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 603880 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[K线] 600847 东财push2his失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  [cold_sector] 拦截 002295 精艺股份: 板块 '铜' 在 cold_sectors 中
+[AAna 尾盘] 已记录 10 条推荐到 rec_feedback.csv (优化 #3)
+[AAna 尾盘] 筛选后候选: 115 只 (板块黑名单拦截 11 只)
+[2026-12-08 14:46:40] [daily_v24_recommend]   找到 10 只推荐
+[2026-12-08 14:46:40] [daily_v24_recommend]     603306 华懋科技 score=100
+[2026-12-08 14:46:40] [daily_v24_recommend]     603666 亿嘉和 score=100
+[2026-12-08 14:46:40] [daily_v24_recommend]     600520 三佳科技 score=93
+[2026-12-08 14:46:40] [daily_v24_recommend]     002979 雷赛智能 score=93
+[2026-12-08 14:46:40] [daily_v24_recommend]     603696 安记食品 score=93
+[2026-12-08 14:46:40] [daily_v24_recommend]     001360 南矿集团 score=93
+[2026-12-08 14:46:40] [daily_v24_recommend]     002357 富临运业 score=93
+[2026-12-08 14:46:40] [daily_v24_recommend]     000782 恒申新材 score=93
+[2026-12-08 14:46:40] [daily_v24_recommend]     001331 胜通能源 score=90
+[2026-12-08 14:46:40] [daily_v24_recommend]     603286 日盈电子 score=90
+[2026-12-08 14:46:40] [daily_v24_recommend] [2/4] 调用 paper_trading.record_buy() 建仓...
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 603306 华懋科技 @44.48 100股
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 603666 亿嘉和 @30.05 100股
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 600520 三佳科技 @23.39 100股
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 002979 雷赛智能 @49.46 100股
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 603696 安记食品 @11.77 100股
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 001360 南矿集团 @18.15 100股
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 002357 富临运业 @10.07 100股
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 000782 恒申新材 @7.32 100股
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 001331 胜通能源 @27.32 100股
+[2026-12-08 14:46:40] [daily_v24_recommend]     建仓 603286 日盈电子 @53.48 100股
+[2026-12-08 14:46:40] [daily_v24_recommend] [3/4] 生成 Markdown 报告...
+[2026-12-08 14:46:40] [daily_v24_recommend]   报告已存: /Users/cai/code/AAna/reports/2026-12-08-v24-尾盘推荐.md
+[2026-12-08 14:46:40] [daily_v24_recommend] [4/4] 推送飞书...
+[2026-12-08 14:46:44] [daily_v24_recommend] ✅ 飞书推送成功
+[2026-12-08 14:46:44] [daily_v24_recommend] ✅ 完成
+[2026-12-08 14:46:44] [daily_v24_recommend] ============================================================
