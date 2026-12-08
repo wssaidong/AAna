@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-12-08T14:45:00.815671",
+  "data": {
+    "timestamp": "2026-12-08T14:45:00.813207",
+    "index_data": [
+      {
+        "name": "上证指数",
+        "price": 3642.9688,
+        "change": 1.18
+      },
+      {
+        "name": "深证成指",
+        "price": 10772.049,
+        "change": 1.63
+      },
+      {
+        "name": "创业板指",
+        "price": 2336.62,
+        "change": 1.54
+      },
+      {
+        "name": "科创50",
+        "price": 1367.9194,
+        "change": 2.98
+      }
+    ],
+    "sector_perf": [
+      {
+        "name": "人形机器人",
+        "avg_change": 3.6299999999999994,
+        "logic": "特斯拉Optimus Q1发布+政策扶持"
+      },
+      {
+        "name": "半导体设备",
+        "avg_change": 2.623333333333333,
+        "logic": "AI芯片国产替代+政策驱动"
+      },
+      {
+        "name": "AI应用",
+        "avg_change": 2.45,
+        "logic": "端侧AI+智能汽车"
+      },
+      {
+        "name": "AI算力/芯片",
+        "avg_change": 1.8,
+        "logic": "DeepSeek带动算力需求爆发"
+      },
+      {
+        "name": "储能/绿电",
+        "avg_change": -0.04666666666666671,
+        "logic": "碳中和+装机旺季"
+      }
+    ],
+    "strong_stocks": [
+      {
+        "name": "新宏泽",
+        "code": "002836",
+        "category": "人形机器人",
+        "change": 5.01,
+        "rel_change": 3.1774999999999998,
+        "price": 8.59,
+        "stop_loss": "-5%",
+        "risk": "高",
+        "logic": "特斯拉Optimus Q1发布+政策扶持"
+      },
+      {
+        "name": "三安光电",
+        "code": "600703",
+        "category": "半导体设备",
+        "change": 4.8,
+        "rel_change": 2.9675,
+        "price": 8.08,
+        "stop_loss": "-10%",
+        "risk": "中",
+        "logic": "AI芯片国产替代+政策驱动"
+      },
+      {
+        "name": "五洲新春",
+        "code": "603667",
+        "category": "人形机器人",
+        "change": 4.55,
+        "rel_change": 2.7175,
+        "price": 51.19,
+        "stop_loss": "-5%",
+        "risk": "高",
+        "logic": "特斯拉Optimus Q1发布+政策扶持"
+      },
+      {
+        "name": "恒生电子",
+        "code": "600570",
+        "category": "AI应用",
+        "change": 4.36,
+        "rel_change": 2.5275000000000003,
+        "price": 23.48,
+        "stop_loss": "-10%",
+        "risk": "中",
+        "logic": "端侧AI+智能汽车"
+      },
+      {
+        "name": "兆易创新",
+        "code": "603986",
+        "category": "AI算力/芯片",
+        "change": 3.5,
+        "rel_change": 1.6675,
+        "price": 226.14,
+        "stop_loss": "-8%",
+        "risk": "高",
+        "logic": "DeepSeek带动算力需求爆发"
+      },
+      {
+        "name": "*ST闻泰",
+        "code": "600745",
+        "category": "人形机器人",
+        "change": 3.43,
+        "rel_change": 1.5975000000000001,
+        "price": 10.26,
+        "stop_loss": "-5%",
+        "risk": "高",
+        "logic": "特斯拉Optimus Q1发布+政策扶持"
+      }
+    ],
+    "pullback_stocks": [],
+    "trend": "📈 尾盘强势拉升"
+  }
+}
