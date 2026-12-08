@@ -8382,90 +8382,119 @@
       "reason": "AAna v2.4 尾盘评分 100",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-08",
+      "code": "002727",
+      "name": "一心堂",
+      "action": "sell",
+      "price": 14.0,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 6.0,
+      "pnl_pct": 0.43
+    },
+    {
+      "date": "2026-12-08",
+      "code": "002708",
+      "name": "光洋股份",
+      "action": "sell",
+      "price": 26.88,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -17.0,
+      "pnl_pct": -0.63
+    },
+    {
+      "date": "2026-12-08",
+      "code": "000338",
+      "name": "潍柴动力",
+      "action": "sell",
+      "price": 18.3,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -4.0,
+      "pnl_pct": -0.22
+    },
+    {
+      "date": "2026-12-08",
+      "code": "603993",
+      "name": "洛阳钼业",
+      "action": "sell",
+      "price": 12.29,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 7.0,
+      "pnl_pct": 0.57
+    },
+    {
+      "date": "2026-12-08",
+      "code": "002439",
+      "name": "启明星辰",
+      "action": "sell",
+      "price": 14.95,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -9.0,
+      "pnl_pct": -0.6
+    },
+    {
+      "date": "2026-12-08",
+      "code": "000063",
+      "name": "中兴通讯",
+      "action": "sell",
+      "price": 26.87,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -3.0,
+      "pnl_pct": -0.11
+    },
+    {
+      "date": "2026-12-08",
+      "code": "600031",
+      "name": "三一重工",
+      "action": "sell",
+      "price": 18.39,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -3.0,
+      "pnl_pct": -0.16
+    },
+    {
+      "date": "2026-12-08",
+      "code": "600362",
+      "name": "江西铜业",
+      "action": "sell",
+      "price": 28.99,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 11.0,
+      "pnl_pct": 0.38
+    },
+    {
+      "date": "2026-12-08",
+      "code": "600900",
+      "name": "长江电力",
+      "action": "sell",
+      "price": 31.15,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 9.0,
+      "pnl_pct": 0.29
+    },
+    {
+      "date": "2026-12-08",
+      "code": "600206",
+      "name": "有研新材",
+      "action": "sell",
+      "price": 41.59,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {
-    "002727": {
-      "date": "2026-12-07",
-      "name": "一心堂",
-      "shares": 100,
-      "entry_price": 13.94,
-      "highest_price": 13.94,
-      "entry_date": "2026-12-07"
-    },
-    "002708": {
-      "date": "2026-12-07",
-      "name": "光洋股份",
-      "shares": 100,
-      "entry_price": 27.05,
-      "highest_price": 27.05,
-      "entry_date": "2026-12-07"
-    },
-    "000338": {
-      "date": "2026-12-07",
-      "name": "潍柴动力",
-      "shares": 100,
-      "entry_price": 18.34,
-      "highest_price": 18.34,
-      "entry_date": "2026-12-07"
-    },
-    "603993": {
-      "date": "2026-12-07",
-      "name": "洛阳钼业",
-      "shares": 100,
-      "entry_price": 12.22,
-      "highest_price": 12.22,
-      "entry_date": "2026-12-07"
-    },
-    "002439": {
-      "date": "2026-12-07",
-      "name": "启明星辰",
-      "shares": 100,
-      "entry_price": 15.04,
-      "highest_price": 15.04,
-      "entry_date": "2026-12-07"
-    },
-    "000063": {
-      "date": "2026-12-07",
-      "name": "中兴通讯",
-      "shares": 100,
-      "entry_price": 26.9,
-      "highest_price": 26.9,
-      "entry_date": "2026-12-07"
-    },
-    "600031": {
-      "date": "2026-12-07",
-      "name": "三一重工",
-      "shares": 100,
-      "entry_price": 18.42,
-      "highest_price": 18.42,
-      "entry_date": "2026-12-07"
-    },
-    "600362": {
-      "date": "2026-12-07",
-      "name": "江西铜业",
-      "shares": 100,
-      "entry_price": 28.88,
-      "highest_price": 28.88,
-      "entry_date": "2026-12-07"
-    },
-    "600900": {
-      "date": "2026-12-07",
-      "name": "长江电力",
-      "shares": 100,
-      "entry_price": 31.06,
-      "highest_price": 31.06,
-      "entry_date": "2026-12-07"
-    },
-    "600206": {
-      "date": "2026-12-07",
-      "name": "有研新材",
-      "shares": 100,
-      "entry_price": 41.59,
-      "highest_price": 41.59,
-      "entry_date": "2026-12-07"
-    }
-  },
+  "positions": {},
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -10713,6 +10742,17 @@
           "days_held": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "cash": 97476.0,
+      "position_value": 0.0,
+      "total_value": 97476.0,
+      "daily_pnl": -2.0,
+      "total_pnl": -2524.0,
+      "total_pnl_pct": -2.52,
+      "realized_pnl": -2524.0,
+      "positions": []
     }
   ]
 }
