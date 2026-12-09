@@ -8712,9 +8712,200 @@
       "reason": "止损/止盈/到期",
       "pnl": -35.0,
       "pnl_pct": -0.65
+    },
+    {
+      "date": "2026-12-09",
+      "code": "603608",
+      "name": "天创股份",
+      "action": "buy",
+      "price": 19.25,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "code": "000975",
+      "name": "山金国际",
+      "action": "buy",
+      "price": 25.62,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "code": "603306",
+      "name": "华懋科技",
+      "action": "buy",
+      "price": 44.17,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "code": "002625",
+      "name": "光启技术",
+      "action": "buy",
+      "price": 17.34,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "code": "603663",
+      "name": "三祥新材",
+      "action": "buy",
+      "price": 30.08,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "code": "000977",
+      "name": "浪潮信息",
+      "action": "buy",
+      "price": 49.09,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "code": "601698",
+      "name": "中国卫通",
+      "action": "buy",
+      "price": 20.88,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "code": "600111",
+      "name": "北方稀土",
+      "action": "buy",
+      "price": 34.07,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "code": "603220",
+      "name": "中贝通信",
+      "action": "buy",
+      "price": 16.62,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "code": "000831",
+      "name": "中国稀土",
+      "action": "buy",
+      "price": 43.08,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "603608": {
+      "date": "2026-12-09",
+      "name": "天创股份",
+      "shares": 100,
+      "entry_price": 19.25,
+      "highest_price": 19.25,
+      "entry_date": "2026-12-09"
+    },
+    "000975": {
+      "date": "2026-12-09",
+      "name": "山金国际",
+      "shares": 100,
+      "entry_price": 25.62,
+      "highest_price": 25.62,
+      "entry_date": "2026-12-09"
+    },
+    "603306": {
+      "date": "2026-12-09",
+      "name": "华懋科技",
+      "shares": 100,
+      "entry_price": 44.17,
+      "highest_price": 44.17,
+      "entry_date": "2026-12-09"
+    },
+    "002625": {
+      "date": "2026-12-09",
+      "name": "光启技术",
+      "shares": 100,
+      "entry_price": 17.34,
+      "highest_price": 17.34,
+      "entry_date": "2026-12-09"
+    },
+    "603663": {
+      "date": "2026-12-09",
+      "name": "三祥新材",
+      "shares": 100,
+      "entry_price": 30.08,
+      "highest_price": 30.08,
+      "entry_date": "2026-12-09"
+    },
+    "000977": {
+      "date": "2026-12-09",
+      "name": "浪潮信息",
+      "shares": 100,
+      "entry_price": 49.09,
+      "highest_price": 49.09,
+      "entry_date": "2026-12-09"
+    },
+    "601698": {
+      "date": "2026-12-09",
+      "name": "中国卫通",
+      "shares": 100,
+      "entry_price": 20.88,
+      "highest_price": 20.9,
+      "entry_date": "2026-12-09"
+    },
+    "600111": {
+      "date": "2026-12-09",
+      "name": "北方稀土",
+      "shares": 100,
+      "entry_price": 34.07,
+      "highest_price": 34.07,
+      "entry_date": "2026-12-09"
+    },
+    "603220": {
+      "date": "2026-12-09",
+      "name": "中贝通信",
+      "shares": 100,
+      "entry_price": 16.62,
+      "highest_price": 16.62,
+      "entry_date": "2026-12-09"
+    },
+    "000831": {
+      "date": "2026-12-09",
+      "name": "中国稀土",
+      "shares": 100,
+      "entry_price": 43.08,
+      "highest_price": 43.08,
+      "entry_date": "2026-12-09"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -11117,6 +11308,128 @@
       "total_pnl_pct": -2.77,
       "realized_pnl": -2774.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-09",
+      "cash": 67206.0,
+      "position_value": 30015.0,
+      "total_value": 97221.0,
+      "daily_pnl": -5.0,
+      "total_pnl": -2779.0,
+      "total_pnl_pct": -2.78,
+      "realized_pnl": -2774.0,
+      "positions": [
+        {
+          "code": "603608",
+          "name": "天创股份",
+          "shares": 100,
+          "entry_price": 19.25,
+          "current_price": 19.21,
+          "highest_price": 19.25,
+          "unreal_pnl": -4.0,
+          "unreal_pct": -0.21,
+          "days_held": 0
+        },
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "shares": 100,
+          "entry_price": 25.62,
+          "current_price": 25.62,
+          "highest_price": 25.62,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603306",
+          "name": "华懋科技",
+          "shares": 100,
+          "entry_price": 44.17,
+          "current_price": 44.17,
+          "highest_price": 44.17,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002625",
+          "name": "光启技术",
+          "shares": 100,
+          "entry_price": 17.34,
+          "current_price": 17.34,
+          "highest_price": 17.34,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603663",
+          "name": "三祥新材",
+          "shares": 100,
+          "entry_price": 30.08,
+          "current_price": 30.05,
+          "highest_price": 30.08,
+          "unreal_pnl": -3.0,
+          "unreal_pct": -0.1,
+          "days_held": 0
+        },
+        {
+          "code": "000977",
+          "name": "浪潮信息",
+          "shares": 100,
+          "entry_price": 49.09,
+          "current_price": 49.09,
+          "highest_price": 49.09,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "601698",
+          "name": "中国卫通",
+          "shares": 100,
+          "entry_price": 20.88,
+          "current_price": 20.9,
+          "highest_price": 20.9,
+          "unreal_pnl": 2.0,
+          "unreal_pct": 0.1,
+          "days_held": 0
+        },
+        {
+          "code": "600111",
+          "name": "北方稀土",
+          "shares": 100,
+          "entry_price": 34.07,
+          "current_price": 34.07,
+          "highest_price": 34.07,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603220",
+          "name": "中贝通信",
+          "shares": 100,
+          "entry_price": 16.62,
+          "current_price": 16.62,
+          "highest_price": 16.62,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "000831",
+          "name": "中国稀土",
+          "shares": 100,
+          "entry_price": 43.08,
+          "current_price": 43.08,
+          "highest_price": 43.08,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        }
+      ]
     }
   ]
 }
