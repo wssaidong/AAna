@@ -1949,6 +1949,69 @@ def _breadth_phrase(industry, lead="属成长主导的**结构性**上涨"):
             f"普涨格局不成立")
 
 
+def _breadth_collapse_state(industry, max_up_ratio=0.15):
+    """板块**宽度塌陷**判定（v1.50 新增）—— 收涨板块占比极低。
+
+    ⚠️ **2026-12-09 新增（v1.50）**: 此前所有市场定性检测层（v1.14/v1.22/
+    v1.24/v1.27/v1.28/v1.31/v1.33/v1.34/v1.42/v1.44/v1.48）**只看指数**，
+    从不看**板块宽度** → 指数层面温和的日子，宽度可以已经彻底塌掉。
+
+    2026-12-09 实战: 四大核心均值仅 **-0.33%**（上证 -0.12% / 深证 -0.94% /
+    创业板 -1.35% / 科创50 **+1.09%**），按指数看是"震荡"；但全市场 89 个
+    行业板块**只有 5 个收涨、84 个收跌**（板块中位数 **-1.39%**、60 个跌超
+    1%、14 个跌超 2%）—— 科创50 的 +1.09% 由海光信息 +5.72% / 寒武纪
+    +3.03% 等**少数权重股**撑起，而**半导体板块本身是 -0.32%**。
+
+    战报旧代码只输出「市场特征：➡️ 震荡」，**只字不提宽度** → 用户看到
+    "震荡" + 涨幅 Top5（旅游及酒店 +1.72% 等 5 个板块），会以为是个温和的
+    普涨日，完全看不见"绝大多数板块在跌、只是被权重股托住了指数"这一
+    当天最重要的结构。
+
+    与 v1.49（"普涨日写死非普涨"）**同族且方向相反**：v1.49 修的是
+    "宽度好但措辞说差"，本层修的是"**宽度差但措辞说好**"。
+
+    判定: 收涨板块占比 ≤ 15%（且总板块数 ≥ 30，过滤数据残缺样本）。
+    ⚠️ 模式⑤（极端情绪日，指数均值 < -3%）优先级更高 —— 那种日子
+    "系统性崩盘"已比"宽度塌陷"更能定性，本层不与之争标签。
+    """
+    ind = industry or {}
+    up = ind.get("up_boards")
+    down = ind.get("down_boards")
+    total = ind.get("total") or ind.get("universe")
+    if up is None or down is None or not total or total < 30:
+        return None
+    if up / total <= max_up_ratio:
+        return {"up": up, "down": down, "total": total,
+                "ratio": up / total}
+    return None
+
+
+def _breadth_disclosure(industry):
+    """板块宽度**事实披露**（v1.50 新增）—— 只报数字 + 状态词，不做定性。
+
+    ⚠️ v1.49 只在"跌幅榜混有上涨板块"这一个分支里披露了收涨/收跌板块数，
+    真实跌幅榜分支（末位全为负）**从未披露宽度** → 2026-12-09 实战里
+    "涨幅 Top5：旅游及酒店 +1.72% / 电机 +1.66% / ..." 看上去像个正常的
+    上涨榜，而实际上这**就是全部 5 个收涨的板块**（89 个里只有 5 个涨）。
+
+    返回 (披露文本, 是否塌陷) 或 (None, False)（宽度数据缺失时**不编造**）。
+    """
+    ind = industry or {}
+    up = ind.get("up_boards")
+    down = ind.get("down_boards")
+    total = ind.get("total") or ind.get("universe")
+    if up is None or down is None or not total or total < 30:
+        return None, False
+    ratio = up / total
+    if ratio <= 0.15:
+        state = "板块面**普跌**（少数板块收涨）"
+    elif ratio >= 0.8:
+        state = "板块面**普涨**"
+    else:
+        state = "涨跌分化"
+    return f"{up}/{total} 个板块收涨（{down} 个收跌）—— {state}", ratio <= 0.15
+
+
 def _growth_lead_spread(cyb_pct, kc50_pct, sh_pct):
     """成长领涨的**价差口径**判定（v1.33 新增，v1.31 窄口径的补充）。
 
@@ -2133,7 +2196,8 @@ def _cyb_lead_themes(themes, n=4):
 
 
 def classify_market_feature(market_avg, sh_pct, cyb_pct, kc50_pct, gap_rows,
-                            other_5_avg=None, other_idx_pcts=None):
+                            other_5_avg=None, other_idx_pcts=None,
+                            industry=None):
     """按方向区分尾盘急涨/急跌，并覆盖极端情绪及科创单点分化。
 
     ⚠️ 2026-10-29 新增（v1.32）: **v1.27 第七层**「主板稳态 + 成长方向集体杀跌型」
@@ -2231,6 +2295,21 @@ def classify_market_feature(market_avg, sh_pct, cyb_pct, kc50_pct, gap_rows,
             base = "📉 震荡偏弱"
         else:
             base = "➡️ 震荡"
+    # ⚠️ **2026-12-09 新增（v1.50）**: **板块宽度塌陷层** —— 指数温和但宽度崩了。
+    # 此前所有检测层都只看指数 → 2026-12-09 实战（四大均值 -0.33%，但
+    # 89 个板块仅 5 个收涨、84 个收跌）被标成"➡️ 震荡"，把"绝大多数板块在跌、
+    # 仅被少数权重股托住指数"这一当天最重要的结构整段丢掉。
+    # 位置: **放在最外层之后、作为附加限定**，不与模式⑤/急涨急跌争主标签
+    # （那些更极端的定性优先），但必须让"震荡"这种 bland 标签被修正。
+    _bc = _breadth_collapse_state(industry)
+    if _bc and market_avg > -3.0 and "极端情绪日" not in base:
+        if base in ("➡️ 震荡", "📉 震荡偏弱"):
+            # bland 标签直接替换 —— "震荡"与"84/89 板块下跌"自相矛盾
+            base = (f"⚠️ 指数温和但板块宽度塌陷型（仅 {_bc['up']}/{_bc['total']} "
+                    f"个板块收涨，{_bc['down']} 个收跌）")
+        else:
+            base += (f" + 板块宽度塌陷（仅 {_bc['up']}/{_bc['total']} 个板块收涨，"
+                     f"{_bc['down']} 个收跌）")
     if growth_collective_dump and "成长方向集体杀跌" not in base:
         # 双层嵌套：模式⑤（外层大盘）+ 第七层（内层结构）
         base += " + 主板稳态·成长方向集体杀跌（v1.27第七层）"
@@ -3590,6 +3669,16 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         else:
             ind_label = "行业"
         md += f"📈 **{ind_label}涨幅 Top5：** {top_text}\n"
+        # ⚠️ **2026-12-09 新增（v1.50）**: 板块宽度**事实披露** —— 涨幅 Top5
+        # 在"只有 5 个板块收涨"的日子里**就是全部上涨板块**，看上去像个正常
+        # 上涨榜。v1.49 只在"跌幅榜混有上涨板块"分支披露了宽度，真实跌幅榜
+        # 分支从未披露 → 用户看不见"84/89 板块在跌"。此处对**所有**分支统一
+        # 披露（数据缺失时不编造）。
+        _bw_txt, _bw_collapsed = _breadth_disclosure(industry)
+        if _bw_txt:
+            md += (f"> 📊 **板块宽度：** {_bw_txt}"
+                   + ("　⚠️ 涨幅 Top5 实为**全部**收涨板块，指数被少数权重股托住"
+                      if _bw_collapsed else "") + "\n")
         # ⚠️ 2026-11-30（v1.46）: **残缺数据不得渲染成"跌幅榜"**。
         # 同花顺行业页按涨跌幅**降序**排列，只拿到第 1 页（50/90）时，
         # `bottom` 实际是"涨幅榜第 46~50 名"—— 全是上涨的板块。
@@ -3715,6 +3804,8 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
     market_feature = classify_market_feature(
         market_avg, sh_pct, cyb_pct, kc50_pct, gap_rows or [], other_5_avg,
         other_idx_pcts=other_idx_pcts,
+        # ⚠️ v1.50: 传入 industry —— 板块宽度塌陷层需要 up/down_boards
+        industry=industry,
     )
     md += f"\n⚠️ **市场特征：** {market_feature}\n"
     md += f"- 四大核心指数平均 {market_avg:+.2f}%｜上证 {sh_pct:+.2f}% / 创业板 {cyb_pct:+.2f}% / 科创50 {kc50_pct:+.2f}%\n\n"
@@ -4048,7 +4139,21 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
                f"回避创业板成长链的追跌反弹，{_pool_advice_line(hit_rows, positives, avg, sh_pct, t1)}，"
                f"回避 {_chase_band_hint(hit_rows)}\n")
     else:
-        md += f"1️⃣ **大盘：** 上证 {sh_pct:+.2f}%，{'强势' if sh_pct > 1.5 else ('震荡偏弱' if sh_pct < -1 else '震荡')}；关注明日开盘30分钟量能\n"
+        # ⚠️ **2026-12-09 新增（v1.50）**: 兜底分支的"防御方向"必须在
+        # **宽度塌陷日**用 `_defensive_direction_crash_day()`（披露"仅 N/89
+        # 个板块收涨、不构成有效防御"），而不是 `_defensive_strong_industries()`
+        # （只按红利关键词说"未领涨"）—— 2026-12-09 实战: 89 个板块仅 5 个
+        # 收涨，旧文案输出「红利防御板块今日未领涨（银行 -0.01% 均为下跌）」
+        # 仿佛只是红利没领涨，**完全看不见当日 84/89 板块在跌**。
+        _bc_fb = _breadth_collapse_state(industry)
+        if _bc_fb:
+            md += (f"1️⃣ **大盘：** ⚠️ 指数温和但板块宽度塌陷 —— 上证 {sh_pct:+.2f}%，"
+                   f"四大核心均值 {market_avg:+.2f}%，但全市场仅 {_bc_fb['up']}/"
+                   f"{_bc_fb['total']} 个板块收涨（{_bc_fb['down']} 个收跌）："
+                   f"**指数被少数权重股托住、绝大多数板块在跌**；"
+                   f"关注明日开盘30分钟量能与板块宽度能否修复\n")
+        else:
+            md += f"1️⃣ **大盘：** 上证 {sh_pct:+.2f}%，{'强势' if sh_pct > 1.5 else ('震荡偏弱' if sh_pct < -1 else '震荡')}；关注明日开盘30分钟量能\n"
         md += f"2️⃣ **主线：** {', '.join(themes[:3])} — 延续条件：龙头不跌停、成交不萎缩50%\n"
         # ⚠️ 2026-12-03 新增（v1.47）: 兜底分支**必须**给出候选池指引。
         # 旧代码兜底分支只有"大盘/主线/防御方向"三条 —— 当日候选池**全军覆没**
@@ -4058,7 +4163,9 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         # 与 v1.44 `_pool_advice_line()` 同一纪律：**有数据就说数据**，
         # 池子失效时必须显式给出失效证据 + 回避区间（`_chase_band_hint()`
         # 按当日**真实 baseline** 给区间，不写死）。
-        md += (f"3️⃣ **防御方向：** {_defensive_strong_industries(industry)} —— "
+        _fb_def = (_defensive_direction_crash_day(industry) if _bc_fb
+                   else _defensive_strong_industries(industry))
+        md += (f"3️⃣ **防御方向：** {_fb_def} —— "
                "防御方向按当日真实涨跌选，不要凭固定印象买红利；"
                f"{_pool_advice_line(hit_rows, positives, avg, sh_pct, t1)}，"
                f"回避 {_chase_band_hint(hit_rows)}\n")

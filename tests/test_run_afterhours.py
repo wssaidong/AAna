@@ -3165,3 +3165,131 @@ def test_breadth_phrase_handles_missing_breadth_data():
     out = run_afterhours._breadth_phrase({})
     assert "缺失" in out, out
     assert "非普涨" not in out, out
+
+
+# ── v1.50（2026-12-09 实战）: 板块宽度塌陷层 —— 指数温和但宽度崩了 ──────────
+
+# 2026-12-09 当日真实数据（腾讯行情 + 同花顺行业板块，双源核对）
+_20261209_IDX = {"sh000001": {"current": 3635.07, "change_pct": -0.12},
+                 "sz399001": {"current": 10667.45, "change_pct": -0.94},
+                 "sz399006": {"current": 2304.29, "change_pct": -1.35},
+                 "sz399005": {"current": 6801.01, "change_pct": -0.79},
+                 "sz399300": {"current": 3995.85, "change_pct": -0.45},
+                 "sh000688": {"current": 1381.00, "change_pct": 1.09}}
+# 89 个行业板块：仅 5 个收涨、84 个收跌
+_20261209_IND = {
+    "source": "ths", "complete": True,
+    "top": [{"name": "旅游及酒店", "change_pct": 1.72},
+            {"name": "电机", "change_pct": 1.66},
+            {"name": "油气开采及服务", "change_pct": 0.74},
+            {"name": "计算机设备", "change_pct": 0.37},
+            {"name": "多元金融", "change_pct": 0.08}],
+    "bottom": [{"name": "零售", "change_pct": -3.19},
+               {"name": "元件", "change_pct": -2.79},
+               {"name": "农产品加工", "change_pct": -2.70},
+               {"name": "厨卫电器", "change_pct": -2.57},
+               {"name": "饮料制造", "change_pct": -2.48}],
+    "up_boards": 5, "down_boards": 84, "total": 89, "universe": 90,
+    "returned": 89, "error": "push2 断连",
+}
+
+
+def test_breadth_collapse_detected_on_narrow_breadth_day():
+    """v1.50: 89 个板块仅 5 个收涨 → 必须识别为宽度塌陷。"""
+    st = run_afterhours._breadth_collapse_state(_20261209_IND)
+    assert st is not None, st
+    assert st["up"] == 5 and st["down"] == 84, st
+    assert st["total"] == 89, st
+
+
+def test_breadth_collapse_not_triggered_on_broad_rise_day():
+    """v1.50 反向守护: 普涨日（88/90 收涨）不得判宽度塌陷。"""
+    ind = {"up_boards": 88, "down_boards": 2, "total": 90, "universe": 90}
+    assert run_afterhours._breadth_collapse_state(ind) is None
+
+
+def test_breadth_collapse_requires_sufficient_sample():
+    """v1.50: 板块样本过少（残缺数据）不得判塌陷，避免小样本噪声。"""
+    ind = {"up_boards": 1, "down_boards": 9, "total": 10, "universe": 90}
+    assert run_afterhours._breadth_collapse_state(ind) is None
+
+
+def test_breadth_collapse_handles_missing_data():
+    """v1.50: 宽度数据缺失 → 返回 None，绝不编造。"""
+    assert run_afterhours._breadth_collapse_state({}) is None
+
+
+def test_market_feature_flags_breadth_collapse_instead_of_flat_shock():
+    """v1.50 核心: 指数温和但 84/89 板块下跌 → 不得标"震荡"。
+
+    2026-12-09 实战: 四大核心均值仅 -0.33%（上证 -0.12%），按指数看是
+    "震荡"；但 89 个板块只有 5 个收涨。旧代码标"➡️ 震荡"，把"绝大多数
+    板块在跌、仅被少数权重股托住指数"这一当天最重要的结构整段丢掉。
+    """
+    feat = run_afterhours.classify_market_feature(
+        -0.33, -0.12, -1.35, 1.09, [],
+        other_5_avg=(-0.12 + -0.94 + -0.79 + -0.45) / 4,
+        other_idx_pcts=[-0.12, -0.94, -0.79, -0.45],
+        industry=_20261209_IND,
+    )
+    assert "宽度塌陷" in feat, feat
+    assert "震荡" not in feat, feat
+    assert "5/89" in feat, feat
+
+
+def test_market_feature_keeps_extreme_crash_label_over_breadth_collapse():
+    """v1.50: 模式⑤（极端情绪日）优先于宽度塌陷层，不与之争标签。"""
+    feat = run_afterhours.classify_market_feature(
+        -3.65, -2.10, -4.50, -5.12, [],
+        industry={"up_boards": 4, "down_boards": 86, "total": 90},
+    )
+    assert "极端情绪日" in feat, feat
+    assert "宽度塌陷" not in feat, feat
+
+
+def test_industry_section_always_discloses_breadth():
+    """v1.50: 行业段必须披露板块宽度（涨幅 Top5 在窄宽度日=全部上涨板块）。"""
+    md = run_afterhours.format_feishu(
+        "2026-12-09", _20261209_IDX, ["人形机器人"], {"人形机器人": 8}, {},
+        [], [], [], 0.0, 0.0, 0.0, -0.12, -1.35, 1.09, [], 55,
+        industry=_20261209_IND,
+    )
+    assert "板块宽度" in md, md
+    assert "5/89" in md, md
+    assert "84 个收跌" in md, md
+    # 窄宽度日必须提示"涨幅 Top5 实为全部收涨板块"
+    assert "全部" in md and "收涨板块" in md, md
+
+
+def test_advice_branch_discloses_breadth_collapse_on_flat_index_day():
+    """v1.50: 兜底分支在宽度塌陷日必须说破"指数温和但板块普跌"。"""
+    hit_rows = [("603608", "天创股份", 6.74, -0.57, -7.31),
+                ("000975", "山金国际", 6.57, -0.58, -7.15)]
+    positives = [r for r in hit_rows if r[3] > 0]
+    avg = sum(r[3] for r in hit_rows) / len(hit_rows)
+    md = run_afterhours.format_feishu(
+        "2026-12-09", _20261209_IDX, ["人形机器人"], {"人形机器人": 8}, {},
+        hit_rows, positives, [], avg, 0.0, avg, -0.12, -1.35, 1.09, [], 55,
+        industry=_20261209_IND,
+    )
+    assert "1️⃣ **大盘：**" in md, md
+    assert "宽度塌陷" in md, md
+    assert "5/89" in md, md
+    # 防御方向必须披露"仅 5 个板块收涨、不构成有效防御"
+    assert "5/89" in md, md
+    assert "防御方向" in md, md
+
+
+def test_breadth_disclosure_reports_plain_numbers_for_normal_day():
+    """v1.50 反向守护: 正常宽度日披露应为"涨跌分化"，不得乱贴"普跌"。"""
+    txt, collapsed = run_afterhours._breadth_disclosure(
+        {"up_boards": 45, "down_boards": 45, "total": 90, "universe": 90})
+    assert collapsed is False, txt
+    assert "45/90" in txt, txt
+    assert "涨跌分化" in txt, txt
+
+
+def test_breadth_disclosure_returns_none_when_missing():
+    """v1.50: 宽度数据缺失 → 不编造披露文本。"""
+    txt, collapsed = run_afterhours._breadth_disclosure({})
+    assert txt is None and collapsed is False, (txt, collapsed)
