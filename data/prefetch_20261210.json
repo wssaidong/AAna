@@ -1,0 +1,322 @@
+{
+ "600619": {
+  "quote": {
+   "price": 15.6,
+   "pe_ttm": 69.35,
+   "pb": 2.68,
+   "mcap_yi": 123.11,
+   "float_mcap_yi": 167.44,
+   "turnover_pct": 7.28,
+   "vol_ratio": 0.75,
+   "change_pct": 1.76
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 16743875196.52,
+   "rev_yoy": 1.5449492040520818,
+   "gm_cum": 224970540.05,
+   "gm_prior_cum": 55333183.25,
+   "kf_cum": 207888067.24,
+   "kf_prior_cum": 35689122.0,
+   "ocf_cum": null,
+   "roe": 3.600261,
+   "bps": 5.821735,
+   "debt_ratio": 66.343704,
+   "gm_yoy": 306.5743679223443,
+   "kf_yoy": 482.497006342717,
+   "rev_yi": 167.44,
+   "gm_yi": 2.25,
+   "kf_yi": 2.079,
+   "ocf_yi": null
+  },
+  "industry_sina": "家电零部件"
+ },
+ "601225": {
+  "quote": {
+   "price": 29.0,
+   "pe_ttm": 13.31,
+   "pb": 2.63,
+   "mcap_yi": 2811.55,
+   "float_mcap_yi": 2811.55,
+   "turnover_pct": 0.42,
+   "vol_ratio": 1.38,
+   "change_pct": 1.68
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 122766308786.34,
+   "rev_yoy": 3.9660198214634956,
+   "gm_cum": 17065044169.32,
+   "gm_prior_cum": 12713003978.99,
+   "kf_cum": 15514307400.0,
+   "kf_prior_cum": 11493531100.0,
+   "ocf_cum": null,
+   "roe": 15.881321,
+   "bps": 11.083399,
+   "debt_ratio": 41.377952,
+   "gm_yoy": 34.23298063559446,
+   "kf_yoy": 34.98295053989109,
+   "rev_yi": 1227.66,
+   "gm_yi": 170.65,
+   "kf_yi": 155.143,
+   "ocf_yi": null
+  },
+  "industry_sina": "煤炭开采"
+ },
+ "603220": {
+  "quote": {
+   "price": 16.7,
+   "pe_ttm": 630.7,
+   "pb": 2.35,
+   "mcap_yi": 89.57,
+   "float_mcap_yi": 89.57,
+   "turnover_pct": 7.65,
+   "vol_ratio": 0.82,
+   "change_pct": 1.21
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 2248132033.38,
+   "rev_yoy": -2.9797981432218124,
+   "gm_cum": 17873904.26,
+   "gm_prior_cum": 85041899.11,
+   "kf_cum": 7942799.97,
+   "kf_prior_cum": 83053741.77,
+   "ocf_cum": null,
+   "roe": 0.469929,
+   "bps": 7.091393,
+   "debt_ratio": 68.412723,
+   "gm_yoy": -78.98223764161185,
+   "kf_yoy": -90.43655372927577,
+   "rev_yi": 22.48,
+   "gm_yi": 0.179,
+   "kf_yi": 0.079,
+   "ocf_yi": null
+  },
+  "industry_sina": "通信配套服务"
+ },
+ "603667": {
+  "quote": {
+   "price": 51.79,
+   "pe_ttm": 20.34,
+   "pb": 4.05,
+   "mcap_yi": 198.43,
+   "float_mcap_yi": 198.43,
+   "turnover_pct": 6.31,
+   "vol_ratio": 1.01,
+   "change_pct": 1.17
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 2249912434.41,
+   "rev_yoy": -15.445489384107114,
+   "gm_cum": 982869419.57,
+   "gm_prior_cum": 98482905.71,
+   "kf_cum": 70441123.55,
+   "kf_prior_cum": 91361891.34,
+   "ocf_cum": null,
+   "roe": 20.039122,
+   "bps": 12.801065,
+   "debt_ratio": 28.184844,
+   "gm_yoy": 898.0101749477515,
+   "kf_yoy": -22.898790166398943,
+   "rev_yi": 22.5,
+   "gm_yi": 9.829,
+   "kf_yi": 0.704,
+   "ocf_yi": null
+  },
+  "industry_sina": "机械基础件"
+ },
+ "600111": {
+  "quote": {
+   "price": 34.09,
+   "pe_ttm": 28.29,
+   "pb": 4.43,
+   "mcap_yi": 1232.38,
+   "float_mcap_yi": 1232.38,
+   "turnover_pct": 1.01,
+   "vol_ratio": 0.54,
+   "change_pct": 0.77
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 41332501328.18,
+   "rev_yoy": 36.44898478117427,
+   "gm_cum": 3646096542.06,
+   "gm_prior_cum": 1541335125.19,
+   "kf_cum": 3655508661.27,
+   "kf_prior_cum": 1362243790.6,
+   "ocf_cum": null,
+   "roe": 13.107669,
+   "bps": 7.694607,
+   "debt_ratio": 33.132729,
+   "gm_yoy": 136.554431445306,
+   "kf_yoy": 168.34467416877942,
+   "rev_yi": 413.33,
+   "gm_yi": 36.461,
+   "kf_yi": 36.555,
+   "ocf_yi": null
+  },
+  "industry_sina": "稀土"
+ },
+ "600570": {
+  "quote": {
+   "price": 23.65,
+   "pe_ttm": 33.18,
+   "pb": 4.44,
+   "mcap_yi": 448.55,
+   "float_mcap_yi": 448.55,
+   "turnover_pct": 3.5,
+   "vol_ratio": 1.01,
+   "change_pct": 0.68
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 3292355258.57,
+   "rev_yoy": -5.660473640528741,
+   "gm_cum": 575718282.31,
+   "gm_prior_cum": 455150121.69,
+   "kf_cum": 495398084.7,
+   "kf_prior_cum": 291109838.82,
+   "ocf_cum": null,
+   "roe": 5.696521,
+   "bps": 5.328668,
+   "debt_ratio": 29.01319,
+   "gm_yoy": 26.48975686798085,
+   "kf_yoy": 70.1756583384721,
+   "rev_yi": 32.92,
+   "gm_yi": 5.757,
+   "kf_yi": 4.954,
+   "ocf_yi": null
+  },
+  "industry_sina": "软件开发"
+ },
+ "600536": {
+  "quote": {
+   "price": 30.85,
+   "pe_ttm": 999.32,
+   "pb": 8.08,
+   "mcap_yi": 260.27,
+   "float_mcap_yi": 288.07,
+   "turnover_pct": 3.16,
+   "vol_ratio": 0.92,
+   "change_pct": 0.52
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 2685944031.64,
+   "rev_yoy": -16.00668988697328,
+   "gm_cum": -33798890.19,
+   "gm_prior_cum": -104039383.74,
+   "kf_cum": -48402031.06,
+   "kf_prior_cum": -106220805.31,
+   "ocf_cum": null,
+   "roe": -0.947561,
+   "bps": 3.819859,
+   "debt_ratio": 41.419538,
+   "gm_yoy": -67.51336948086386,
+   "kf_yoy": -54.432626528540105,
+   "rev_yi": 26.86,
+   "gm_yi": -0.338,
+   "kf_yi": -0.484,
+   "ocf_yi": null
+  },
+  "industry_sina": "IT服务"
+ },
+ "002439": {
+  "quote": {
+   "price": 15.25,
+   "pe_ttm": -58.06,
+   "pb": 1.7,
+   "mcap_yi": 111.11,
+   "float_mcap_yi": 184.74,
+   "turnover_pct": 8.47,
+   "vol_ratio": 0.61,
+   "change_pct": 1.46
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 1736704567.73,
+   "rev_yoy": 12.212774026135097,
+   "gm_cum": 38404427.91,
+   "gm_prior_cum": -215756497.77,
+   "kf_cum": 57023968.7,
+   "kf_prior_cum": -286086445.43,
+   "ocf_cum": null,
+   "roe": 0.353042,
+   "bps": 8.979808,
+   "debt_ratio": 14.723666,
+   "gm_yoy": -117.79989400409147,
+   "kf_yoy": -119.93242588417307,
+   "rev_yi": 17.37,
+   "gm_yi": 0.384,
+   "kf_yi": 0.57,
+   "ocf_yi": null
+  },
+  "industry_sina": "软件开发"
+ },
+ "002568": {
+  "quote": {
+   "price": 19.46,
+   "pe_ttm": 27.02,
+   "pb": 3.93,
+   "mcap_yi": 147.72,
+   "float_mcap_yi": 202.54,
+   "turnover_pct": 3.73,
+   "vol_ratio": 1.41,
+   "change_pct": 1.09
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 2503430603.47,
+   "rev_yoy": 10.30659222294772,
+   "gm_cum": 661571754.78,
+   "gm_prior_cum": 549284887.11,
+   "kf_cum": 632756342.41,
+   "kf_prior_cum": 516824673.32,
+   "ocf_cum": null,
+   "roe": 12.783913,
+   "bps": 4.968236,
+   "debt_ratio": 41.581499,
+   "gm_yoy": 20.442373403132308,
+   "kf_yoy": 22.43152757109548,
+   "rev_yi": 25.03,
+   "gm_yi": 6.616,
+   "kf_yi": 6.328,
+   "ocf_yi": null
+  },
+  "industry_sina": "食品饮料"
+ },
+ "000158": {
+  "quote": {
+   "price": 25.25,
+   "pe_ttm": 1185.06,
+   "pb": 7.76,
+   "mcap_yi": 401.64,
+   "float_mcap_yi": 403.65,
+   "turnover_pct": 19.29,
+   "vol_ratio": 1.03,
+   "change_pct": 1.0
+  },
+  "fin": {
+   "period": "20260930",
+   "rev_cum": 5307248485.34,
+   "rev_yoy": 3.565739885994912,
+   "gm_cum": -154737799.66,
+   "gm_prior_cum": -155352837.91,
+   "kf_cum": -167075894.04,
+   "kf_prior_cum": -211316690.97,
+   "ocf_cum": null,
+   "roe": -2.973255,
+   "bps": 3.255515,
+   "debt_ratio": 65.854223,
+   "gm_yoy": -0.3958976599811481,
+   "kf_yoy": -20.9357797185461,
+   "rev_yi": 53.07,
+   "gm_yi": -1.547,
+   "kf_yi": -1.671,
+   "ocf_yi": null
+  },
+  "industry_sina": "IT服务"
+ }
+}
