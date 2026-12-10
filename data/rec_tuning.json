@@ -17,10 +17,10 @@
     "保险",
     "机械设备"
   ],
-  "total_records": 592,
-  "overall_win_rate": 49.32432432432432,
+  "total_records": 603,
+  "overall_win_rate": 49.585406301824214,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-12-09T20:01:03.424970",
+  "generated_at": "2026-12-10T20:01:04.587842",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -32,20 +32,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 385,
-      "win_count": 201,
-      "win_rate": 52.2077922077922,
-      "avg_change": 0.8707012987012988,
+      "count": 396,
+      "win_count": 208,
+      "win_rate": 52.52525252525253,
+      "avg_change": 0.8694444444444445,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 592,
-      "win_count": 292,
-      "win_rate": 49.32432432432432,
-      "avg_change": 0.3414695945945952
+      "count": 603,
+      "win_count": 299,
+      "win_rate": 49.585406301824214,
+      "avg_change": 0.3502985074626871
     }
   },
   "sector_stats": {
@@ -140,10 +140,10 @@
     "汽车零部件": {
       "sector": "汽车零部件",
       "sector_name": "",
-      "count": 44,
-      "win_count": 33,
-      "win_rate": 75.0,
-      "avg_change": 2.1281818181818184
+      "count": 47,
+      "win_count": 36,
+      "win_rate": 76.59574468085107,
+      "avg_change": 2.092553191489362
     },
     "煤炭开采": {
       "sector": "煤炭开采",
@@ -284,10 +284,10 @@
     "计算机设备": {
       "sector": "计算机设备",
       "sector_name": "",
-      "count": 3,
+      "count": 4,
       "win_count": 2,
-      "win_rate": 66.66666666666666,
-      "avg_change": 2.9299999999999997
+      "win_rate": 50.0,
+      "avg_change": 2.105
     },
     "调味发酵品": {
       "sector": "调味发酵品",
@@ -444,10 +444,10 @@
     "通信配套服务": {
       "sector": "通信配套服务",
       "sector_name": "",
-      "count": 4,
+      "count": 5,
       "win_count": 2,
-      "win_rate": 50.0,
-      "avg_change": 2.495
+      "win_rate": 40.0,
+      "avg_change": 1.8400000000000003
     },
     "白酒": {
       "sector": "白酒",
@@ -908,10 +908,10 @@
     "黄金": {
       "sector": "黄金",
       "sector_name": "",
-      "count": 2,
-      "win_count": 1,
-      "win_rate": 50.0,
-      "avg_change": 0.43500000000000005
+      "count": 3,
+      "win_count": 2,
+      "win_rate": 66.66666666666666,
+      "avg_change": 0.4733333333333334
     },
     "其它专用机械": {
       "sector": "其它专用机械",
@@ -932,10 +932,10 @@
     "稀土": {
       "sector": "稀土",
       "sector_name": "",
-      "count": 1,
-      "win_count": 1,
+      "count": 3,
+      "win_count": 3,
       "win_rate": 100.0,
-      "avg_change": 1.76
+      "avg_change": 2.1866666666666665
     },
     "复合肥": {
       "sector": "复合肥",
@@ -1172,10 +1172,10 @@
     "有色金属": {
       "sector": "有色金属",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 1,
-      "win_rate": 100.0,
-      "avg_change": 0.04
+      "win_rate": 50.0,
+      "avg_change": -0.695
     },
     "饲料": {
       "sector": "饲料",
@@ -1288,6 +1288,22 @@
       "win_count": 0,
       "win_rate": 0.0,
       "avg_change": -0.36
+    },
+    "服装家纺": {
+      "sector": "服装家纺",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 1,
+      "win_rate": 100.0,
+      "avg_change": 2.08
+    },
+    "航天装备": {
+      "sector": "航天装备",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -0.48
     }
   }
 }
