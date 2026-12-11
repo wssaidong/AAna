@@ -9042,90 +9042,119 @@
       "reason": "AAna v2.4 尾盘评分 88",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "000902",
+      "name": "新洋丰",
+      "action": "sell",
+      "price": 15.25,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -4.0,
+      "pnl_pct": -0.26
+    },
+    {
+      "date": "2026-12-11",
+      "code": "600763",
+      "name": "通策医疗",
+      "action": "sell",
+      "price": 35.0,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -26.0,
+      "pnl_pct": -0.74
+    },
+    {
+      "date": "2026-12-11",
+      "code": "605016",
+      "name": "百龙创园",
+      "action": "sell",
+      "price": 18.18,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -33.0,
+      "pnl_pct": -1.78
+    },
+    {
+      "date": "2026-12-11",
+      "code": "603221",
+      "name": "爱丽家居",
+      "action": "sell",
+      "price": 14.49,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -41.0,
+      "pnl_pct": -2.75
+    },
+    {
+      "date": "2026-12-11",
+      "code": "002820",
+      "name": "桂发祥",
+      "action": "sell",
+      "price": 8.69,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -7.0,
+      "pnl_pct": -0.8
+    },
+    {
+      "date": "2026-12-11",
+      "code": "002800",
+      "name": "天顺股份",
+      "action": "sell",
+      "price": 11.08,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -13.0,
+      "pnl_pct": -1.16
+    },
+    {
+      "date": "2026-12-11",
+      "code": "600234",
+      "name": "科新发展",
+      "action": "sell",
+      "price": 15.16,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -30.0,
+      "pnl_pct": -1.94
+    },
+    {
+      "date": "2026-12-11",
+      "code": "603660",
+      "name": "苏州科达",
+      "action": "sell",
+      "price": 7.65,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -30.0,
+      "pnl_pct": -3.77
+    },
+    {
+      "date": "2026-12-11",
+      "code": "603057",
+      "name": "紫燕食品",
+      "action": "sell",
+      "price": 15.45,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -17.0,
+      "pnl_pct": -1.09
+    },
+    {
+      "date": "2026-12-11",
+      "code": "000929",
+      "name": "兰州黄河",
+      "action": "sell",
+      "price": 6.65,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -10.0,
+      "pnl_pct": -1.48
     }
   ],
-  "positions": {
-    "000902": {
-      "date": "2026-12-10",
-      "name": "新洋丰",
-      "shares": 100,
-      "entry_price": 15.29,
-      "highest_price": 15.29,
-      "entry_date": "2026-12-10"
-    },
-    "600763": {
-      "date": "2026-12-10",
-      "name": "通策医疗",
-      "shares": 100,
-      "entry_price": 35.26,
-      "highest_price": 35.26,
-      "entry_date": "2026-12-10"
-    },
-    "605016": {
-      "date": "2026-12-10",
-      "name": "百龙创园",
-      "shares": 100,
-      "entry_price": 18.51,
-      "highest_price": 18.51,
-      "entry_date": "2026-12-10"
-    },
-    "603221": {
-      "date": "2026-12-10",
-      "name": "爱丽家居",
-      "shares": 100,
-      "entry_price": 14.9,
-      "highest_price": 14.9,
-      "entry_date": "2026-12-10"
-    },
-    "002820": {
-      "date": "2026-12-10",
-      "name": "桂发祥",
-      "shares": 100,
-      "entry_price": 8.76,
-      "highest_price": 8.76,
-      "entry_date": "2026-12-10"
-    },
-    "002800": {
-      "date": "2026-12-10",
-      "name": "天顺股份",
-      "shares": 100,
-      "entry_price": 11.21,
-      "highest_price": 11.21,
-      "entry_date": "2026-12-10"
-    },
-    "600234": {
-      "date": "2026-12-10",
-      "name": "科新发展",
-      "shares": 100,
-      "entry_price": 15.46,
-      "highest_price": 15.46,
-      "entry_date": "2026-12-10"
-    },
-    "603660": {
-      "date": "2026-12-10",
-      "name": "苏州科达",
-      "shares": 100,
-      "entry_price": 7.95,
-      "highest_price": 7.95,
-      "entry_date": "2026-12-10"
-    },
-    "603057": {
-      "date": "2026-12-10",
-      "name": "紫燕食品",
-      "shares": 100,
-      "entry_price": 15.62,
-      "highest_price": 15.62,
-      "entry_date": "2026-12-10"
-    },
-    "000929": {
-      "date": "2026-12-10",
-      "name": "兰州黄河",
-      "shares": 100,
-      "entry_price": 6.75,
-      "highest_price": 6.75,
-      "entry_date": "2026-12-10"
-    }
-  },
+  "positions": {},
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -11783,6 +11812,17 @@
           "days_held": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "cash": 97257.0,
+      "position_value": 0.0,
+      "total_value": 97257.0,
+      "daily_pnl": -211.0,
+      "total_pnl": -2743.0,
+      "total_pnl_pct": -2.74,
+      "realized_pnl": -2743.0,
+      "positions": []
     }
   ]
 }
