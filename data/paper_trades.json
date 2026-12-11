@@ -9152,9 +9152,200 @@
       "reason": "止损/止盈/到期",
       "pnl": -10.0,
       "pnl_pct": -1.48
+    },
+    {
+      "date": "2026-12-11",
+      "code": "603589",
+      "name": "口子窖",
+      "action": "buy",
+      "price": 17.55,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "600559",
+      "name": "老白干酒",
+      "action": "buy",
+      "price": 11.62,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "003042",
+      "name": "中农联合",
+      "action": "buy",
+      "price": 12.11,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "002304",
+      "name": "洋河股份",
+      "action": "buy",
+      "price": 38.64,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 95",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "002568",
+      "name": "百润股份",
+      "action": "buy",
+      "price": 20.03,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 95",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "603151",
+      "name": "邦基科技",
+      "action": "buy",
+      "price": 20.27,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "600694",
+      "name": "大商股份",
+      "action": "buy",
+      "price": 15.45,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "603200",
+      "name": "上海洗霸",
+      "action": "buy",
+      "price": 41.46,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "002995",
+      "name": "天地在线",
+      "action": "buy",
+      "price": 15.28,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "code": "603777",
+      "name": "来伊份",
+      "action": "buy",
+      "price": 12.39,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "603589": {
+      "date": "2026-12-11",
+      "name": "口子窖",
+      "shares": 100,
+      "entry_price": 17.55,
+      "highest_price": 17.55,
+      "entry_date": "2026-12-11"
+    },
+    "600559": {
+      "date": "2026-12-11",
+      "name": "老白干酒",
+      "shares": 100,
+      "entry_price": 11.62,
+      "highest_price": 11.62,
+      "entry_date": "2026-12-11"
+    },
+    "003042": {
+      "date": "2026-12-11",
+      "name": "中农联合",
+      "shares": 100,
+      "entry_price": 12.11,
+      "highest_price": 12.11,
+      "entry_date": "2026-12-11"
+    },
+    "002304": {
+      "date": "2026-12-11",
+      "name": "洋河股份",
+      "shares": 100,
+      "entry_price": 38.64,
+      "highest_price": 38.64,
+      "entry_date": "2026-12-11"
+    },
+    "002568": {
+      "date": "2026-12-11",
+      "name": "百润股份",
+      "shares": 100,
+      "entry_price": 20.03,
+      "highest_price": 20.03,
+      "entry_date": "2026-12-11"
+    },
+    "603151": {
+      "date": "2026-12-11",
+      "name": "邦基科技",
+      "shares": 100,
+      "entry_price": 20.27,
+      "highest_price": 20.27,
+      "entry_date": "2026-12-11"
+    },
+    "600694": {
+      "date": "2026-12-11",
+      "name": "大商股份",
+      "shares": 100,
+      "entry_price": 15.45,
+      "highest_price": 15.45,
+      "entry_date": "2026-12-11"
+    },
+    "603200": {
+      "date": "2026-12-11",
+      "name": "上海洗霸",
+      "shares": 100,
+      "entry_price": 41.46,
+      "highest_price": 41.46,
+      "entry_date": "2026-12-11"
+    },
+    "002995": {
+      "date": "2026-12-11",
+      "name": "天地在线",
+      "shares": 100,
+      "entry_price": 15.28,
+      "highest_price": 15.28,
+      "entry_date": "2026-12-11"
+    },
+    "603777": {
+      "date": "2026-12-11",
+      "name": "来伊份",
+      "shares": 100,
+      "entry_price": 12.39,
+      "highest_price": 12.39,
+      "entry_date": "2026-12-11"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -11823,6 +12014,128 @@
       "total_pnl_pct": -2.74,
       "realized_pnl": -2743.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-11",
+      "cash": 76777.0,
+      "position_value": 20475.0,
+      "total_value": 97252.0,
+      "daily_pnl": -5.0,
+      "total_pnl": -2748.0,
+      "total_pnl_pct": -2.75,
+      "realized_pnl": -2743.0,
+      "positions": [
+        {
+          "code": "603589",
+          "name": "口子窖",
+          "shares": 100,
+          "entry_price": 17.55,
+          "current_price": 17.55,
+          "highest_price": 17.55,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600559",
+          "name": "老白干酒",
+          "shares": 100,
+          "entry_price": 11.62,
+          "current_price": 11.62,
+          "highest_price": 11.62,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "003042",
+          "name": "中农联合",
+          "shares": 100,
+          "entry_price": 12.11,
+          "current_price": 12.11,
+          "highest_price": 12.11,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002304",
+          "name": "洋河股份",
+          "shares": 100,
+          "entry_price": 38.64,
+          "current_price": 38.64,
+          "highest_price": 38.64,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002568",
+          "name": "百润股份",
+          "shares": 100,
+          "entry_price": 20.03,
+          "current_price": 20.03,
+          "highest_price": 20.03,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603151",
+          "name": "邦基科技",
+          "shares": 100,
+          "entry_price": 20.27,
+          "current_price": 20.27,
+          "highest_price": 20.27,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600694",
+          "name": "大商股份",
+          "shares": 100,
+          "entry_price": 15.45,
+          "current_price": 15.45,
+          "highest_price": 15.45,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603200",
+          "name": "上海洗霸",
+          "shares": 100,
+          "entry_price": 41.46,
+          "current_price": 41.41,
+          "highest_price": 41.46,
+          "unreal_pnl": -5.0,
+          "unreal_pct": -0.12,
+          "days_held": 0
+        },
+        {
+          "code": "002995",
+          "name": "天地在线",
+          "shares": 100,
+          "entry_price": 15.28,
+          "current_price": 15.28,
+          "highest_price": 15.28,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603777",
+          "name": "来伊份",
+          "shares": 100,
+          "entry_price": 12.39,
+          "current_price": 12.39,
+          "highest_price": 12.39,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        }
+      ]
     }
   ]
 }
