@@ -17,10 +17,10 @@
     "保险",
     "机械设备"
   ],
-  "total_records": 603,
-  "overall_win_rate": 49.585406301824214,
+  "total_records": 615,
+  "overall_win_rate": 50.081300813008134,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-12-10T20:01:04.587842",
+  "generated_at": "2026-12-11T20:01:06.366978",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -32,20 +32,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 396,
-      "win_count": 208,
-      "win_rate": 52.52525252525253,
-      "avg_change": 0.8694444444444445,
+      "count": 408,
+      "win_count": 217,
+      "win_rate": 53.18627450980392,
+      "avg_change": 0.87375,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 603,
-      "win_count": 299,
-      "win_rate": 49.585406301824214,
-      "avg_change": 0.3502985074626871
+      "count": 615,
+      "win_count": 308,
+      "win_rate": 50.081300813008134,
+      "avg_change": 0.36328455284552896
     }
   },
   "sector_stats": {
@@ -164,10 +164,10 @@
     "食品综合": {
       "sector": "食品综合",
       "sector_name": "",
-      "count": 6,
-      "win_count": 4,
-      "win_rate": 66.66666666666666,
-      "avg_change": 4.57
+      "count": 9,
+      "win_count": 7,
+      "win_rate": 77.77777777777779,
+      "avg_change": 3.967777777777778
     },
     "纺织服装": {
       "sector": "纺织服装",
@@ -284,10 +284,10 @@
     "计算机设备": {
       "sector": "计算机设备",
       "sector_name": "",
-      "count": 4,
+      "count": 5,
       "win_count": 2,
-      "win_rate": 50.0,
-      "avg_change": 2.105
+      "win_rate": 40.0,
+      "avg_change": 1.0559999999999998
     },
     "调味发酵品": {
       "sector": "调味发酵品",
@@ -508,18 +508,18 @@
     "综合": {
       "sector": "综合",
       "sector_name": "",
-      "count": 2,
-      "win_count": 2,
+      "count": 3,
+      "win_count": 3,
       "win_rate": 100.0,
-      "avg_change": 4.79
+      "avg_change": 3.2133333333333334
     },
     "物流": {
       "sector": "物流",
       "sector_name": "",
-      "count": 7,
-      "win_count": 4,
-      "win_rate": 57.14285714285714,
-      "avg_change": 0.2571428571428571
+      "count": 8,
+      "win_count": 5,
+      "win_rate": 62.5,
+      "avg_change": 0.38125
     },
     "地面兵装": {
       "sector": "地面兵装",
@@ -660,10 +660,10 @@
     "家具": {
       "sector": "家具",
       "sector_name": "",
-      "count": 3,
-      "win_count": 2,
-      "win_rate": 66.66666666666666,
-      "avg_change": 0.7133333333333333
+      "count": 5,
+      "win_count": 4,
+      "win_rate": 80.0,
+      "avg_change": 0.9599999999999997
     },
     "园林工程": {
       "sector": "园林工程",
@@ -692,10 +692,10 @@
     "医疗服务": {
       "sector": "医疗服务",
       "sector_name": "",
-      "count": 2,
-      "win_count": 2,
+      "count": 3,
+      "win_count": 3,
       "win_rate": 100.0,
-      "avg_change": 2.54
+      "avg_change": 2.1566666666666667
     },
     "采掘服务": {
       "sector": "采掘服务",
@@ -836,10 +836,10 @@
     "啤酒": {
       "sector": "啤酒",
       "sector_name": "",
-      "count": 1,
-      "win_count": 0,
-      "win_rate": 0.0,
-      "avg_change": -0.23
+      "count": 2,
+      "win_count": 1,
+      "win_rate": 50.0,
+      "avg_change": 1.14
     },
     "电气设备": {
       "sector": "电气设备",
@@ -940,10 +940,10 @@
     "复合肥": {
       "sector": "复合肥",
       "sector_name": "",
-      "count": 4,
+      "count": 5,
       "win_count": 2,
-      "win_rate": 50.0,
-      "avg_change": 0.86
+      "win_rate": 40.0,
+      "avg_change": 0.5439999999999999
     },
     "计算机应用": {
       "sector": "计算机应用",
@@ -1304,6 +1304,14 @@
       "win_count": 0,
       "win_rate": 0.0,
       "avg_change": -0.48
+    },
+    "其他农产品加工": {
+      "sector": "其他农产品加工",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -0.11
     }
   }
 }

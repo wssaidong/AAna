@@ -1,5 +1,5 @@
 {
-  "date_for": "2026-12-11",
+  "date_for": "2026-12-12",
   "score_threshold": 63,
   "hold_days": 1,
   "weak_sectors": [
@@ -22,10 +22,12 @@
   "position_base": 50,
   "watchlist": [],
   "cold_sectors": [
-    "医疗服务",
-    "其他农产品加工",
-    "综合",
-    "啤酒"
+    "农药",
+    "食品饮料",
+    "农产品加工",
+    "多业态零售",
+    "环保工程及服务",
+    "营销服务"
   ],
   "tuning_log": [
     {
@@ -58,17 +60,19 @@
       "weak_sectors_added": [],
       "watchlist": [],
       "cold_sectors": [
-        "医疗服务",
-        "其他农产品加工",
-        "综合",
-        "啤酒"
+        "农药",
+        "食品饮料",
+        "农产品加工",
+        "多业态零售",
+        "环保工程及服务",
+        "营销服务"
       ],
       "reasons": [
-        "E. 冷启动盲区: 4 只来自 4 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['医疗服务', '其他农产品加工', '综合', '啤酒']"
+        "E. 冷启动盲区: 6 只来自 6 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['农药', '食品饮料', '农产品加工', '多业态零售', '环保工程及服务']"
       ]
     }
   ],
-  "generated_at": "2026-12-10T16:11:00",
+  "generated_at": "2026-12-11T16:11:02",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
