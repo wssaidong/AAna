@@ -3293,3 +3293,107 @@ def test_breadth_disclosure_returns_none_when_missing():
     """v1.50: 宽度数据缺失 → 不编造披露文本。"""
     txt, collapsed = run_afterhours._breadth_disclosure({})
     assert txt is None and collapsed is False, (txt, collapsed)
+
+
+# ── v1.51（2026-12-14 实战）: 板块宽度普涨层 —— 指数走平但板块在涨 ────────
+# 2026-12-14 当日真实数据（腾讯 + 新浪双源核对；同花顺行业 89 个板块）
+_20261214_IDX = {"sh000001": {"current": 3632.59, "change_pct": 0.10},
+                 "sz399001": {"current": 10748.88, "change_pct": 0.60},
+                 "sz399006": {"current": 2322.64, "change_pct": 0.25},
+                 "sz399005": {"current": 6815.09, "change_pct": 0.68},
+                 "sz399300": {"current": 3998.25, "change_pct": 0.21},
+                 "sh000688": {"current": 1333.12, "change_pct": -1.10}}
+# 89 个行业板块：77 个收涨、12 个收跌（86.5% 普涨）
+_20261214_IND = {
+    "source": "ths", "complete": True,
+    "top": [{"name": "汽车整车", "change_pct": 2.95},
+            {"name": "电网设备", "change_pct": 2.62},
+            {"name": "电力", "change_pct": 2.50},
+            {"name": "中药", "change_pct": 2.09},
+            {"name": "机场航运", "change_pct": 1.95}],
+    "bottom": [{"name": "半导体", "change_pct": -0.95},
+               {"name": "旅游及酒店", "change_pct": -0.87},
+               {"name": "软件开发", "change_pct": -0.77},
+               {"name": "电子化学品", "change_pct": -0.65},
+               {"name": "影视院线", "change_pct": -0.46}],
+    "up_boards": 77, "down_boards": 12, "total": 89, "universe": 90,
+    "returned": 89, "error": "push2 断连",
+}
+
+
+def test_breadth_broad_detected_on_broad_rise_day():
+    """v1.51: 89 个板块 77 个收涨（86.5%）→ 必须识别为宽度普涨。"""
+    st = run_afterhours._breadth_broad_state(_20261214_IND)
+    assert st is not None, st
+    assert st["up"] == 77 and st["down"] == 12, st
+    assert st["total"] == 89, st
+
+
+def test_breadth_broad_not_triggered_on_narrow_breadth_day():
+    """v1.51 反向守护: 塌陷日（5/89 收涨）不得判宽度普涨。"""
+    assert run_afterhours._breadth_broad_state(_20261209_IND) is None
+
+
+def test_breadth_broad_requires_sufficient_sample():
+    """v1.51: 板块样本过少（残缺数据）不得判普涨，避免小样本噪声。"""
+    ind = {"up_boards": 9, "down_boards": 1, "total": 10, "universe": 90}
+    assert run_afterhours._breadth_broad_state(ind) is None
+
+
+def test_breadth_broad_handles_missing_data():
+    """v1.51: 宽度数据缺失 → 返回 None，绝不编造。"""
+    assert run_afterhours._breadth_broad_state({}) is None
+
+
+def test_market_feature_flags_breadth_broad_instead_of_flat_shock():
+    """v1.51 核心: 指数走平但 77/89 板块上涨 → 不得标"震荡"。
+
+    2026-12-14 实战: 四大核心均值仅 -0.04%（上证 +0.10% / 深证 +0.60% /
+    创业板 +0.25% / 科创50 -1.10%），按指数看是"震荡"；但 89 个板块
+    **77 个收涨**（86.5%）、51 只强势股全部涨停。旧代码标"➡️ 震荡"，
+    与同屏"板块面**普涨**"直接打架，丢掉"指数只是被半导体链拖住"这一
+    当天最重要的结构 —— 与 v1.50 塌陷层是**方向相反的同族缺陷**。
+    """
+    feat = run_afterhours.classify_market_feature(
+        -0.04, 0.10, 0.25, -1.10, [],
+        other_5_avg=(0.10 + 0.60 + 0.25 + 0.68 + 0.21) / 5,
+        other_idx_pcts=[0.10, 0.60, 0.68, 0.21],
+        industry=_20261214_IND,
+    )
+    assert "板块面普涨" in feat, feat
+    assert "震荡" not in feat, feat
+    assert "77/89" in feat, feat
+
+
+def test_market_feature_keeps_extreme_crash_label_over_breadth_broad():
+    """v1.51: 模式⑤（极端情绪日）优先于宽度普涨层，不与之争标签。"""
+    feat = run_afterhours.classify_market_feature(
+        -3.65, -2.10, -4.50, -5.12, [],
+        industry={"up_boards": 88, "down_boards": 2, "total": 90},
+    )
+    assert "极端情绪日" in feat, feat
+
+
+def test_market_feature_does_not_add_breadth_broad_to_specific_label():
+    """v1.51: 已有具体结构标签时，普涨层只作附加限定，不夺主标签。"""
+    feat = run_afterhours.classify_market_feature(
+        2.20, 0.91, 3.40, 2.45, [], other_5_avg=1.77,
+        other_idx_pcts=[0.91, 1.60, 1.90, 2.40],
+        industry=_20261214_IND,
+    )
+    assert "成长领涨" in feat, feat
+    assert "板块面普涨" in feat, feat
+
+
+def test_advice_branch_discloses_breadth_broad_on_flat_index_day():
+    """v1.51: 兜底分支在宽度普涨日必须说破"指数走平但板块面普涨"。"""
+    md = run_afterhours.format_feishu(
+        "2026-12-14", _20261214_IDX, ["DeepSeek概念"], {"DeepSeek概念": 5}, {},
+        [], [], [], 0.0, 0.0, 0.0, 0.10, 0.25, -1.10, [], 51,
+        industry=_20261214_IND,
+    )
+    assert "1️⃣ **大盘：**" in md, md
+    assert "板块面普涨" in md, md
+    assert "77/89" in md, md
+    # 不得说"震荡"（与同屏板块宽度披露打架）
+    assert "上证 +0.10%，震荡" not in md, md
