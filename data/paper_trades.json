@@ -9262,88 +9262,440 @@
       "reason": "AAna v2.4 尾盘评分 88",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-12",
+      "code": "603589",
+      "name": "口子窖",
+      "action": "sell",
+      "price": 17.8,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 25.0,
+      "pnl_pct": 1.42
+    },
+    {
+      "date": "2026-12-12",
+      "code": "600559",
+      "name": "老白干酒",
+      "action": "sell",
+      "price": 11.71,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 9.0,
+      "pnl_pct": 0.77
+    },
+    {
+      "date": "2026-12-12",
+      "code": "003042",
+      "name": "中农联合",
+      "action": "sell",
+      "price": 11.6,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -51.0,
+      "pnl_pct": -4.21
+    },
+    {
+      "date": "2026-12-12",
+      "code": "002304",
+      "name": "洋河股份",
+      "action": "sell",
+      "price": 38.6,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -4.0,
+      "pnl_pct": -0.1
+    },
+    {
+      "date": "2026-12-12",
+      "code": "002568",
+      "name": "百润股份",
+      "action": "sell",
+      "price": 19.91,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -12.0,
+      "pnl_pct": -0.6
+    },
+    {
+      "date": "2026-12-12",
+      "code": "603151",
+      "name": "邦基科技",
+      "action": "sell",
+      "price": 19.58,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -69.0,
+      "pnl_pct": -3.4
+    },
+    {
+      "date": "2026-12-12",
+      "code": "600694",
+      "name": "大商股份",
+      "action": "sell",
+      "price": 14.7,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -75.0,
+      "pnl_pct": -4.85
+    },
+    {
+      "date": "2026-12-12",
+      "code": "603200",
+      "name": "上海洗霸",
+      "action": "sell",
+      "price": 39.96,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -150.0,
+      "pnl_pct": -3.62
+    },
+    {
+      "date": "2026-12-12",
+      "code": "002995",
+      "name": "天地在线",
+      "action": "sell",
+      "price": 14.62,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -66.0,
+      "pnl_pct": -4.32
+    },
+    {
+      "date": "2026-12-12",
+      "code": "603777",
+      "name": "来伊份",
+      "action": "sell",
+      "price": 12.02,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -37.0,
+      "pnl_pct": -2.99
+    },
+    {
+      "date": "2026-12-12",
+      "code": "603708",
+      "name": "家家悦",
+      "action": "buy",
+      "price": 11.08,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 83",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-12",
+      "code": "603915",
+      "name": "国茂股份",
+      "action": "buy",
+      "price": 16.0,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 73",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-12",
+      "code": "603486",
+      "name": "科沃斯",
+      "action": "buy",
+      "price": 59.7,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 70",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-12",
+      "code": "603040",
+      "name": "新坐标",
+      "action": "buy",
+      "price": 49.0,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 63",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-12",
+      "code": "600505",
+      "name": "西昌电力",
+      "action": "buy",
+      "price": 11.34,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 63",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-12",
+      "code": "600895",
+      "name": "张江高科",
+      "action": "buy",
+      "price": 30.27,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 63",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "603708",
+      "name": "家家悦",
+      "action": "sell",
+      "price": 10.65,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -43.0,
+      "pnl_pct": -3.88
+    },
+    {
+      "date": "2026-12-13",
+      "code": "603915",
+      "name": "国茂股份",
+      "action": "sell",
+      "price": 15.23,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -77.0,
+      "pnl_pct": -4.81
+    },
+    {
+      "date": "2026-12-13",
+      "code": "603486",
+      "name": "科沃斯",
+      "action": "sell",
+      "price": 56.16,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -354.0,
+      "pnl_pct": -5.93
+    },
+    {
+      "date": "2026-12-13",
+      "code": "603040",
+      "name": "新坐标",
+      "action": "sell",
+      "price": 44.88,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -412.0,
+      "pnl_pct": -8.41
+    },
+    {
+      "date": "2026-12-13",
+      "code": "600505",
+      "name": "西昌电力",
+      "action": "sell",
+      "price": 10.84,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -50.0,
+      "pnl_pct": -4.41
+    },
+    {
+      "date": "2026-12-13",
+      "code": "600895",
+      "name": "张江高科",
+      "action": "sell",
+      "price": 29.14,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -113.0,
+      "pnl_pct": -3.73
+    },
+    {
+      "date": "2026-12-13",
+      "code": "603187",
+      "name": "海容冷链",
+      "action": "buy",
+      "price": 10.96,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "002928",
+      "name": "华夏航空",
+      "action": "buy",
+      "price": 6.65,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "603070",
+      "name": "万控智造",
+      "action": "buy",
+      "price": 10.51,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "603037",
+      "name": "凯众股份",
+      "action": "buy",
+      "price": 10.42,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "002209",
+      "name": "达 意 隆",
+      "action": "buy",
+      "price": 11.66,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "603211",
+      "name": "晋拓股份",
+      "action": "buy",
+      "price": 16.28,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "600721",
+      "name": "百花医药",
+      "action": "buy",
+      "price": 8.29,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "603829",
+      "name": "洛凯股份",
+      "action": "buy",
+      "price": 11.72,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "001238",
+      "name": "浙江正特",
+      "action": "buy",
+      "price": 19.6,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-13",
+      "code": "002802",
+      "name": "洪汇新材",
+      "action": "buy",
+      "price": 10.5,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
   "positions": {
-    "603589": {
-      "date": "2026-12-11",
-      "name": "口子窖",
+    "603187": {
+      "date": "2026-12-13",
+      "name": "海容冷链",
       "shares": 100,
-      "entry_price": 17.55,
-      "highest_price": 17.55,
-      "entry_date": "2026-12-11"
+      "entry_price": 10.96,
+      "highest_price": 10.96,
+      "entry_date": "2026-12-13"
     },
-    "600559": {
-      "date": "2026-12-11",
-      "name": "老白干酒",
+    "002928": {
+      "date": "2026-12-13",
+      "name": "华夏航空",
       "shares": 100,
-      "entry_price": 11.62,
-      "highest_price": 11.62,
-      "entry_date": "2026-12-11"
+      "entry_price": 6.65,
+      "highest_price": 6.65,
+      "entry_date": "2026-12-13"
     },
-    "003042": {
-      "date": "2026-12-11",
-      "name": "中农联合",
+    "603070": {
+      "date": "2026-12-13",
+      "name": "万控智造",
       "shares": 100,
-      "entry_price": 12.11,
-      "highest_price": 12.11,
-      "entry_date": "2026-12-11"
+      "entry_price": 10.51,
+      "highest_price": 10.51,
+      "entry_date": "2026-12-13"
     },
-    "002304": {
-      "date": "2026-12-11",
-      "name": "洋河股份",
+    "603037": {
+      "date": "2026-12-13",
+      "name": "凯众股份",
       "shares": 100,
-      "entry_price": 38.64,
-      "highest_price": 38.64,
-      "entry_date": "2026-12-11"
+      "entry_price": 10.42,
+      "highest_price": 10.42,
+      "entry_date": "2026-12-13"
     },
-    "002568": {
-      "date": "2026-12-11",
-      "name": "百润股份",
+    "002209": {
+      "date": "2026-12-13",
+      "name": "达 意 隆",
       "shares": 100,
-      "entry_price": 20.03,
-      "highest_price": 20.03,
-      "entry_date": "2026-12-11"
+      "entry_price": 11.66,
+      "highest_price": 11.66,
+      "entry_date": "2026-12-13"
     },
-    "603151": {
-      "date": "2026-12-11",
-      "name": "邦基科技",
+    "603211": {
+      "date": "2026-12-13",
+      "name": "晋拓股份",
       "shares": 100,
-      "entry_price": 20.27,
-      "highest_price": 20.27,
-      "entry_date": "2026-12-11"
+      "entry_price": 16.28,
+      "highest_price": 16.28,
+      "entry_date": "2026-12-13"
     },
-    "600694": {
-      "date": "2026-12-11",
-      "name": "大商股份",
+    "600721": {
+      "date": "2026-12-13",
+      "name": "百花医药",
       "shares": 100,
-      "entry_price": 15.45,
-      "highest_price": 15.45,
-      "entry_date": "2026-12-11"
+      "entry_price": 8.29,
+      "highest_price": 8.29,
+      "entry_date": "2026-12-13"
     },
-    "603200": {
-      "date": "2026-12-11",
-      "name": "上海洗霸",
+    "603829": {
+      "date": "2026-12-13",
+      "name": "洛凯股份",
       "shares": 100,
-      "entry_price": 41.46,
-      "highest_price": 41.46,
-      "entry_date": "2026-12-11"
+      "entry_price": 11.72,
+      "highest_price": 11.72,
+      "entry_date": "2026-12-13"
     },
-    "002995": {
-      "date": "2026-12-11",
-      "name": "天地在线",
+    "001238": {
+      "date": "2026-12-13",
+      "name": "浙江正特",
       "shares": 100,
-      "entry_price": 15.28,
-      "highest_price": 15.28,
-      "entry_date": "2026-12-11"
+      "entry_price": 19.6,
+      "highest_price": 19.6,
+      "entry_date": "2026-12-13"
     },
-    "603777": {
-      "date": "2026-12-11",
-      "name": "来伊份",
+    "002802": {
+      "date": "2026-12-13",
+      "name": "洪汇新材",
       "shares": 100,
-      "entry_price": 12.39,
-      "highest_price": 12.39,
-      "entry_date": "2026-12-11"
+      "entry_price": 10.5,
+      "highest_price": 10.5,
+      "entry_date": "2026-12-13"
     }
   },
   "daily_snapshots": [
