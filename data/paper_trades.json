@@ -9724,9 +9724,200 @@
       "reason": "止损/止盈/到期",
       "pnl": 12.0,
       "pnl_pct": 1.14
+    },
+    {
+      "date": "2026-12-14",
+      "code": "603708",
+      "name": "家家悦",
+      "action": "buy",
+      "price": 10.99,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "code": "603179",
+      "name": "新泉股份",
+      "action": "buy",
+      "price": 49.33,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "code": "605577",
+      "name": "龙版传媒",
+      "action": "buy",
+      "price": 19.49,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "code": "603109",
+      "name": "神驰机电",
+      "action": "buy",
+      "price": 16.53,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "code": "603901",
+      "name": "永创智能",
+      "action": "buy",
+      "price": 10.89,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "code": "603983",
+      "name": "丸美生物",
+      "action": "buy",
+      "price": 32.15,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "code": "000534",
+      "name": "万泽股份",
+      "action": "buy",
+      "price": 15.02,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "code": "000860",
+      "name": "顺鑫农业",
+      "action": "buy",
+      "price": 12.31,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "code": "600765",
+      "name": "中航重机",
+      "action": "buy",
+      "price": 10.99,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "code": "001203",
+      "name": "大中矿业",
+      "action": "buy",
+      "price": 16.0,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "603708": {
+      "date": "2026-12-14",
+      "name": "家家悦",
+      "shares": 100,
+      "entry_price": 10.99,
+      "highest_price": 10.99,
+      "entry_date": "2026-12-14"
+    },
+    "603179": {
+      "date": "2026-12-14",
+      "name": "新泉股份",
+      "shares": 100,
+      "entry_price": 49.33,
+      "highest_price": 49.33,
+      "entry_date": "2026-12-14"
+    },
+    "605577": {
+      "date": "2026-12-14",
+      "name": "龙版传媒",
+      "shares": 100,
+      "entry_price": 19.49,
+      "highest_price": 19.49,
+      "entry_date": "2026-12-14"
+    },
+    "603109": {
+      "date": "2026-12-14",
+      "name": "神驰机电",
+      "shares": 100,
+      "entry_price": 16.53,
+      "highest_price": 16.53,
+      "entry_date": "2026-12-14"
+    },
+    "603901": {
+      "date": "2026-12-14",
+      "name": "永创智能",
+      "shares": 100,
+      "entry_price": 10.89,
+      "highest_price": 10.89,
+      "entry_date": "2026-12-14"
+    },
+    "603983": {
+      "date": "2026-12-14",
+      "name": "丸美生物",
+      "shares": 100,
+      "entry_price": 32.15,
+      "highest_price": 32.15,
+      "entry_date": "2026-12-14"
+    },
+    "000534": {
+      "date": "2026-12-14",
+      "name": "万泽股份",
+      "shares": 100,
+      "entry_price": 15.02,
+      "highest_price": 15.02,
+      "entry_date": "2026-12-14"
+    },
+    "000860": {
+      "date": "2026-12-14",
+      "name": "顺鑫农业",
+      "shares": 100,
+      "entry_price": 12.31,
+      "highest_price": 12.31,
+      "entry_date": "2026-12-14"
+    },
+    "600765": {
+      "date": "2026-12-14",
+      "name": "中航重机",
+      "shares": 100,
+      "entry_price": 10.99,
+      "highest_price": 10.99,
+      "entry_date": "2026-12-14"
+    },
+    "001203": {
+      "date": "2026-12-14",
+      "name": "大中矿业",
+      "shares": 100,
+      "entry_price": 16.0,
+      "highest_price": 16.0,
+      "entry_date": "2026-12-14"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -12539,6 +12730,128 @@
       "total_pnl_pct": -4.11,
       "realized_pnl": -4111.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-14",
+      "cash": 76519.0,
+      "position_value": 19276.0,
+      "total_value": 95795.0,
+      "daily_pnl": -94.0,
+      "total_pnl": -4205.0,
+      "total_pnl_pct": -4.21,
+      "realized_pnl": -4111.0,
+      "positions": [
+        {
+          "code": "603708",
+          "name": "家家悦",
+          "shares": 100,
+          "entry_price": 10.99,
+          "current_price": 10.9,
+          "highest_price": 10.99,
+          "unreal_pnl": -9.0,
+          "unreal_pct": -0.82,
+          "days_held": 0
+        },
+        {
+          "code": "603179",
+          "name": "新泉股份",
+          "shares": 100,
+          "entry_price": 49.33,
+          "current_price": 48.48,
+          "highest_price": 49.33,
+          "unreal_pnl": -85.0,
+          "unreal_pct": -1.72,
+          "days_held": 0
+        },
+        {
+          "code": "605577",
+          "name": "龙版传媒",
+          "shares": 100,
+          "entry_price": 19.49,
+          "current_price": 19.49,
+          "highest_price": 19.49,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603109",
+          "name": "神驰机电",
+          "shares": 100,
+          "entry_price": 16.53,
+          "current_price": 16.53,
+          "highest_price": 16.53,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603901",
+          "name": "永创智能",
+          "shares": 100,
+          "entry_price": 10.89,
+          "current_price": 10.89,
+          "highest_price": 10.89,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603983",
+          "name": "丸美生物",
+          "shares": 100,
+          "entry_price": 32.15,
+          "current_price": 32.15,
+          "highest_price": 32.15,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "000534",
+          "name": "万泽股份",
+          "shares": 100,
+          "entry_price": 15.02,
+          "current_price": 15.02,
+          "highest_price": 15.02,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "000860",
+          "name": "顺鑫农业",
+          "shares": 100,
+          "entry_price": 12.31,
+          "current_price": 12.31,
+          "highest_price": 12.31,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600765",
+          "name": "中航重机",
+          "shares": 100,
+          "entry_price": 10.99,
+          "current_price": 10.99,
+          "highest_price": 10.99,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "001203",
+          "name": "大中矿业",
+          "shares": 100,
+          "entry_price": 16.0,
+          "current_price": 16.0,
+          "highest_price": 16.0,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        }
+      ]
     }
   ]
 }
