@@ -9944,9 +9944,200 @@
       "reason": "止损/止盈/到期",
       "pnl": -4.0,
       "pnl_pct": -0.25
+    },
+    {
+      "date": "2026-12-15",
+      "code": "603051",
+      "name": "鹿山新材",
+      "action": "buy",
+      "price": 28.99,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "code": "600702",
+      "name": "舍得酒业",
+      "action": "buy",
+      "price": 34.29,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "code": "600438",
+      "name": "通威股份",
+      "action": "buy",
+      "price": 11.71,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "code": "600570",
+      "name": "恒生电子",
+      "action": "buy",
+      "price": 22.79,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "code": "600066",
+      "name": "宇通客车",
+      "action": "buy",
+      "price": 32.38,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "code": "601689",
+      "name": "拓普集团",
+      "action": "buy",
+      "price": 50.41,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 97",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "code": "002249",
+      "name": "大洋电机",
+      "action": "buy",
+      "price": 6.58,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 97",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "code": "600123",
+      "name": "兰花科创",
+      "action": "buy",
+      "price": 5.59,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 97",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "code": "601086",
+      "name": "国芳集团",
+      "action": "buy",
+      "price": 11.73,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "code": "600985",
+      "name": "淮北矿业",
+      "action": "buy",
+      "price": 14.25,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 93",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "603051": {
+      "date": "2026-12-15",
+      "name": "鹿山新材",
+      "shares": 100,
+      "entry_price": 28.99,
+      "highest_price": 29.02,
+      "entry_date": "2026-12-15"
+    },
+    "600702": {
+      "date": "2026-12-15",
+      "name": "舍得酒业",
+      "shares": 100,
+      "entry_price": 34.29,
+      "highest_price": 34.29,
+      "entry_date": "2026-12-15"
+    },
+    "600438": {
+      "date": "2026-12-15",
+      "name": "通威股份",
+      "shares": 100,
+      "entry_price": 11.71,
+      "highest_price": 11.71,
+      "entry_date": "2026-12-15"
+    },
+    "600570": {
+      "date": "2026-12-15",
+      "name": "恒生电子",
+      "shares": 100,
+      "entry_price": 22.79,
+      "highest_price": 22.79,
+      "entry_date": "2026-12-15"
+    },
+    "600066": {
+      "date": "2026-12-15",
+      "name": "宇通客车",
+      "shares": 100,
+      "entry_price": 32.38,
+      "highest_price": 32.38,
+      "entry_date": "2026-12-15"
+    },
+    "601689": {
+      "date": "2026-12-15",
+      "name": "拓普集团",
+      "shares": 100,
+      "entry_price": 50.41,
+      "highest_price": 50.41,
+      "entry_date": "2026-12-15"
+    },
+    "002249": {
+      "date": "2026-12-15",
+      "name": "大洋电机",
+      "shares": 100,
+      "entry_price": 6.58,
+      "highest_price": 6.58,
+      "entry_date": "2026-12-15"
+    },
+    "600123": {
+      "date": "2026-12-15",
+      "name": "兰花科创",
+      "shares": 100,
+      "entry_price": 5.59,
+      "highest_price": 5.59,
+      "entry_date": "2026-12-15"
+    },
+    "601086": {
+      "date": "2026-12-15",
+      "name": "国芳集团",
+      "shares": 100,
+      "entry_price": 11.73,
+      "highest_price": 11.73,
+      "entry_date": "2026-12-15"
+    },
+    "600985": {
+      "date": "2026-12-15",
+      "name": "淮北矿业",
+      "shares": 100,
+      "entry_price": 14.25,
+      "highest_price": 14.25,
+      "entry_date": "2026-12-15"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -12892,6 +13083,128 @@
       "total_pnl_pct": -4.34,
       "realized_pnl": -4339.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-15",
+      "cash": 73789.0,
+      "position_value": 21860.0,
+      "total_value": 95649.0,
+      "daily_pnl": -12.0,
+      "total_pnl": -4351.0,
+      "total_pnl_pct": -4.35,
+      "realized_pnl": -4339.0,
+      "positions": [
+        {
+          "code": "603051",
+          "name": "鹿山新材",
+          "shares": 100,
+          "entry_price": 28.99,
+          "current_price": 29.02,
+          "highest_price": 29.02,
+          "unreal_pnl": 3.0,
+          "unreal_pct": 0.1,
+          "days_held": 0
+        },
+        {
+          "code": "600702",
+          "name": "舍得酒业",
+          "shares": 100,
+          "entry_price": 34.29,
+          "current_price": 34.27,
+          "highest_price": 34.29,
+          "unreal_pnl": -2.0,
+          "unreal_pct": -0.06,
+          "days_held": 0
+        },
+        {
+          "code": "600438",
+          "name": "通威股份",
+          "shares": 100,
+          "entry_price": 11.71,
+          "current_price": 11.7,
+          "highest_price": 11.71,
+          "unreal_pnl": -1.0,
+          "unreal_pct": -0.09,
+          "days_held": 0
+        },
+        {
+          "code": "600570",
+          "name": "恒生电子",
+          "shares": 100,
+          "entry_price": 22.79,
+          "current_price": 22.73,
+          "highest_price": 22.79,
+          "unreal_pnl": -6.0,
+          "unreal_pct": -0.26,
+          "days_held": 0
+        },
+        {
+          "code": "600066",
+          "name": "宇通客车",
+          "shares": 100,
+          "entry_price": 32.38,
+          "current_price": 32.38,
+          "highest_price": 32.38,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "601689",
+          "name": "拓普集团",
+          "shares": 100,
+          "entry_price": 50.41,
+          "current_price": 50.41,
+          "highest_price": 50.41,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002249",
+          "name": "大洋电机",
+          "shares": 100,
+          "entry_price": 6.58,
+          "current_price": 6.58,
+          "highest_price": 6.58,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600123",
+          "name": "兰花科创",
+          "shares": 100,
+          "entry_price": 5.59,
+          "current_price": 5.59,
+          "highest_price": 5.59,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "601086",
+          "name": "国芳集团",
+          "shares": 100,
+          "entry_price": 11.73,
+          "current_price": 11.73,
+          "highest_price": 11.73,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600985",
+          "name": "淮北矿业",
+          "shares": 100,
+          "entry_price": 14.25,
+          "current_price": 14.19,
+          "highest_price": 14.25,
+          "unreal_pnl": -6.0,
+          "unreal_pct": -0.42,
+          "days_held": 0
+        }
+      ]
     }
   ]
 }
