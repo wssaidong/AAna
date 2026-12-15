@@ -3,6 +3,7 @@
   "recommended_hold_days": 1,
   "weak_sectors": [
     "造纸",
+    "超市",
     "铅锌",
     "化学制剂",
     "semi",
@@ -17,10 +18,10 @@
     "保险",
     "机械设备"
   ],
-  "total_records": 641,
-  "overall_win_rate": 51.6380655226209,
+  "total_records": 661,
+  "overall_win_rate": 50.983358547655065,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-12-14T20:03:57.170752",
+  "generated_at": "2026-12-15T20:00:57.253683",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -32,20 +33,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 431,
-      "win_count": 237,
-      "win_rate": 54.988399071925755,
-      "avg_change": 0.8976566125290022,
+      "count": 451,
+      "win_count": 243,
+      "win_rate": 53.88026607538803,
+      "avg_change": 0.7935920177383587,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 641,
-      "win_count": 331,
-      "win_rate": 51.6380655226209,
-      "avg_change": 0.4969422776911082
+      "count": 661,
+      "win_count": 337,
+      "win_rate": 50.983358547655065,
+      "avg_change": 0.4380635400907718
     }
   },
   "sector_stats": {
@@ -140,10 +141,10 @@
     "汽车零部件": {
       "sector": "汽车零部件",
       "sector_name": "",
-      "count": 50,
-      "win_count": 38,
-      "win_rate": 76.0,
-      "avg_change": 2.4216
+      "count": 53,
+      "win_count": 41,
+      "win_rate": 77.35849056603774,
+      "avg_change": 2.529811320754717
     },
     "煤炭开采": {
       "sector": "煤炭开采",
@@ -196,10 +197,10 @@
     "日用化学产品": {
       "sector": "日用化学产品",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 1,
-      "win_rate": 100.0,
-      "avg_change": 4.43
+      "win_rate": 50.0,
+      "avg_change": 0.08499999999999996
     },
     "建筑装饰": {
       "sector": "建筑装饰",
@@ -260,10 +261,10 @@
     "其他采掘": {
       "sector": "其他采掘",
       "sector_name": "",
-      "count": 2,
+      "count": 3,
       "win_count": 2,
-      "win_rate": 100.0,
-      "avg_change": 2.92
+      "win_rate": 66.66666666666666,
+      "avg_change": 1.53
     },
     "航运": {
       "sector": "航运",
@@ -316,10 +317,10 @@
     "线缆部件及其他": {
       "sector": "线缆部件及其他",
       "sector_name": "",
-      "count": 5,
-      "win_count": 2,
-      "win_rate": 40.0,
-      "avg_change": -0.2719999999999999
+      "count": 6,
+      "win_count": 3,
+      "win_rate": 50.0,
+      "avg_change": 0.8900000000000001
     },
     "水电": {
       "sector": "水电",
@@ -332,10 +333,10 @@
     "航空装备": {
       "sector": "航空装备",
       "sector_name": "",
-      "count": 6,
+      "count": 7,
       "win_count": 3,
-      "win_rate": 50.0,
-      "avg_change": -0.27333333333333343
+      "win_rate": 42.857142857142854,
+      "avg_change": -0.28571428571428575
     },
     "水泥制造": {
       "sector": "水泥制造",
@@ -372,10 +373,10 @@
     "制冷空调设备": {
       "sector": "制冷空调设备",
       "sector_name": "",
-      "count": 5,
+      "count": 6,
       "win_count": 4,
-      "win_rate": 80.0,
-      "avg_change": 2.1639999999999997
+      "win_rate": 66.66666666666666,
+      "avg_change": 0.1416666666666663
     },
     "辅料": {
       "sector": "辅料",
@@ -388,10 +389,10 @@
     "超市": {
       "sector": "超市",
       "sector_name": "",
-      "count": 1,
+      "count": 3,
       "win_count": 0,
       "win_rate": 0.0,
-      "avg_change": -5.44
+      "avg_change": -4.873333333333334
     },
     "百货": {
       "sector": "百货",
@@ -452,10 +453,10 @@
     "白酒": {
       "sector": "白酒",
       "sector_name": "",
-      "count": 8,
+      "count": 9,
       "win_count": 8,
-      "win_rate": 100.0,
-      "avg_change": 2.77625
+      "win_rate": 88.88888888888889,
+      "avg_change": 2.3044444444444445
     },
     "影视动漫": {
       "sector": "影视动漫",
@@ -620,10 +621,10 @@
     "家电零部件": {
       "sector": "家电零部件",
       "sector_name": "",
-      "count": 2,
-      "win_count": 2,
+      "count": 3,
+      "win_count": 3,
       "win_rate": 100.0,
-      "avg_change": 4.99
+      "avg_change": 3.846666666666667
     },
     "显示器件": {
       "sector": "显示器件",
@@ -692,10 +693,10 @@
     "医疗服务": {
       "sector": "医疗服务",
       "sector_name": "",
-      "count": 4,
+      "count": 5,
       "win_count": 4,
-      "win_rate": 100.0,
-      "avg_change": 2.13
+      "win_rate": 80.0,
+      "avg_change": 1.1320000000000001
     },
     "采掘服务": {
       "sector": "采掘服务",
@@ -924,10 +925,10 @@
     "平面媒体": {
       "sector": "平面媒体",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 1,
-      "win_rate": 100.0,
-      "avg_change": 9.99
+      "win_rate": 50.0,
+      "avg_change": 0.004999999999999893
     },
     "稀土": {
       "sector": "稀土",
@@ -980,10 +981,10 @@
     "专用设备": {
       "sector": "专用设备",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 0,
       "win_rate": 0.0,
-      "avg_change": -2.87
+      "avg_change": -1.62
     },
     "化工": {
       "sector": "化工",
@@ -1004,10 +1005,10 @@
     "IT服务": {
       "sector": "IT服务",
       "sector_name": "",
-      "count": 4,
+      "count": 5,
       "win_count": 2,
-      "win_rate": 50.0,
-      "avg_change": 1.9275
+      "win_rate": 40.0,
+      "avg_change": -0.4520000000000001
     },
     "房屋建设": {
       "sector": "房屋建设",
@@ -1348,10 +1349,10 @@
     "航空运输": {
       "sector": "航空运输",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 1,
-      "win_rate": 100.0,
-      "avg_change": 5.86
+      "win_rate": 50.0,
+      "avg_change": 1.935
     },
     "印刷包装机械": {
       "sector": "印刷包装机械",
@@ -1376,6 +1377,30 @@
       "win_count": 1,
       "win_rate": 100.0,
       "avg_change": 1.9
+    },
+    "肉制品": {
+      "sector": "肉制品",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -3.94
+    },
+    "城轨建设": {
+      "sector": "城轨建设",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 1,
+      "win_rate": 100.0,
+      "avg_change": 5.63
+    },
+    "生物制品": {
+      "sector": "生物制品",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -0.27
     }
   }
 }
