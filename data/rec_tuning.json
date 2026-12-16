@@ -16,12 +16,13 @@
     "医疗器械",
     "电子系统组装",
     "保险",
-    "机械设备"
+    "机械设备",
+    "百货"
   ],
-  "total_records": 661,
-  "overall_win_rate": 50.983358547655065,
+  "total_records": 672,
+  "overall_win_rate": 51.19047619047619,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-12-15T20:00:57.253683",
+  "generated_at": "2026-12-16T20:00:58.830779",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -33,20 +34,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 451,
-      "win_count": 243,
-      "win_rate": 53.88026607538803,
-      "avg_change": 0.7935920177383587,
+      "count": 462,
+      "win_count": 250,
+      "win_rate": 54.112554112554115,
+      "avg_change": 0.7909307359307355,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 661,
-      "win_count": 337,
-      "win_rate": 50.983358547655065,
-      "avg_change": 0.4380635400907718
+      "count": 672,
+      "win_count": 344,
+      "win_rate": 51.19047619047619,
+      "avg_change": 0.4420535714285717
     }
   },
   "sector_stats": {
@@ -141,18 +142,18 @@
     "汽车零部件": {
       "sector": "汽车零部件",
       "sector_name": "",
-      "count": 53,
-      "win_count": 41,
-      "win_rate": 77.35849056603774,
-      "avg_change": 2.529811320754717
+      "count": 54,
+      "win_count": 42,
+      "win_rate": 77.77777777777779,
+      "avg_change": 2.626666666666667
     },
     "煤炭开采": {
       "sector": "煤炭开采",
       "sector_name": "",
-      "count": 7,
-      "win_count": 3,
-      "win_rate": 42.857142857142854,
-      "avg_change": 0.11285714285714288
+      "count": 8,
+      "win_count": 4,
+      "win_rate": 50.0,
+      "avg_change": 0.5
     },
     "男装": {
       "sector": "男装",
@@ -397,10 +398,10 @@
     "百货": {
       "sector": "百货",
       "sector_name": "",
-      "count": 3,
+      "count": 4,
       "win_count": 3,
-      "win_rate": 100.0,
-      "avg_change": 1.2666666666666666
+      "win_rate": 75.0,
+      "avg_change": -1.5475
     },
     "农林牧渔": {
       "sector": "农林牧渔",
@@ -429,10 +430,10 @@
     "软件开发": {
       "sector": "软件开发",
       "sector_name": "",
-      "count": 5,
-      "win_count": 3,
-      "win_rate": 60.0,
-      "avg_change": 3.0119999999999996
+      "count": 6,
+      "win_count": 4,
+      "win_rate": 66.66666666666666,
+      "avg_change": 2.5316666666666667
     },
     "高低压设备": {
       "sector": "高低压设备",
@@ -453,10 +454,10 @@
     "白酒": {
       "sector": "白酒",
       "sector_name": "",
-      "count": 9,
+      "count": 10,
       "win_count": 8,
-      "win_rate": 88.88888888888889,
-      "avg_change": 2.3044444444444445
+      "win_rate": 80.0,
+      "avg_change": 1.8230000000000004
     },
     "影视动漫": {
       "sector": "影视动漫",
@@ -493,10 +494,10 @@
     "电机": {
       "sector": "电机",
       "sector_name": "",
-      "count": 4,
-      "win_count": 3,
-      "win_rate": 75.0,
-      "avg_change": 4.91
+      "count": 5,
+      "win_count": 4,
+      "win_rate": 80.0,
+      "avg_change": 4.202
     },
     "小家电": {
       "sector": "小家电",
@@ -717,18 +718,18 @@
     "其它通用机械": {
       "sector": "其它通用机械",
       "sector_name": "",
-      "count": 3,
-      "win_count": 3,
+      "count": 4,
+      "win_count": 4,
       "win_rate": 100.0,
-      "avg_change": 4.583333333333333
+      "avg_change": 4.3725000000000005
     },
     "改性塑料": {
       "sector": "改性塑料",
       "sector_name": "",
-      "count": 2,
-      "win_count": 1,
-      "win_rate": 50.0,
-      "avg_change": 2.285
+      "count": 3,
+      "win_count": 2,
+      "win_rate": 66.66666666666666,
+      "avg_change": 1.9600000000000002
     },
     "传媒": {
       "sector": "传媒",
@@ -829,10 +830,10 @@
     "商用载客车": {
       "sector": "商用载客车",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 0,
       "win_rate": 0.0,
-      "avg_change": -0.89
+      "avg_change": -1.095
     },
     "啤酒": {
       "sector": "啤酒",
@@ -885,10 +886,10 @@
     "光伏设备": {
       "sector": "光伏设备",
       "sector_name": "",
-      "count": 1,
-      "win_count": 0,
-      "win_rate": 0.0,
-      "avg_change": -1.37
+      "count": 2,
+      "win_count": 1,
+      "win_rate": 50.0,
+      "avg_change": 1.495
     },
     "机床工具": {
       "sector": "机床工具",
@@ -1125,10 +1126,10 @@
     "高速公路": {
       "sector": "高速公路",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 0,
       "win_rate": 0.0,
-      "avg_change": -2.64
+      "avg_change": -1.61
     },
     "电网自动化": {
       "sector": "电网自动化",

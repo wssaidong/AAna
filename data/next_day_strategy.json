@@ -1,5 +1,5 @@
 {
-  "date_for": "2026-12-16",
+  "date_for": "2026-12-17",
   "score_threshold": 63,
   "hold_days": 1,
   "weak_sectors": [
@@ -23,10 +23,11 @@
   "position_base": 50,
   "watchlist": [],
   "cold_sectors": [
-    "改性塑料",
-    "光伏设备",
-    "商用载客车",
-    "高速公路"
+    "动物保健",
+    "贸易",
+    "航运",
+    "金属制品",
+    "钨"
   ],
   "tuning_log": [
     {
@@ -49,7 +50,8 @@
         "医疗器械",
         "电子系统组装",
         "保险",
-        "机械设备"
+        "机械设备",
+        "百货"
       ]
     },
     {
@@ -60,17 +62,18 @@
       "weak_sectors_added": [],
       "watchlist": [],
       "cold_sectors": [
-        "改性塑料",
-        "光伏设备",
-        "商用载客车",
-        "高速公路"
+        "动物保健",
+        "贸易",
+        "航运",
+        "金属制品",
+        "钨"
       ],
       "reasons": [
-        "E. 冷启动盲区: 4 只来自 4 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['改性塑料', '光伏设备', '商用载客车', '高速公路']"
+        "E. 冷启动盲区: 5 只来自 5 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['动物保健', '贸易', '航运', '金属制品', '钨']"
       ]
     }
   ],
-  "generated_at": "2026-12-15T16:10:53",
+  "generated_at": "2026-12-16T16:10:59",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
