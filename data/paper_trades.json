@@ -13245,6 +13245,17 @@
       "total_pnl_pct": -4.58,
       "realized_pnl": -4585.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-16",
+      "cash": 95415.0,
+      "position_value": 0.0,
+      "total_value": 95415.0,
+      "daily_pnl": 0.0,
+      "total_pnl": -4585.0,
+      "total_pnl_pct": -4.58,
+      "realized_pnl": -4585.0,
+      "positions": []
     }
   ]
 }
