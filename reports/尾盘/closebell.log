@@ -9816,3 +9816,9 @@ AttributeError: 'list' object has no attribute 'get'
 [2026-12-16 14:46:53] [daily_v24_recommend] ✅ 飞书推送成功
 [2026-12-16 14:46:53] [daily_v24_recommend] ✅ 完成
 [2026-12-16 14:46:53] [daily_v24_recommend] ============================================================
+[2026-12-17 14:45:00] [daily_v24_recommend] ============================================================
+[2026-12-17 14:45:00] [daily_v24_recommend] AAna v2.4 尾盘推荐启动 (dry_run=False)
+[情绪] 涨停:45 跌停:7 指数均值:+0.01% [数据源:eastmoney_pool]
+[情绪] 回暖 | 涨停45 跌停7 | 建议仓位50%
+[2026-12-17 14:45:00] [daily_v24_recommend] ✅ 守卫通过: 情绪=回暖/仓位=50%
+[2026-12-17 14:45:00] [daily_v24_recommend] [1/4] 调用 aana_afternoon_screen.screen_afternoon_stocks()...
