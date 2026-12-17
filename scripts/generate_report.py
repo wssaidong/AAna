@@ -1781,9 +1781,9 @@ if __name__ == "__main__":
 REC_TUNING = {
     "score_threshold": 60,
     "hold_days": 1,
-    "weak_sectors": ['造纸', '超市', '铅锌', '化学制剂', 'semi', '印制电路板', '其他化学制品', '房地产开发', '其他家用轻工', '影视动漫', '装修装饰', '医疗器械', '电子系统组装', '保险', '机械设备'],
-    "overall_win_rate": 51.0,
-    "total_records": 661,
-    "generated_at": "2026-12-15T20:00:57.253683",
+    "weak_sectors": ['造纸', '超市', '铅锌', '钨', '化学制剂', 'semi', '印制电路板', '其他化学制品', '房地产开发', '其他家用轻工', '影视动漫', '装修装饰', '医疗器械', '电子系统组装', '保险', '机械设备', '百货'],
+    "overall_win_rate": 50.9,
+    "total_records": 684,
+    "generated_at": "2026-12-17T20:00:59.805300",
 }
 # === REC_OPTIMIZER_TUNING_END ===
