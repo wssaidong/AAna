@@ -10384,9 +10384,200 @@
       "reason": "止损/止盈/到期",
       "pnl": 5.0,
       "pnl_pct": 0.36
+    },
+    {
+      "date": "2026-12-17",
+      "code": "603667",
+      "name": "五洲新春",
+      "action": "buy",
+      "price": 64.42,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "603882",
+      "name": "金域医学",
+      "action": "buy",
+      "price": 27.36,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "603001",
+      "name": "奥康国际",
+      "action": "buy",
+      "price": 10.16,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "002050",
+      "name": "三花智控",
+      "action": "buy",
+      "price": 35.48,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "002674",
+      "name": "兴业科技",
+      "action": "buy",
+      "price": 17.19,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "603696",
+      "name": "安记食品",
+      "action": "buy",
+      "price": 12.13,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "001388",
+      "name": "信通电子",
+      "action": "buy",
+      "price": 19.65,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "603124",
+      "name": "江南新材",
+      "action": "buy",
+      "price": 72.77,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "002869",
+      "name": "金溢科技",
+      "action": "buy",
+      "price": 14.05,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "002347",
+      "name": "泰尔股份",
+      "action": "buy",
+      "price": 5.82,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "603667": {
+      "date": "2026-12-17",
+      "name": "五洲新春",
+      "shares": 100,
+      "entry_price": 64.42,
+      "highest_price": 64.42,
+      "entry_date": "2026-12-17"
+    },
+    "603882": {
+      "date": "2026-12-17",
+      "name": "金域医学",
+      "shares": 100,
+      "entry_price": 27.36,
+      "highest_price": 27.36,
+      "entry_date": "2026-12-17"
+    },
+    "603001": {
+      "date": "2026-12-17",
+      "name": "奥康国际",
+      "shares": 100,
+      "entry_price": 10.16,
+      "highest_price": 10.2,
+      "entry_date": "2026-12-17"
+    },
+    "002050": {
+      "date": "2026-12-17",
+      "name": "三花智控",
+      "shares": 100,
+      "entry_price": 35.48,
+      "highest_price": 35.52,
+      "entry_date": "2026-12-17"
+    },
+    "002674": {
+      "date": "2026-12-17",
+      "name": "兴业科技",
+      "shares": 100,
+      "entry_price": 17.19,
+      "highest_price": 17.19,
+      "entry_date": "2026-12-17"
+    },
+    "603696": {
+      "date": "2026-12-17",
+      "name": "安记食品",
+      "shares": 100,
+      "entry_price": 12.13,
+      "highest_price": 12.13,
+      "entry_date": "2026-12-17"
+    },
+    "001388": {
+      "date": "2026-12-17",
+      "name": "信通电子",
+      "shares": 100,
+      "entry_price": 19.65,
+      "highest_price": 19.65,
+      "entry_date": "2026-12-17"
+    },
+    "603124": {
+      "date": "2026-12-17",
+      "name": "江南新材",
+      "shares": 100,
+      "entry_price": 72.77,
+      "highest_price": 72.77,
+      "entry_date": "2026-12-17"
+    },
+    "002869": {
+      "date": "2026-12-17",
+      "name": "金溢科技",
+      "shares": 100,
+      "entry_price": 14.05,
+      "highest_price": 14.05,
+      "entry_date": "2026-12-17"
+    },
+    "002347": {
+      "date": "2026-12-17",
+      "name": "泰尔股份",
+      "shares": 100,
+      "entry_price": 5.82,
+      "highest_price": 5.82,
+      "entry_date": "2026-12-17"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -13631,6 +13822,128 @@
       "total_pnl_pct": -4.51,
       "realized_pnl": -4512.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-17",
+      "cash": 67585.0,
+      "position_value": 27898.0,
+      "total_value": 95483.0,
+      "daily_pnl": -5.0,
+      "total_pnl": -4517.0,
+      "total_pnl_pct": -4.52,
+      "realized_pnl": -4512.0,
+      "positions": [
+        {
+          "code": "603667",
+          "name": "五洲新春",
+          "shares": 100,
+          "entry_price": 64.42,
+          "current_price": 64.31,
+          "highest_price": 64.42,
+          "unreal_pnl": -11.0,
+          "unreal_pct": -0.17,
+          "days_held": 0
+        },
+        {
+          "code": "603882",
+          "name": "金域医学",
+          "shares": 100,
+          "entry_price": 27.36,
+          "current_price": 27.34,
+          "highest_price": 27.36,
+          "unreal_pnl": -2.0,
+          "unreal_pct": -0.07,
+          "days_held": 0
+        },
+        {
+          "code": "603001",
+          "name": "奥康国际",
+          "shares": 100,
+          "entry_price": 10.16,
+          "current_price": 10.2,
+          "highest_price": 10.2,
+          "unreal_pnl": 4.0,
+          "unreal_pct": 0.39,
+          "days_held": 0
+        },
+        {
+          "code": "002050",
+          "name": "三花智控",
+          "shares": 100,
+          "entry_price": 35.48,
+          "current_price": 35.52,
+          "highest_price": 35.52,
+          "unreal_pnl": 4.0,
+          "unreal_pct": 0.11,
+          "days_held": 0
+        },
+        {
+          "code": "002674",
+          "name": "兴业科技",
+          "shares": 100,
+          "entry_price": 17.19,
+          "current_price": 17.19,
+          "highest_price": 17.19,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603696",
+          "name": "安记食品",
+          "shares": 100,
+          "entry_price": 12.13,
+          "current_price": 12.13,
+          "highest_price": 12.13,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "001388",
+          "name": "信通电子",
+          "shares": 100,
+          "entry_price": 19.65,
+          "current_price": 19.65,
+          "highest_price": 19.65,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "603124",
+          "name": "江南新材",
+          "shares": 100,
+          "entry_price": 72.77,
+          "current_price": 72.77,
+          "highest_price": 72.77,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002869",
+          "name": "金溢科技",
+          "shares": 100,
+          "entry_price": 14.05,
+          "current_price": 14.05,
+          "highest_price": 14.05,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "002347",
+          "name": "泰尔股份",
+          "shares": 100,
+          "entry_price": 5.82,
+          "current_price": 5.82,
+          "highest_price": 5.82,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        }
+      ]
     }
   ]
 }
