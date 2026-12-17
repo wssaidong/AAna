@@ -3397,3 +3397,366 @@ def test_advice_branch_discloses_breadth_broad_on_flat_index_day():
     assert "77/89" in md, md
     # 不得说"震荡"（与同屏板块宽度披露打架）
     assert "上证 +0.10%，震荡" not in md, md
+
+
+# ── v1.53（2026-12-16 实战）: 宽度塌陷层的相对口径 + 三处"说错话"修复 ─────
+# 2026-12-16 当日真实数据（腾讯行情 + 同花顺行业双源核对）
+# 四大核心均值 +0.36%（上证 -0.15% / 深证 +0.32% / 创业板 +1.29% / 科创50 -0.00%）
+# 同花顺行业 90 个板块：仅 14 个收涨、76 个收跌（收涨占比 15.6%）
+# 东财行业 495 个板块：仅 80 个收涨、415 个收跌（收涨占比 16.2%）
+# 板块中位数 -0.83%、40 个跌超 1%、8 个跌超 2%
+_20261216_IDX = {"sh000001": {"current": 3622.14, "change_pct": -0.15},
+                 "sz399001": {"current": 10806.19, "change_pct": 0.32},
+                 "sz399006": {"current": 2359.21, "change_pct": 1.29},
+                 "sz399005": {"current": 6869.38, "change_pct": 0.34},
+                 "sz399300": {"current": 3995.20, "change_pct": 0.10},
+                 "sh000688": {"current": 1343.79, "change_pct": -0.00}}
+# 同花顺 90 个行业板块：仅 14 个收涨、76 个收跌
+_20261216_IND = {
+    "source": "ths", "complete": True,
+    "top": [{"name": "能源金属", "change_pct": 1.61},
+            {"name": "自动化设备", "change_pct": 1.44},
+            {"name": "元件", "change_pct": 1.23},
+            {"name": "消费电子", "change_pct": 1.13},
+            {"name": "通信设备", "change_pct": 1.09},
+            {"name": "电机", "change_pct": 0.85},
+            {"name": "其他电子", "change_pct": 0.66},
+            {"name": "计算机设备", "change_pct": 0.66},
+            {"name": "煤炭开采加工", "change_pct": 0.61},
+            {"name": "电子化学品", "change_pct": 0.48}],
+    "bottom": [{"name": "旅游及酒店", "change_pct": -4.29},
+               {"name": "影视院线", "change_pct": -3.26},
+               {"name": "零售", "change_pct": -3.07},
+               {"name": "燃气", "change_pct": -2.60},
+               {"name": "美容护理", "change_pct": -2.60},
+               {"name": "养殖业", "change_pct": -2.30},
+               {"name": "食品加工制造", "change_pct": -2.23},
+               {"name": "饮料制造", "change_pct": -2.09},
+               {"name": "黑色家电", "change_pct": -1.89},
+               {"name": "机场航运", "change_pct": -1.87}],
+    "up_boards": 14, "down_boards": 76, "total": 90, "universe": 90,
+    "returned": 90, "error": "",
+}
+
+
+def test_breadth_moving_ratio_excludes_flat_boards():
+    """v1.53: 相对口径剔除平盘板块 → 对板块总数/数据源免疫。"""
+    # 14 涨 / 76 跌 / 0 平 → 14/90
+    r = run_afterhours._breadth_moving_ratio(
+        {"up_boards": 14, "down_boards": 76, "total": 90})
+    assert r is not None
+    assert abs(r[0] - 14 / 90) < 1e-9, r
+    # 平盘板块不进入分母
+    r2 = run_afterhours._breadth_moving_ratio(
+        {"up_boards": 14, "down_boards": 76, "total": 200})
+    assert abs(r2[0] - 14 / 90) < 1e-9, r2
+
+
+def test_breadth_moving_ratio_returns_none_when_missing():
+    """v1.53: 数据缺失/无涨跌板块 → 返回 None，绝不编造。"""
+    assert run_afterhours._breadth_moving_ratio({}) is None
+    assert run_afterhours._breadth_moving_ratio(
+        {"up_boards": 0, "down_boards": 0, "total": 90}) is None
+
+
+def test_breadth_collapse_detected_on_20261216_narrow_breadth_day():
+    """v1.53 核心: 2026-12-16 实测 14/90 收涨（15.6%）→ 必须识别为宽度塌陷。
+
+    旧 v1.50 阈值 ≤15%（占总板块数）差 0.6pp 落空 → 战报标"震荡"。
+    """
+    st = run_afterhours._breadth_collapse_state(_20261216_IND)
+    assert st is not None, st
+    assert st["up"] == 14 and st["down"] == 76, st
+    assert st["total"] == 90, st
+
+
+def test_breadth_collapse_uses_relative_criterion_across_data_sources():
+    """v1.53: 同一天两个数据源（89/90 vs 495/496 粒度）都必须判塌陷。"""
+    ths = run_afterhours._breadth_collapse_state(_20261216_IND)
+    em = run_afterhours._breadth_collapse_state(
+        {"up_boards": 80, "down_boards": 415, "total": 495})
+    assert ths is not None and em is not None, (ths, em)
+
+
+def test_breadth_collapse_relative_criterion_immune_to_board_universe():
+    """v1.53: 收涨占比 25%/75%（=平盘板块撑起来的"看起来正常"）→ 仍判塌陷。
+
+    2026-12-16 实测平盘板块会稀释"占总板块数"口径：16 涨 / 64 跌 / 120 平
+    → 占总板块数 13.3%（绝对口径已触发），但若平盘更多（16/64/200 = 7.1%）
+    绝对口径会**误判为正常**，相对口径（16/80 = 20%）仍正确。
+    """
+    st = run_afterhours._breadth_collapse_state(
+        {"up_boards": 16, "down_boards": 64, "total": 280})
+    assert st is not None, st
+    assert abs(st["moving_ratio"] - 0.20) < 1e-9, st
+
+
+def test_breadth_collapse_not_triggered_on_balanced_day():
+    """v1.53 反向守护: 涨跌各半的正常日不得判塌陷。"""
+    assert run_afterhours._breadth_collapse_state(
+        {"up_boards": 45, "down_boards": 45, "total": 90}) is None
+
+
+def test_breadth_collapse_not_triggered_on_20261214_broad_day():
+    """v1.53 反向守护: 77/89 普涨日不得判塌陷（v1.50 已有守护，此处再确认）。"""
+    assert run_afterhours._breadth_collapse_state(_20261214_IND) is None
+
+
+def test_breadth_broad_relative_criterion_mirror_of_collapse():
+    """v1.53: 普涨层与塌陷层**成对** —— 相对口径对称生效。
+
+    v1.49/v1.50/v1.51 的通用教训: "凡涉及涨跌方向的 helper，成对出现时
+    必须一起审"。塌陷层加了相对口径，普涨层必须对称加上。
+    """
+    # 16 涨 / 4 跌 / 200 平 → 占总板块数 9%（绝对口径不触发），
+    # 但相对口径 16/20 = 80% → 判普涨
+    st = run_afterhours._breadth_broad_state(
+        {"up_boards": 16, "down_boards": 4, "total": 220})
+    assert st is not None, st
+    assert abs(st["moving_ratio"] - 0.80) < 1e-9, st
+
+
+def test_breadth_broad_not_triggered_on_20261216_narrow_day():
+    """v1.53 反向守护: 14/90 塌陷日不得判普涨。"""
+    assert run_afterhours._breadth_broad_state(_20261216_IND) is None
+
+
+def test_market_feature_flags_breadth_collapse_on_20261216():
+    """v1.53 核心: 指数温和(+0.36%)但 76/90 板块下跌 → 不得标"震荡"。"""
+    feat = run_afterhours.classify_market_feature(
+        0.36, -0.15, 1.29, -0.00, [],
+        other_5_avg=(-0.15 + 0.32 + 0.34 + 0.10) / 4,
+        other_idx_pcts=[-0.15, 0.32, 0.34, 0.10],
+        industry=_20261216_IND,
+    )
+    assert "宽度塌陷" in feat, feat
+    assert "震荡" not in feat, feat
+    assert "14/90" in feat, feat
+
+
+def test_breadth_disclosure_says_panic_not_divergence_on_20261216():
+    """v1.53: 14/90 收涨不得说"涨跌分化"（暗示势均力敌，实际 84% 在跌）。"""
+    txt, collapsed = run_afterhours._breadth_disclosure(_20261216_IND)
+    assert collapsed is True, txt
+    assert "普跌" in txt, txt
+    assert "涨跌分化" not in txt, txt
+    assert "14/90" in txt, txt
+
+
+def test_breadth_disclosure_reuses_state_functions_as_single_source():
+    """v1.53: 披露层与定性层共用判定函数（单一真源）→ 结构上不可能打架。"""
+    txt, collapsed = run_afterhours._breadth_disclosure(_20261216_IND)
+    assert collapsed == (run_afterhours._breadth_collapse_state(_20261216_IND) is not None)
+    assert ("普跌" in txt) == collapsed
+
+
+def test_industry_section_top5_all_claim_only_when_up_count_le_5():
+    """v1.53: "涨幅 Top5 实为**全部**收涨板块"只在收涨家数 ≤5 时成立。
+
+    2026-12-16 实测 14 个板块收涨 → Top5 只是其中前 5 名，
+    旧文案说"全部" → 标签与自身数字打架。
+    """
+    md = run_afterhours.format_feishu(
+        "2026-12-16", _20261216_IDX, ["人形机器人"], {"人形机器人": 8}, {},
+        [], [], [], 0.0, 0.0, 0.0, -0.15, 1.29, -0.00, [], 35,
+        industry=_20261216_IND,
+    )
+    assert "板块宽度" in md, md
+    assert "14/90" in md, md
+    assert "涨幅 Top5 实为**全部**收涨板块" not in md, md
+    # 但必须仍然提示"只有少数板块收涨"
+    assert "仅少数板块收涨" in md, md
+
+
+def test_advice_branch_collapse_wording_matches_index_direction():
+    """v1.53: 指数**涨**的日子不得说"指数被少数权重股托住"（暗示指数不涨）。
+
+    2026-12-16 实测四大核心均值 +0.36%（指数在涨），撑起指数的是成长主线。
+    """
+    md = run_afterhours.format_feishu(
+        "2026-12-16", _20261216_IDX, ["人形机器人"], {"人形机器人": 8}, {},
+        [], [], [], 0.0, 0.0, 0.0, -0.15, 1.29, -0.00, [], 35,
+        industry=_20261216_IND,
+    )
+    assert "1️⃣ **大盘：**" in md, md
+    assert "宽度塌陷" in md, md
+    assert "14/90" in md, md
+    assert "权重股托住" not in md, md
+    assert "少数主线拉起" in md, md
+
+
+def test_advice_branch_collapse_wording_down_index_keeps_hold_phrase():
+    """v1.53 反向守护: 指数**跌**的塌陷日仍应说"被少数权重股托住"。"""
+    ind = dict(_20261216_IND)
+    md = run_afterhours.format_feishu(
+        "2026-12-09", _20261209_IDX, ["人形机器人"], {"人形机器人": 8}, {},
+        [], [], [], 0.0, 0.0, 0.0, -0.12, -1.35, 1.09, [], 55,
+        industry=_20261209_IND,
+    )
+    assert "宽度塌陷" in md, md
+    assert "权重股托住" in md, md
+    assert "少数主线拉起" not in md, md
+
+
+# ── v1.54（2026-12-17 实战）: 「追高」断言必须先验证据 + v1.52 单一真源落地 ──
+
+# 2026-12-17 当日真实候选池（腾讯 + 新浪双源交叉校验一致）
+_20261217_POOL = [
+    ("603666", "亿嘉和", 1.82, -2.75, -4.57),
+    ("600114", "东睦股份", 1.81, 5.25, 3.44),
+    ("601898", "中煤能源", 1.66, 0.00, -1.66),
+    ("603799", "华友钴业", 1.42, -0.15, -1.57),
+    ("603360", "百傲化学", 1.39, -6.79, -8.18),
+    ("603051", "鹿山新材", 1.31, 10.00, 8.69),
+    ("601225", "陕西煤业", 1.15, 0.76, -0.39),
+    ("603608", "天创股份", 1.03, 1.49, 0.46),
+    ("603307", "扬州金泉", 1.97, -0.76, -2.73),
+    ("002268", "电科网安", 1.50, 10.02, 8.52),
+]
+
+
+def _classify_20261217(rows=None, hit_codes=None, sh_pct=-0.17):
+    """按 2026-12-17 真实数据跑一遍候选池归因。
+
+    `hit_codes`: 概念级命中主线的代码集合（默认 = 2026-12-17 真实 7 只）。
+    """
+    rows = rows if rows is not None else _20261217_POOL
+    if hit_codes is None:
+        # 2026-12-17 真实概念级命中明细（命中 7 只: 603666/600114/603799/603360/
+        # 603051/603608/002268；未命中 3 只: 601898/601225/603307）
+        hit_codes = {"603666", "600114", "603799", "603360",
+                     "603051", "603608", "002268"}
+    positives = [r for r in rows if r[3] > 0]
+    negatives = [r for r in rows if r[3] <= 0]
+    avg = sum(r[3] for r in rows) / len(rows)
+    detail = [{"code": r[0], "themes": ["人形机器人"]} for r in rows
+              if r[0] in hit_codes]
+    return run_afterhours.classify_pool_failure_mode(
+        rows, avg, positives, negatives,
+        sum(r[3] for r in positives) / len(positives),
+        sum(r[3] for r in negatives) / len(negatives),
+        sh_pct=sh_pct, market_avg=-0.02,
+        tail_dive=False, in_hot_count=2, hot_count=49,
+        theme_overlap_count=len(detail), theme_overlap_detail=detail,
+    )
+
+
+def test_pool_chase_evidence_false_when_no_baseline_reaches_threshold():
+    """v1.54: 2026-12-17 候选池 baseline 仅 +1.03%~+1.97% → 无追高成分。
+
+    旧代码在「题材选择有效」分支**无条件**写死「模式①* 追高延续性失败」，
+    而当日池内**无一只**达到追高门槛（+3%/+4%）→ 标签与它自己打印的
+    baseline/Δ 数字同屏打架。
+    """
+    ev = run_afterhours._pool_chase_evidence(_20261217_POOL)
+    assert ev["chase"] is False, ev
+    assert ev["max"] < 3.0, ev
+    # 门槛以上才算追高
+    assert run_afterhours._pool_chase_evidence(
+        [("600001", "甲", 4.2, 1.0, -3.2)])["chase"] is True
+    assert run_afterhours._pool_chase_evidence(
+        [("600001", "甲", 2.0, 1.0, -1.0),
+         ("600002", "乙", 3.4, 1.0, -2.4)])["chase"] is True
+
+
+def test_pool_mode_1star_label_not_claim_chase_without_evidence():
+    """v1.54: ①* 标签不得在「无追高成分」时说"追高延续性失败"。"""
+    mode, label, attr = _classify_20261217()
+    assert mode == "①*", (mode, label)
+    assert "追高延续性失败" not in label, label
+    assert "无追高成分" in label, label
+    # 归因正文必须披露真实 baseline 区间 + Δ 符号
+    assert "无追高成分" in attr, attr
+    assert "不是追高延续性失败" in attr, attr
+    # 题材选择有效的事实仍须保留
+    assert "题材选择有效" in label, label
+    assert "主因不是题材错配" in attr, attr
+
+
+def test_pool_mode_1star_chase_word_only_when_delta_actually_negative():
+    """v1.54: 有追高成分但 Δ 均值未转负 → 也不得说"追高延续性失败"。
+
+    「追高延续性失败」= 追高 **且** 延续性转负；两个断言都必须有证据。
+    """
+    # 命中 5 只 +10%（均值 +5.00%），未命中 5 只 0.00% → baseline +4.5%
+    # → 有追高成分，但 Δ 均值 = +0.50pp **未转负**
+    rows = ([(f"60000{i}", f"甲{i}", 4.5, 10.0, 5.5) for i in range(1, 6)]
+            + [(f"60001{i}", f"乙{i}", 4.5, 0.0, -4.5) for i in range(1, 6)])
+    mode, label, attr = _classify_20261217(
+        rows, hit_codes={f"60000{i}" for i in range(1, 6)}, sh_pct=4.0)
+    assert "追高延续性失败" not in label, label
+    assert "Δ 均值未转负" in label, label
+    assert "不是追高延续性失败" in attr, attr
+
+
+def test_pool_mode_1star_keeps_chase_failure_label_when_evidence_holds():
+    """v1.54 反向守护: 追高 + Δ 转负（真追高延续性失败）→ 标签不变。
+
+    v1.38 的既有语义不得被误伤。
+    """
+    # 命中 5 只 +3%（均值 -0.50%，Alpha -0.50pp 未破 -1.0），未命中 5 只 -4%
+    # → 有追高成分且 Δ 均值 -5.00pp **转负** → 真追高延续性失败
+    rows = ([(f"60000{i}", f"甲{i}", 4.5, 3.0, -1.5) for i in range(1, 6)]
+            + [(f"60001{i}", f"乙{i}", 4.5, -4.0, -8.5) for i in range(1, 6)])
+    mode, label, attr = _classify_20261217(
+        rows, hit_codes={f"60000{i}" for i in range(1, 6)}, sh_pct=0.0)
+    assert "追高延续性失败" in label, label
+    assert "实际拖累是昨日强势股追高" in attr, attr
+
+
+def test_chase_band_hint_names_actual_losers_when_no_chase_in_pool():
+    """v1.54: 池内无追高成分时，"回避"不得给覆盖全池的涨幅区间。
+
+    2026-12-17 旧文案「回避 昨日涨幅 +1.03%~+1.97% 一线的追高标的」覆盖了
+    池内**全部**标的（含今日涨停的 603051 / 002268）→ 用户按此回避会把
+    当日最强的两只一起回避掉。
+    """
+    out = run_afterhours._chase_band_hint(_20261217_POOL)
+    assert "无追高成分" in out, out
+    assert "昨日涨幅 +1.03%~+1.97% 一线的追高标的" not in out, out
+    # 必须点名今日真正回吐最大的标的
+    assert "603360" in out and "百傲化学" in out, out
+    # 反向守护: 有追高成分时仍给区间
+    out2 = run_afterhours._chase_band_hint(
+        [("600001", "甲", 4.2, -1.0, -5.2), ("600002", "乙", 5.3, -2.0, -7.3)])
+    assert "昨日涨幅 +4.20%~+5.30% 一线的追高标的" in out2, out2
+
+
+def test_theme_split_verdict_actually_used_not_dead_code():
+    """v1.54: v1.52 的 `_theme_split_verdict()` 不得再是死代码。
+
+    旧代码算出 `_tv` 却从不使用 → 「组间收益差必须排除重挫股污染」根本没
+    落地（v1.47「承诺的单一真源是死代码」同族缺陷）。
+    """
+    import inspect
+    src = inspect.getsource(run_afterhours.classify_pool_failure_mode)
+    assert "_tv[" in src, "v1.52 的 _tv 仍未被使用"
+    assert "_split_src" in src, "结论口径未走 _tv"
+    # 翻转场景: 未命中组含 2 只重挫股 → 剔除后差值方向相反
+    rows = [("600001", "甲", 2.0, -0.5, -2.5),
+            ("600002", "乙", 2.1, -0.3, -2.4),
+            ("600003", "丙", 2.0, -9.98, -11.98),
+            ("600004", "丁", 2.0, -9.44, -11.44),
+            ("600005", "戊", 2.0, 1.0, -1.0),
+            ("600006", "己", 2.0, 1.2, -0.8)]
+    detail = [{"code": "600001", "themes": ["人形机器人"]},
+              {"code": "600002", "themes": ["人形机器人"]},
+              {"code": "600003", "themes": ["人形机器人"]},
+              {"code": "600004", "themes": ["人形机器人"]},
+              {"code": "600005", "themes": ["人形机器人"]},
+              {"code": "600006", "themes": ["人形机器人"]}]
+    tv = run_afterhours._theme_split_verdict(rows, detail)
+    assert tv["mdrag"] is not None, tv
+    # 重挫股必须被披露（v1.52 规则 2: 不能藏）
+    positives = [r for r in rows if r[3] > 0]
+    negatives = [r for r in rows if r[3] <= 0]
+    avg = sum(r[3] for r in rows) / len(rows)
+    _m, _l, attr = run_afterhours.classify_pool_failure_mode(
+        rows, avg, positives, negatives,
+        sum(r[3] for r in positives) / len(positives),
+        sum(r[3] for r in negatives) / len(negatives),
+        sh_pct=0.0, market_avg=0.0,
+        tail_dive=False, in_hot_count=0, hot_count=40,
+        theme_overlap_count=6, theme_overlap_detail=detail,
+    )
+    assert "重挫股集中拖累" in attr, attr

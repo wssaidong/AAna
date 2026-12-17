@@ -1949,7 +1949,33 @@ def _breadth_phrase(industry, lead="属成长主导的**结构性**上涨"):
             f"普涨格局不成立")
 
 
-def _breadth_collapse_state(industry, max_up_ratio=0.15):
+def _breadth_moving_ratio(industry):
+    """收涨板块占**有涨跌板块**的比例（剔除平盘板块）—— v1.53 新增。
+
+    ⚠️ 2026-12-16 新增: v1.50/v1.51 的宽度阈值都绑在"收涨 / **总**板块数"
+    上，而同花顺 89/90 与东财 495/496 是**两套粒度不同**的板块集合，且
+    东财 push2 每日时断时续、**数据源逐日切换** → 同一个"占比"阈值在两个
+    口径间**不可比**（2026-12-16 实测：同花顺 14/90 = 15.6%、东财
+    80/495 = 16.2%）。
+
+    本 helper 剔除平盘板块后再比：**对板块总数与数据源都免疫**，是跨口径
+    可比的宽度量。
+
+    返回 (up_ratio_moving, up, down) 或 None（数据不足时**不编造**）。
+    """
+    ind = industry or {}
+    up = ind.get("up_boards")
+    down = ind.get("down_boards")
+    if up is None or down is None:
+        return None
+    moving = up + down
+    if moving <= 0:
+        return None
+    return (up / moving, up, down)
+
+
+def _breadth_collapse_state(industry, max_up_ratio=0.15,
+                             max_moving_up_ratio=0.20):
     """板块**宽度塌陷**判定（v1.50 新增）—— 收涨板块占比极低。
 
     ⚠️ **2026-12-09 新增（v1.50）**: 此前所有市场定性检测层（v1.14/v1.22/
@@ -1970,9 +1996,32 @@ def _breadth_collapse_state(industry, max_up_ratio=0.15):
     与 v1.49（"普涨日写死非普涨"）**同族且方向相反**：v1.49 修的是
     "宽度好但措辞说差"，本层修的是"**宽度差但措辞说好**"。
 
-    判定: 收涨板块占比 ≤ 15%（且总板块数 ≥ 30，过滤数据残缺样本）。
+    判定（**绝对口径 ∪ 相对口径**，遵 v1.34「价差口径 + 绝对阈值取并集」纪律）:
+      1. 绝对口径: 收涨板块占比 ≤ 15%（v1.50 原口径，保留）
+      2. 相对口径（v1.53 新增）: 收涨板块占**有涨跌板块**的比例 ≤ 20%
+         —— 剔除平盘板块后再比，与板块总数口径解耦，**不随数据源/板块总数漂移**
     ⚠️ 模式⑤（极端情绪日，指数均值 < -3%）优先级更高 —— 那种日子
     "系统性崩盘"已比"宽度塌陷"更能定性，本层不与之争标签。
+
+    ⚠️ **2026-12-16 修订（v1.53）**: v1.50 的 15% 阈值是**单点校准**的
+    （只来自 2026-12-09 的 5/89 = 5.6%），且**口径绑死在"占总板块数"**上
+    → 两个缺陷:
+      (a) **阈值单点化**: 2026-12-16 实测四大核心均值 **+0.36%**（上证
+          -0.15% / 深证 +0.32% / 创业板 +1.29% / 科创50 -0.00%），按指数看
+          是"震荡"；但**两个独立数据源同口径实测**同花顺仅 **14/90**
+          （15.6%）、东财仅 **80/495**（16.2%）个板块收涨 —— **84% 的板块
+          在跌**、板块中位数 **-0.83%**、40 个板块跌超 1%、8 个跌超 2%。
+          旧阈值 ≤15% 差 **0.6pp** 落空 → 战报标「➡️ 震荡」+「涨跌分化」，
+          把当天最重要的结构（指数被少数主线撑住、绝大多数板块在跌）整段丢掉
+          —— 与 v1.34 记录的"五层检测全部以 0.27~0.86pp 的差距落空"**同族**。
+      (b) **口径绑死板块总数**: 同花顺 89/90 与东财 495/496 是**两套不同
+          粒度**的板块集合，同一天算出的收涨占比天然不同（0.156 vs 0.162）；
+          而东财 push2 每日时断时续、**数据源逐日切换**，单一"占总板块数"
+          的绝对阈值在两个口径间不可比。
+    修复: **新增相对口径**（收涨占"有涨跌板块"的比例），与绝对口径**取并集**
+    —— 相对口径剔除平盘板块，**对板块总数与数据源都免疫**。本层与
+    `_breadth_broad_state()`（v1.51 普涨层）**成对**：相对口径同样对称
+    应用于普涨方向（收涨占比 ≥ 80%）。
     """
     ind = industry or {}
     up = ind.get("up_boards")
@@ -1980,13 +2029,19 @@ def _breadth_collapse_state(industry, max_up_ratio=0.15):
     total = ind.get("total") or ind.get("universe")
     if up is None or down is None or not total or total < 30:
         return None
+    _st = {"up": up, "down": down, "total": total, "ratio": up / total}
+    _mr = _breadth_moving_ratio(ind)
+    if _mr is not None:
+        _st["moving_ratio"] = _mr[0]
     if up / total <= max_up_ratio:
-        return {"up": up, "down": down, "total": total,
-                "ratio": up / total}
+        return _st
+    if _mr is not None and _mr[0] <= max_moving_up_ratio:
+        return _st
     return None
 
 
-def _breadth_broad_state(industry, min_up_ratio=0.8):
+def _breadth_broad_state(industry, min_up_ratio=0.8,
+                          min_moving_up_ratio=0.8):
     """板块**宽度普涨**判定（v1.51 新增）—— 收涨板块占比极高。
 
     ⚠️ **2026-12-14 新增（v1.51）**: v1.50 只加了**塌陷方向**的宽度层
@@ -2007,8 +2062,11 @@ def _breadth_broad_state(industry, min_up_ratio=0.8):
     "**宽度好但措辞说平淡**"。v1.49/v1.50 的通用教训是
     **凡涉及涨跌方向的 helper，成对出现时必须一起审**。
 
-    判定: 收涨板块占比 ≥ 80%（与 `_breadth_phrase` / `_breadth_disclosure`
-    的普涨阈值一致），且总板块数 ≥ 30（过滤数据残缺样本）。
+    判定（**绝对口径 ∪ 相对口径**，与 v1.50 塌陷层**对称成对**，v1.53）:
+      1. 绝对口径: 收涨板块占比 ≥ 80%（v1.51 原口径，保留）
+      2. 相对口径（v1.53 新增）: 收涨板块占**有涨跌板块**的比例 ≥ 80%
+         —— 剔除平盘板块后再比，**对板块总数与数据源都免疫**（同
+         `_breadth_collapse_state()` 的相对口径严格对称）
     ⚠️ 模式⑤（极端情绪日，指数均值 < -3%）优先级更高 —— 那种日子
     "系统性崩盘"已比宽度更能定性，本层不与之争标签。
     """
@@ -2018,9 +2076,14 @@ def _breadth_broad_state(industry, min_up_ratio=0.8):
     total = ind.get("total") or ind.get("universe")
     if up is None or down is None or not total or total < 30:
         return None
+    _st = {"up": up, "down": down, "total": total, "ratio": up / total}
+    _mr = _breadth_moving_ratio(ind)
+    if _mr is not None:
+        _st["moving_ratio"] = _mr[0]
     if up / total >= min_up_ratio:
-        return {"up": up, "down": down, "total": total,
-                "ratio": up / total}
+        return _st
+    if _mr is not None and _mr[0] >= min_moving_up_ratio:
+        return _st
     return None
 
 
@@ -2033,6 +2096,14 @@ def _breadth_disclosure(industry):
     上涨榜，而实际上这**就是全部 5 个收涨的板块**（89 个里只有 5 个涨）。
 
     返回 (披露文本, 是否塌陷) 或 (None, False)（宽度数据缺失时**不编造**）。
+
+    ⚠️ **2026-12-16 修订（v1.53）**: 旧实现自带一套**第三份**阈值
+    （`ratio <= 0.15` / `ratio >= 0.8`），与 `_breadth_collapse_state()` /
+    `_breadth_broad_state()` 各自独立 → 三处阈值可能漂移，且 12-16 实测
+    旧披露把「14/90 收涨」说成**"涨跌分化"**（同屏"84 个收跌"），与事实
+    打架（"分化"暗示涨跌势均力敌，实际是 84% 板块在跌）。
+    修复: **直接复用** `_breadth_collapse_state()` / `_breadth_broad_state()`
+    两个判定函数作为**单一真源**，披露与定性层结构上不可能再打架。
     """
     ind = industry or {}
     up = ind.get("up_boards")
@@ -2040,14 +2111,14 @@ def _breadth_disclosure(industry):
     total = ind.get("total") or ind.get("universe")
     if up is None or down is None or not total or total < 30:
         return None, False
-    ratio = up / total
-    if ratio <= 0.15:
+    if _breadth_collapse_state(ind):
         state = "板块面**普跌**（少数板块收涨）"
-    elif ratio >= 0.8:
+    elif _breadth_broad_state(ind):
         state = "板块面**普涨**"
     else:
         state = "涨跌分化"
-    return f"{up}/{total} 个板块收涨（{down} 个收跌）—— {state}", ratio <= 0.15
+    _collapsed = _breadth_collapse_state(ind) is not None
+    return f"{up}/{total} 个板块收涨（{down} 个收跌）—— {state}", _collapsed
 
 
 def _growth_lead_spread(cyb_pct, kc50_pct, sh_pct):
@@ -2463,8 +2534,29 @@ def _main_line_note(themes, ct, hot_count):
             f"**有相对主线**（{top_theme}），集中度有限，不宜追高")
 
 
+def _pool_chase_evidence(hit_rows):
+    """候选池是否**确有追高成分**（v1.54 新增，单一真源）。
+
+    ⚠️ 2026-12-17 实战（v1.54）: 「追高」是**归因结论**，必须**先验证据**
+    再断言 —— 本模块其它分支统一把 baseline **≥ +4%** 当作追高门槛
+    （② / ⑧ / ⑩-h / ⑩-i），而「模式①* 追高延续性失败」却**无条件**写死
+    「追高」二字：2026-12-17 实测候选池 baseline 区间仅 **+1.03%~+1.97%**
+    （均值 +1.51%，**没有任何一只**达到追高门槛）→ 标签与它自己打印的
+    baseline/Δ 数字**同屏打架**（"说错话但不报错"家族）。
+
+    判定: 池内存在**昨日涨幅 ≥ +3%** 的标的（均值达标或单只达标即可）
+    —— +3% 是本模块追高相关分支的**下界**（+4%/+5% 均在此之上）。
+    """
+    if not hit_rows:
+        return {"chase": False, "avg": 0.0, "max": 0.0, "min": 0.0, "n": 0}
+    base = sorted(float(r[2]) for r in hit_rows)
+    avg = sum(base) / len(base)
+    return {"chase": bool(avg >= 3.0 or base[-1] >= 3.0),
+            "avg": avg, "max": base[-1], "min": base[0], "n": len(base)}
+
+
 def _chase_band_hint(hit_rows):
-    """「回避追高」条里的**昨日涨幅区间**（数据驱动，v1.45 新增）。
+    """「回避」条里的**昨日涨幅区间**（数据驱动，v1.45 新增）。
 
     ⚠️ 2026-11-25 新增（v1.45）: 模式⑤ 分支写死「回避：昨日涨幅3%-5%的
     追高标的」—— 那是某个历史快照的区间，**与当日候选池无关**。
@@ -2473,9 +2565,28 @@ def _chase_band_hint(hit_rows):
     **+3.82% 的那一只**（当日 -8.95%，正是最该回避的）。
 
     改为按**当日候选池真实 baseline** 给出区间（无池时如实说明）。
+
+    ⚠️ **2026-12-17 修订（v1.54）**: 旧实现**无条件**把 baseline 区间称作
+    「**追高**标的」，并在池内**没有追高成分**时也照说 —— 2026-12-17 实测
+    候选池 baseline 仅 **+1.03%~+1.97%**（**无一只**达到 +3% 门槛），旧文案
+    输出「回避 昨日涨幅 +1.03%~+1.97% 一线的**追高标的**」—— 该区间**覆盖
+    了池内全部标的**（含今日涨停的 603051 鹿山新材 baseline +1.31%、
+    002268 电科网安 +1.50%），用户按此"回避"会把**当日最强的两只**一起
+    回避掉，**建议与数据自相矛盾**。
+
+    修复: 有追高成分 → 给"追高标的"区间；无追高成分 → 如实说明并改为点名
+    **今日延续性最差**的标的（真正的回避对象）。
     """
     if not hit_rows:
         return "昨日涨幅居前的追高标的（当日候选池为空，无具体区间可参照）"
+    ev = _pool_chase_evidence(hit_rows)
+    if not ev["chase"]:
+        # 池内无追高成分 → "回避昨日涨幅区间"会覆盖全池（含今日强势股），
+        # 改为点名今日真正回吐最多的标的。
+        worst = sorted(hit_rows, key=lambda r: r[4])[:2]
+        names = "、".join(f"{r[0]} {r[1]}（Δ {r[4]:+.2f}pp）" for r in worst)
+        return (f"今日回吐最大的标的：{names}"
+                f"（池内昨日涨幅最高仅 {ev['max']:+.2f}%，**无追高成分**）")
     base = sorted(float(r[2]) for r in hit_rows)
     lo, hi = base[0], base[-1]
     if hi - lo < 0.5:
@@ -2555,6 +2666,114 @@ def _single_stock_drag(hit_rows, threshold_pct=-7.0, min_pp=1.0):
     return (worst[0], worst[1], float(worst[3]), avg_without, avg_with)
 
 
+def _multi_stock_drag(hit_rows, threshold_pct=-7.0, min_pp=1.0, max_draggers=2):
+    """找出"**多只**标的集中独力拖累"的证据（若有）。
+
+    ⚠️ **2026-12-15 新增（v1.52）**: `_single_stock_drag()` 只看**最差的一只**，
+    且要求剔除它之后均值改善 ≥ 1.0pp —— 2026-12-15 实战：605577 龙版传媒
+    **-9.98%**（主板封跌停）+ 002268 电科网安 **-9.44%**（重挫）**两只**同时
+    拖累，剔除**单只**只改善 **0.94pp**（< 1.0pp 门槛 → 单只口径**漏报**），
+    但剔除**两只**后其余 8 只均值 **+0.47%**（原 -1.57%，改善 **+2.04pp**）
+    —— 即池子整体并不弱，**弱在那两只重挫股**。
+
+    漏报后果不是"少说一句"，而是**归因结论说错**：旧代码落进兜底分支，
+    把结构讲成"风格切换或低Beta分化"，并用**被拖累股污染过的**组间收益差
+    断言"题材选择有效"（命中组 -0.78% vs 未命中组 -1.65%，差 +0.87pp）；
+    而**剔除两只拖累股后**，命中组 -0.78% vs 未命中组 +0.65%（差 **-1.43pp**）
+    —— **方向相反**，"题材选择有效"的结论其实是拖累股造成的假象。
+
+    与 v1.43 `_single_stock_drag()` 的分工：**单只** vs **多只**（同一族，
+    必须成对审 —— v1.49/v1.50/v1.51 教训）。本函数只在**确实存在 ≥2 只**
+    重挫股时返回，且要求：
+      1. 重挫股数量 ≤ `max_draggers`（默认 2）—— 3 只以上说明是**整体**弱势
+         （系统性杀跌），不属于"个别标的独力拖累"，不归本函数；
+      2. 剔除后池子均值改善 ≥ `min_pp`；
+      3. 池子样本 ≥ 5 只（沿用 v1.43 门槛，避免小样本噪声）。
+
+    返回 (draggers, avg_without, avg_with) 或 None：
+      draggers:   [(code, name, pct), ...]（按跌幅从大到小）
+      avg_without: 剔除全部拖累股后的池子均值
+      avg_with:   原始池子均值
+    """
+    if not hit_rows or len(hit_rows) < 5:
+        return None
+    n = len(hit_rows)
+    total = sum(r[3] for r in hit_rows)
+    avg_with = total / n
+    draggers = sorted([r for r in hit_rows if float(r[3]) <= threshold_pct],
+                      key=lambda r: r[3])
+    if len(draggers) < 2 or len(draggers) > max_draggers:
+        return None
+    rest = [r for r in hit_rows if r not in draggers]
+    if not rest:
+        return None
+    avg_without = sum(r[3] for r in rest) / len(rest)
+    if (avg_without - avg_with) < min_pp:
+        return None
+    return ([(r[0], r[1], float(r[3])) for r in draggers], avg_without, avg_with)
+
+
+def _theme_split_verdict(hit_rows, theme_overlap_detail):
+    """题材组间收益差的**结论口径**判定 —— 拖累股不得污染比较（v1.52 新增）。
+
+    ⚠️ **2026-12-15 新增（v1.52）**: 组间差（命中主线题材组 vs 未命中组）是
+    "题材选择是否有效"的**唯一证据**，但若比较的两组里混着把池子均值砸下去的
+    **重挫股**，这个差值就由那几只重挫股决定，而不是由题材决定 ——
+    2026-12-15 实测: 命中组 1 只 -0.78% vs 未命中 9 只 -1.65%（差 **+0.87pp**
+    → 看起来"题材选择有效"），但未命中组里含 605577 **-9.98%**（主板封跌停）
+    与 002268 **-9.44%**（重挫）**两只**；剔除这两只后未命中组 7 只均值
+    **+0.65%** → 差值变成 **-1.43pp**，**方向相反** → "题材选择有效"是拖累股
+    造成的假象（旧代码据此说错话：把"两只重挫股拖累"讲成"风格切换或低Beta分化"）。
+
+    规则（与 `_multi_stock_drag()` 的门槛配套）:
+      1. 拖累股存在且剔除后**结论方向被扭转** → 用**剔除口径**下结论，
+         并披露"原始口径差值系拖累股造成、方向相反、不可作为结论依据"；
+      2. 拖累股存在但结论方向不变 → 结论仍用**原始口径**（不扰动已验证口径），
+         但**必须披露**拖累股（不能藏）；
+      3. 无拖累股 → 原始口径（行为不变）。
+
+    返回 dict:
+      split:   用于**下结论**的组间差
+      raw:     原始口径组间差（None = 无法拆分）
+      clean:   剔除拖累股后的组间差（None = 剔除后无法拆分）
+      mdrag:   `_multi_stock_drag()` 结果（None = 无拖累股）
+      flipped: 剔除拖累股后**结论方向是否被扭转**
+      note:    拖累股**披露文本**（必须进战报）
+    """
+    raw = _theme_group_split(hit_rows, theme_overlap_detail)
+    mdrag = _multi_stock_drag(hit_rows)
+    if not mdrag:
+        return {"split": raw, "raw": raw, "clean": raw, "mdrag": None,
+                "flipped": False, "note": ""}
+    clean = _split_excluding_drag(hit_rows, theme_overlap_detail, mdrag[0])
+    flipped = bool(raw and clean and (raw["spread"] > 0) != (clean["spread"] > 0))
+    dl, avg_wo, avg_w = mdrag
+    names = " / ".join(f"{c} {nm} {p:+.2f}%（{_drag_label(c, p)}）" for c, nm, p in dl)
+    note = (f"**{len(dl)}只重挫股集中拖累**：{names}；剔除后其余 "
+            f"{len(hit_rows) - len(dl)} 只均值 {avg_wo:+.2f}%（原 {avg_w:+.2f}%，"
+            f"改善 {avg_wo - avg_w:+.2f}pp）")
+    return {"split": clean if flipped else raw, "raw": raw, "clean": clean,
+            "mdrag": mdrag, "flipped": flipped, "note": note}
+
+
+def _split_excluding_drag(hit_rows, theme_overlap_detail, draggers):
+    """**剔除拖累股后**重算题材组间收益差。
+
+    ⚠️ 2026-12-15 新增（v1.52）: 题材组间差必须与它所解释的**同一个总体**
+    口径一致 —— 若"题材选择有效"的比较里混着把池子均值砸下去的拖累股，
+    则该结论是**拖累股造成的假象**（2026-12-15 实测方向相反，见
+    `_multi_stock_drag()` 注释）。故拖累股存在时，组间差必须在**剔除后**重算。
+
+    返回 `_theme_group_split()` 同结构或 None。
+    """
+    codes = {d[0] for d in (draggers or [])}
+    if not codes:
+        return _theme_group_split(hit_rows, theme_overlap_detail)
+    rows = [r for r in hit_rows if r[0] not in codes]
+    detail = [d for d in (theme_overlap_detail or []) if d.get("code") not in codes]
+    return _theme_group_split(rows, detail)
+
+
 def _limit_down_threshold(code):
     """该代码所属板块的**跌停幅度**（负数）。
 
@@ -2632,6 +2851,14 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
     extreme = market_avg < -3.0                # 大盘极端情绪日（模式⑤）
     small_sample = n < 5                       # v1.19: N<5 置信度低，须降级措辞
     miss_rate = (n - in_hot_count) / n if n else 1.0
+    # ⚠️ v1.52: 题材组间差必须排除"重挫股污染"（见 `_theme_split_verdict`）
+    _tv = _theme_split_verdict(hit_rows, theme_overlap_detail)
+    # ⚠️ **2026-12-17 修订（v1.54）**: `_tv`（v1.52 的 `_theme_split_verdict()`）
+    # 此前**算出来却从未被使用** —— 即 v1.52 承诺的「组间收益差必须排除重挫股
+    # 污染」**根本没有落地**（v1.47 「承诺的单一真源是死代码」同族缺陷）。
+    # 修复: 结论口径统一走 `_tv["split"]`（翻转时用剔除口径，否则原始口径），
+    # 且重挫股**必须披露**（不能藏）—— v1.52 规则 2。
+    _split_src = _tv["split"]
 
     if hit_rate <= 0.20:
         if avg < -3.0:
@@ -2656,7 +2883,7 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                 # "主因是大盘系统性风险" + "主线题材命中 8/10…非题材错配" 三处
                 # 自相矛盾。大盘没崩 → 池子自己崩 → 主因必须按
                 # _theme_group_split 的组间收益差数据分流，不得预判。
-                _split = _theme_group_split(hit_rows, theme_overlap_detail)
+                _split = _split_src
                 if _split and _split["spread"] > 0:
                     mode, label = "⑩-j", "模式⑩-j 候选池局部崩盘（大盘未崩，题材选择有效、非题材标的拖累）"
                     attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%（破 -3%）、"
@@ -2712,17 +2939,45 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                 # +3.73% 全部为昨日 +3.2~+4.7% 强势股、10/10 负延续）：概念级拆分
                 # 显示命中主线 4 只均值 -0.77% vs 未命中 6 只 -3.91%（差 +3.14pp）
                 # → **题材选择是有效的**，真正拖累是昨日强势股追高的延续性失败。
-                _split = _theme_group_split(hit_rows, theme_overlap_detail)
+                _split = _split_src
                 if _split and _split["spread"] > 0:
-                    mode, label = "①*", "模式①* 追高延续性失败（题材选择有效，非题材错配）"
-                    attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
-                            f"Alpha {alpha:+.2f}pp（{_alpha_zone(alpha)}）—— "
-                            f"**题材选择有效**：命中当日主线题材的 {_split['n_hit']} 只均值 "
-                            f"{_split['avg_hit']:+.2f}%，未命中的 {_split['n_miss']} 只均值 "
-                            f"{_split['avg_miss']:+.2f}%（差 {_split['spread']:+.2f}pp），"
-                            f"**主因不是题材错配**；实际拖累是昨日强势股追高的延续性失败"
-                            f"（baseline 均值 {baseline_avg:+.2f}%，{neg_cont}/{n} 负延续、"
-                            f"Δ 均值 {avg - baseline_avg:+.2f}pp）")
+                    # ⚠️ **2026-12-17 修订（v1.54）**: 与上方 40-60% 分支
+                    # **同族**的证据门控 —— 「追高」必须**先验证据**再断言
+                    # （本模块统一门槛: baseline ≥ +3%/+4%）。
+                    _ev = _pool_chase_evidence(hit_rows)
+                    _delta_avg = avg - baseline_avg
+                    if not _ev["chase"]:
+                        mode, label = "①*", "模式①* 题材选择有效（非题材错配，池内无追高成分）"
+                        attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
+                                f"Alpha {alpha:+.2f}pp（{_alpha_zone(alpha)}）—— "
+                                f"**题材选择有效**：命中当日主线题材的 {_split['n_hit']} 只均值 "
+                                f"{_split['avg_hit']:+.2f}%，未命中的 {_split['n_miss']} 只均值 "
+                                f"{_split['avg_miss']:+.2f}%（差 {_split['spread']:+.2f}pp），"
+                                f"**主因不是题材错配**；池内 baseline 均值仅 {baseline_avg:+.2f}%"
+                                f"（区间 {_ev['min']:+.2f}%~{_ev['max']:+.2f}%，**无追高成分**）、"
+                                f"Δ 均值 {_delta_avg:+.2f}pp、{neg_cont}/{n} 负延续 —— "
+                                f"**不是追高延续性失败**")
+                    elif _delta_avg >= 0:
+                        mode, label = "①*", "模式①* 题材选择有效（追高未兑现，Δ 均值未转负）"
+                        attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
+                                f"Alpha {alpha:+.2f}pp（{_alpha_zone(alpha)}）—— "
+                                f"**题材选择有效**：命中当日主线题材的 {_split['n_hit']} 只均值 "
+                                f"{_split['avg_hit']:+.2f}%，未命中的 {_split['n_miss']} 只均值 "
+                                f"{_split['avg_miss']:+.2f}%（差 {_split['spread']:+.2f}pp），"
+                                f"**主因不是题材错配**；池内确有追高成分"
+                                f"（baseline 均值 {baseline_avg:+.2f}%），"
+                                f"但 **Δ 均值 {_delta_avg:+.2f}pp 未转负** —— "
+                                f"**不是追高延续性失败**（追高部分已兑现）")
+                    else:
+                        mode, label = "①*", "模式①* 追高延续性失败（题材选择有效，非题材错配）"
+                        attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
+                                f"Alpha {alpha:+.2f}pp（{_alpha_zone(alpha)}）—— "
+                                f"**题材选择有效**：命中当日主线题材的 {_split['n_hit']} 只均值 "
+                                f"{_split['avg_hit']:+.2f}%，未命中的 {_split['n_miss']} 只均值 "
+                                f"{_split['avg_miss']:+.2f}%（差 {_split['spread']:+.2f}pp），"
+                                f"**主因不是题材错配**；实际拖累是昨日强势股追高的延续性失败"
+                                f"（baseline 均值 {baseline_avg:+.2f}%，{neg_cont}/{n} 负延续、"
+                                f"Δ 均值 {_delta_avg:+.2f}pp）")
                 elif _split:
                     # 题材命中组跑输 → 拖累**在题材方向本身**，而非"选错了别的题材"。
                     mode, label = "①", "模式① 风格切换 / 边缘归因"
@@ -2768,7 +3023,7 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
             # -0.82%（差 **+0.15pp** → 题材选择有效）→ **不是题材错配**；
             # 真正结构是**单只跌停股独力拖累**（张江高科 -10.01%，剔除后
             # 其余 9 只均值 +0.23%）。
-            _split_c = _theme_group_split(hit_rows, theme_overlap_detail)
+            _split_c = _split_src
             _drag = _single_stock_drag(hit_rows)
             if _split_c and _split_c["spread"] > 0:
                 # 题材命中组跑赢 → 题材选择有效，不得断言"题材错配"。
@@ -2820,7 +3075,7 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
             # 002983 均值 +2.18% vs 未命中 3 只均值 -3.09%（差 **+5.27pp**）
             # → **题材选择有效**，真正拖累是高Beta个股分化 + 昨日强势股延续性
             # 失败，**不是题材错配**。标签必须随证据走。
-            _split6 = _theme_group_split(hit_rows, theme_overlap_detail)
+            _split6 = _split_src
             if _split6 and _split6["spread"] > 0:
                 mode, label = "⑥", "模式⑥ 高Beta个股分化（题材选择有效，非题材错配）"
                 attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
@@ -2843,18 +3098,51 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
             # -4.28%（差 +6.97pp）→ **题材选择是有效的**，真正的拖累是
             # "昨日+4%追高"（baseline≥4.4% 组 -2.83% vs 低位组 +2.64%）。
             # 断言"题材错配"会把**有效的**选股能力说成失效 → 必须按数据分流。
-            _split = _theme_group_split(hit_rows, theme_overlap_detail)
+            _split = _split_src
             _theme_effective = bool(_split and _split["spread"] > 0)
             if _split and _split["spread"] > 0:
                 # 题材命中组跑赢未命中组 → 题材选择有效，不是错配主因。
-                mode, label = "①*", "模式①* 追高延续性失败（题材选择有效，非题材错配）"
-                attr = (f"候选池 {len(positives)}/{n} 命中、Alpha {alpha:+.2f}pp"
-                        f"（{_alpha_zone(alpha)}）—— **题材选择有效**：命中当日主线题材的 "
-                        f"{_split['n_hit']} 只均值 {_split['avg_hit']:+.2f}%，"
-                        f"未命中的 {_split['n_miss']} 只均值 {_split['avg_miss']:+.2f}%"
-                        f"（差 {_split['spread']:+.2f}pp），**主因不是题材错配**；"
-                        f"实际拖累是昨日强势股追高（baseline 均值 {baseline_avg:+.2f}%，"
-                        f"{neg_cont}/{n} 负延续、Δ 均值 {avg - baseline_avg:+.2f}pp）")
+                # ⚠️ **2026-12-17 修订（v1.54）**: 旧代码在此**无条件**写死
+                # 「模式①* **追高延续性失败**」—— 「追高」是**归因结论**，必须
+                # **先验证据**再断言（本模块其它分支统一用 baseline ≥ +4%）。
+                # 2026-12-17 实测: 候选池 baseline 区间仅 **+1.03%~+1.97%**
+                # （均值 +1.51%，**无一只**达到追高门槛）、Δ 均值 **+0.20pp**
+                # （**为正** → 延续性并未失败）→ 标签与它自己打印的 baseline/Δ
+                # 数字**同屏打架**，且把一个「跑赢 +1.88pp」的好结果说成"失败"。
+                # 修复: 按**真实 baseline** 与 **Δ 符号**分流措辞。
+                _ev = _pool_chase_evidence(hit_rows)
+                _delta_avg = avg - baseline_avg
+                if not _ev["chase"]:
+                    mode, label = "①*", "模式①* 题材选择有效（非题材错配，池内无追高成分）"
+                    attr = (f"候选池 {len(positives)}/{n} 命中、Alpha {alpha:+.2f}pp"
+                            f"（{_alpha_zone(alpha)}）—— **题材选择有效**：命中当日主线题材的 "
+                            f"{_split['n_hit']} 只均值 {_split['avg_hit']:+.2f}%，"
+                            f"未命中的 {_split['n_miss']} 只均值 {_split['avg_miss']:+.2f}%"
+                            f"（差 {_split['spread']:+.2f}pp），**主因不是题材错配**；"
+                            f"池内 baseline 均值仅 {baseline_avg:+.2f}%"
+                            f"（区间 {_ev['min']:+.2f}%~{_ev['max']:+.2f}%，**无追高成分**）、"
+                            f"Δ 均值 {_delta_avg:+.2f}pp、{neg_cont}/{n} 负延续 —— "
+                            f"**不是追高延续性失败**，池子整体"
+                            f"{'跑赢' if alpha > 0 else '跑输'}大盘 {alpha:+.2f}pp")
+                elif _delta_avg >= 0:
+                    mode, label = "①*", "模式①* 题材选择有效（追高未兑现，Δ 均值未转负）"
+                    attr = (f"候选池 {len(positives)}/{n} 命中、Alpha {alpha:+.2f}pp"
+                            f"（{_alpha_zone(alpha)}）—— **题材选择有效**：命中当日主线题材的 "
+                            f"{_split['n_hit']} 只均值 {_split['avg_hit']:+.2f}%，"
+                            f"未命中的 {_split['n_miss']} 只均值 {_split['avg_miss']:+.2f}%"
+                            f"（差 {_split['spread']:+.2f}pp），**主因不是题材错配**；"
+                            f"池内确有追高成分（baseline 均值 {baseline_avg:+.2f}%），"
+                            f"但 **Δ 均值 {_delta_avg:+.2f}pp 未转负** —— "
+                            f"**不是追高延续性失败**（追高部分已兑现）")
+                else:
+                    mode, label = "①*", "模式①* 追高延续性失败（题材选择有效，非题材错配）"
+                    attr = (f"候选池 {len(positives)}/{n} 命中、Alpha {alpha:+.2f}pp"
+                            f"（{_alpha_zone(alpha)}）—— **题材选择有效**：命中当日主线题材的 "
+                            f"{_split['n_hit']} 只均值 {_split['avg_hit']:+.2f}%，"
+                            f"未命中的 {_split['n_miss']} 只均值 {_split['avg_miss']:+.2f}%"
+                            f"（差 {_split['spread']:+.2f}pp），**主因不是题材错配**；"
+                            f"实际拖累是昨日强势股追高（baseline 均值 {baseline_avg:+.2f}%，"
+                            f"{neg_cont}/{n} 负延续、Δ 均值 {_delta_avg:+.2f}pp）")
             else:
                 mode, label = "①", "模式① 风格切换（题材错配）"
                 attr = (f"候选池 {len(positives)}/{n} 命中、Alpha {alpha:+.2f}pp"
@@ -2898,7 +3186,7 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                 # "题材对但未涨停"的事实延伸 —— 必须先看组间收益差。
                 # 若题材命中组反而跑输（spread<=0），说明拖累在题材方向本身，
                 # 此时再写"非题材错配"会与本段前面的归因自相矛盾。
-                _split_tail = _theme_group_split(hit_rows, theme_overlap_detail)
+                _split_tail = _split_src
                 _verdict = ""
                 if _split_tail is None or _split_tail["spread"] > 0:
                     _verdict = "，非题材错配"
@@ -2917,6 +3205,13 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
         else:
             attr += (f"；候选池 {in_hot_count}/{n} 只进入今日强势股/涨停池"
                      f"（主线命中率 {in_hot_count / n * 100:.0f}%，概念级题材未命中）")
+
+    # ⚠️ **2026-12-17 修订（v1.54）**: v1.52 规则 2 —— 拖累股存在但结论方向
+    # 未翻转时，结论仍用原始口径，**但拖累股必须披露**（不能藏）。
+    # 旧代码 `_tv` 算完就丢 → 重挫股既不参与结论口径、也不被披露，等于
+    # 「重挫股对归因完全不可见」—— 与 v1.52 的设计意图相反。
+    if _tv.get("mdrag"):
+        attr += f"；{_tv['note']}"
 
     if extreme:
         attr += f"。**大盘层**：模式⑤ 极端情绪日（四大核心均值 {market_avg:+.2f}%）"
@@ -3728,10 +4023,19 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         # 分支从未披露 → 用户看不见"84/89 板块在跌"。此处对**所有**分支统一
         # 披露（数据缺失时不编造）。
         _bw_txt, _bw_collapsed = _breadth_disclosure(industry)
+        _bw_up = industry.get("up_boards") or 0
         if _bw_txt:
             md += (f"> 📊 **板块宽度：** {_bw_txt}"
-                   + ("　⚠️ 涨幅 Top5 实为**全部**收涨板块，指数被少数权重股托住"
-                      if _bw_collapsed else "") + "\n")
+                   # ⚠️ **2026-12-16 修订（v1.53）**: "涨幅 Top5 实为**全部**收涨
+                   # 板块"只在**收涨板块数 ≤ Top5 条数**时才为真 —— 2026-12-16
+                   # 实测 14/90 收涨（Top5 只覆盖其中 5 个），旧文案却写"全部"
+                   # → **标签与自身数字打架**（v1.49/v1.50 同族）。改为按
+                   # 实际收涨家数分流。
+                   + ("　⚠️ 涨幅 Top5 实为**全部**收涨板块，指数被少数主线撑起"
+                      if _bw_collapsed and _bw_up <= 5 else
+                      ("　⚠️ 全市场仅少数板块收涨，涨幅 Top5 即这些板块的前 5 名"
+                       if _bw_collapsed else ""))
+                   + "\n")
         # ⚠️ 2026-11-30（v1.46）: **残缺数据不得渲染成"跌幅榜"**。
         # 同花顺行业页按涨跌幅**降序**排列，只拿到第 1 页（50/90）时，
         # `bottom` 实际是"涨幅榜第 46~50 名"—— 全是上涨的板块。
@@ -4201,10 +4505,21 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         _bc_fb = _breadth_collapse_state(industry)
         _bd_fb = _breadth_broad_state(industry)
         if _bc_fb:
+            # ⚠️ **2026-12-16 修订（v1.53）**: "指数被少数权重股托住"是**写死**
+            # 的方向性措辞 —— 2026-12-16 实测四大核心均值 **+0.36%**（指数是
+            # **涨**的），旧文案却说"被…托住"（暗示指数被托着不跌），与同屏
+            # 打印的指数数字**方向打架**；且当日撑起指数的是**成长主线**
+            # （自动化设备 +1.44% / 元件 +1.23% / 消费电子 +1.13%），说成
+            # "权重股"又是**板块名写死**（v1.38 同族缺陷）。
+            # 修复: 按 market_avg 方向分流 + 板块名数据驱动。
+            _hold = ("指数被少数主线拉起、绝大多数板块在跌"
+                     if market_avg > 0 else
+                     "指数被少数权重股托住、绝大多数板块在跌")
             md += (f"1️⃣ **大盘：** ⚠️ 指数温和但板块宽度塌陷 —— 上证 {sh_pct:+.2f}%，"
                    f"四大核心均值 {market_avg:+.2f}%，但全市场仅 {_bc_fb['up']}/"
                    f"{_bc_fb['total']} 个板块收涨（{_bc_fb['down']} 个收跌）："
-                   f"**指数被少数权重股托住、绝大多数板块在跌**；"
+                   f"**{_hold}**"
+                   f"（今日逆势方向：{_growth_top_industries(industry)}）；"
                    f"关注明日开盘30分钟量能与板块宽度能否修复\n")
         elif _bd_fb:
             # ⚠️ **2026-12-14 新增（v1.51）**: 宽度**普涨**日的兜底分支不得说
