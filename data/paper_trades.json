@@ -10274,90 +10274,119 @@
       "reason": "AAna v2.4 尾盘评分 92",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-17",
+      "code": "603112",
+      "name": "华翔股份",
+      "action": "sell",
+      "price": 23.7,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 33.0,
+      "pnl_pct": 1.41
+    },
+    {
+      "date": "2026-12-17",
+      "code": "600201",
+      "name": "生物股份",
+      "action": "sell",
+      "price": 13.04,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 2.0,
+      "pnl_pct": 0.15
+    },
+    {
+      "date": "2026-12-17",
+      "code": "600710",
+      "name": "苏美达",
+      "action": "sell",
+      "price": 12.31,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 3.0,
+      "pnl_pct": 0.24
+    },
+    {
+      "date": "2026-12-17",
+      "code": "605068",
+      "name": "明新旭腾",
+      "action": "sell",
+      "price": 18.63,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 23.0,
+      "pnl_pct": 1.25
+    },
+    {
+      "date": "2026-12-17",
+      "code": "600428",
+      "name": "中远海特",
+      "action": "sell",
+      "price": 12.01,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 4.0,
+      "pnl_pct": 0.33
+    },
+    {
+      "date": "2026-12-17",
+      "code": "002603",
+      "name": "以岭药业",
+      "action": "sell",
+      "price": 15.7,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -8.0,
+      "pnl_pct": -0.51
+    },
+    {
+      "date": "2026-12-17",
+      "code": "001226",
+      "name": "拓山重工",
+      "action": "sell",
+      "price": 44.0,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 56.0,
+      "pnl_pct": 1.29
+    },
+    {
+      "date": "2026-12-17",
+      "code": "600985",
+      "name": "淮北矿业",
+      "action": "sell",
+      "price": 14.49,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -2.0,
+      "pnl_pct": -0.14
+    },
+    {
+      "date": "2026-12-17",
+      "code": "002931",
+      "name": "锋龙股份",
+      "action": "sell",
+      "price": 50.5,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -43.0,
+      "pnl_pct": -0.84
+    },
+    {
+      "date": "2026-12-17",
+      "code": "002703",
+      "name": "浙江世宝",
+      "action": "sell",
+      "price": 14.11,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 5.0,
+      "pnl_pct": 0.36
     }
   ],
-  "positions": {
-    "603112": {
-      "date": "2026-12-16",
-      "name": "华翔股份",
-      "shares": 100,
-      "entry_price": 23.37,
-      "highest_price": 23.37,
-      "entry_date": "2026-12-16"
-    },
-    "600201": {
-      "date": "2026-12-16",
-      "name": "生物股份",
-      "shares": 100,
-      "entry_price": 13.02,
-      "highest_price": 13.02,
-      "entry_date": "2026-12-16"
-    },
-    "600710": {
-      "date": "2026-12-16",
-      "name": "苏美达",
-      "shares": 100,
-      "entry_price": 12.28,
-      "highest_price": 12.28,
-      "entry_date": "2026-12-16"
-    },
-    "605068": {
-      "date": "2026-12-16",
-      "name": "明新旭腾",
-      "shares": 100,
-      "entry_price": 18.4,
-      "highest_price": 18.4,
-      "entry_date": "2026-12-16"
-    },
-    "600428": {
-      "date": "2026-12-16",
-      "name": "中远海特",
-      "shares": 100,
-      "entry_price": 11.97,
-      "highest_price": 11.97,
-      "entry_date": "2026-12-16"
-    },
-    "002603": {
-      "date": "2026-12-16",
-      "name": "以岭药业",
-      "shares": 100,
-      "entry_price": 15.78,
-      "highest_price": 15.78,
-      "entry_date": "2026-12-16"
-    },
-    "001226": {
-      "date": "2026-12-16",
-      "name": "拓山重工",
-      "shares": 100,
-      "entry_price": 43.44,
-      "highest_price": 43.44,
-      "entry_date": "2026-12-16"
-    },
-    "600985": {
-      "date": "2026-12-16",
-      "name": "淮北矿业",
-      "shares": 100,
-      "entry_price": 14.51,
-      "highest_price": 14.51,
-      "entry_date": "2026-12-16"
-    },
-    "002931": {
-      "date": "2026-12-16",
-      "name": "锋龙股份",
-      "shares": 100,
-      "entry_price": 50.93,
-      "highest_price": 50.93,
-      "entry_date": "2026-12-16"
-    },
-    "002703": {
-      "date": "2026-12-16",
-      "name": "浙江世宝",
-      "shares": 100,
-      "entry_price": 14.06,
-      "highest_price": 14.06,
-      "entry_date": "2026-12-16"
-    }
-  },
+  "positions": {},
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -13591,6 +13620,17 @@
           "days_held": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "cash": 95488.0,
+      "position_value": 0.0,
+      "total_value": 95488.0,
+      "daily_pnl": 73.0,
+      "total_pnl": -4512.0,
+      "total_pnl_pct": -4.51,
+      "realized_pnl": -4512.0,
+      "positions": []
     }
   ]
 }
