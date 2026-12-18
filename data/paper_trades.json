@@ -10494,90 +10494,119 @@
       "reason": "AAna v2.4 尾盘评分 100",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-18",
+      "code": "603667",
+      "name": "五洲新春",
+      "action": "sell",
+      "price": 64.95,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 53.0,
+      "pnl_pct": 0.82
+    },
+    {
+      "date": "2026-12-18",
+      "code": "603882",
+      "name": "金域医学",
+      "action": "sell",
+      "price": 27.5,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 14.0,
+      "pnl_pct": 0.51
+    },
+    {
+      "date": "2026-12-18",
+      "code": "603001",
+      "name": "奥康国际",
+      "action": "sell",
+      "price": 10.22,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 6.0,
+      "pnl_pct": 0.59
+    },
+    {
+      "date": "2026-12-18",
+      "code": "002050",
+      "name": "三花智控",
+      "action": "sell",
+      "price": 35.92,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 44.0,
+      "pnl_pct": 1.24
+    },
+    {
+      "date": "2026-12-18",
+      "code": "002674",
+      "name": "兴业科技",
+      "action": "sell",
+      "price": 17.44,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 25.0,
+      "pnl_pct": 1.45
+    },
+    {
+      "date": "2026-12-18",
+      "code": "603696",
+      "name": "安记食品",
+      "action": "sell",
+      "price": 12.15,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 2.0,
+      "pnl_pct": 0.16
+    },
+    {
+      "date": "2026-12-18",
+      "code": "001388",
+      "name": "信通电子",
+      "action": "sell",
+      "price": 19.85,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 20.0,
+      "pnl_pct": 1.02
+    },
+    {
+      "date": "2026-12-18",
+      "code": "603124",
+      "name": "江南新材",
+      "action": "sell",
+      "price": 74.0,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 123.0,
+      "pnl_pct": 1.69
+    },
+    {
+      "date": "2026-12-18",
+      "code": "002869",
+      "name": "金溢科技",
+      "action": "sell",
+      "price": 14.3,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 25.0,
+      "pnl_pct": 1.78
+    },
+    {
+      "date": "2026-12-18",
+      "code": "002347",
+      "name": "泰尔股份",
+      "action": "sell",
+      "price": 5.91,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 9.0,
+      "pnl_pct": 1.55
     }
   ],
-  "positions": {
-    "603667": {
-      "date": "2026-12-17",
-      "name": "五洲新春",
-      "shares": 100,
-      "entry_price": 64.42,
-      "highest_price": 64.42,
-      "entry_date": "2026-12-17"
-    },
-    "603882": {
-      "date": "2026-12-17",
-      "name": "金域医学",
-      "shares": 100,
-      "entry_price": 27.36,
-      "highest_price": 27.36,
-      "entry_date": "2026-12-17"
-    },
-    "603001": {
-      "date": "2026-12-17",
-      "name": "奥康国际",
-      "shares": 100,
-      "entry_price": 10.16,
-      "highest_price": 10.2,
-      "entry_date": "2026-12-17"
-    },
-    "002050": {
-      "date": "2026-12-17",
-      "name": "三花智控",
-      "shares": 100,
-      "entry_price": 35.48,
-      "highest_price": 35.52,
-      "entry_date": "2026-12-17"
-    },
-    "002674": {
-      "date": "2026-12-17",
-      "name": "兴业科技",
-      "shares": 100,
-      "entry_price": 17.19,
-      "highest_price": 17.19,
-      "entry_date": "2026-12-17"
-    },
-    "603696": {
-      "date": "2026-12-17",
-      "name": "安记食品",
-      "shares": 100,
-      "entry_price": 12.13,
-      "highest_price": 12.13,
-      "entry_date": "2026-12-17"
-    },
-    "001388": {
-      "date": "2026-12-17",
-      "name": "信通电子",
-      "shares": 100,
-      "entry_price": 19.65,
-      "highest_price": 19.65,
-      "entry_date": "2026-12-17"
-    },
-    "603124": {
-      "date": "2026-12-17",
-      "name": "江南新材",
-      "shares": 100,
-      "entry_price": 72.77,
-      "highest_price": 72.77,
-      "entry_date": "2026-12-17"
-    },
-    "002869": {
-      "date": "2026-12-17",
-      "name": "金溢科技",
-      "shares": 100,
-      "entry_price": 14.05,
-      "highest_price": 14.05,
-      "entry_date": "2026-12-17"
-    },
-    "002347": {
-      "date": "2026-12-17",
-      "name": "泰尔股份",
-      "shares": 100,
-      "entry_price": 5.82,
-      "highest_price": 5.82,
-      "entry_date": "2026-12-17"
-    }
-  },
+  "positions": {},
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -13944,6 +13973,17 @@
           "days_held": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "cash": 95809.0,
+      "position_value": 0.0,
+      "total_value": 95809.0,
+      "daily_pnl": 326.0,
+      "total_pnl": -4191.0,
+      "total_pnl_pct": -4.19,
+      "realized_pnl": -4191.0,
+      "positions": []
     }
   ]
 }
