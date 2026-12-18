@@ -1,6 +1,6 @@
 {
-  "date_for": "2026-12-18",
-  "score_threshold": 63,
+  "date_for": "2026-12-19",
+  "score_threshold": 60,
   "hold_days": 1,
   "weak_sectors": [
     "semi",
@@ -16,18 +16,15 @@
     "电子系统组装",
     "装修装饰",
     "超市",
+    "通信配套服务",
     "造纸",
     "钨",
     "铅锌"
   ],
-  "position_final": 45,
+  "position_final": 50,
   "position_base": 50,
   "watchlist": [],
-  "cold_sectors": [
-    "鞋帽",
-    "辅料",
-    "铜"
-  ],
+  "cold_sectors": [],
   "tuning_log": [
     {
       "source": "rec_tuning",
@@ -45,6 +42,7 @@
         "其他化学制品",
         "房地产开发",
         "其他家用轻工",
+        "通信配套服务",
         "影视动漫",
         "装修装饰",
         "医疗器械",
@@ -57,21 +55,15 @@
     {
       "source": "daily_root_cause",
       "action": "applied",
-      "threshold_delta": 3,
-      "position_delta": -5,
+      "threshold_delta": 0,
+      "position_delta": 0,
       "weak_sectors_added": [],
       "watchlist": [],
-      "cold_sectors": [
-        "鞋帽",
-        "辅料",
-        "铜"
-      ],
-      "reasons": [
-        "E. 冷启动盲区: 3 只来自 3 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['鞋帽', '辅料', '铜']"
-      ]
+      "cold_sectors": [],
+      "reasons": []
     }
   ],
-  "generated_at": "2026-12-17T16:10:55",
+  "generated_at": "2026-12-18T16:10:57",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"

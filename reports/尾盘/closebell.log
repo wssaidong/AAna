@@ -10087,3 +10087,4 @@ AttributeError: 'list' object has no attribute 'get'
 [情绪] 涨停:45 跌停:10 指数均值:-0.71% [数据源:eastmoney_pool]
 [情绪] 冰点 | 涨停45 跌停10 | 建议仓位20%
 [2026-12-18 14:45:01] [daily_v24_recommend] ❄️ 冰点守卫触发 (情绪=冰点/仓位=20%)，跳过尾盘选股 (不建仓/不写推荐池)
+[2026-12-18 14:45:03] [daily_v24_recommend] ✅ 飞书推送成功
