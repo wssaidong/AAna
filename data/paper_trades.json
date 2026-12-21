@@ -10934,90 +10934,119 @@
       "reason": "AAna v2.4 尾盘评分 100",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "code": "000400",
+      "name": "许继电气",
+      "action": "sell",
+      "price": 26.33,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 13.0,
+      "pnl_pct": 0.5
+    },
+    {
+      "date": "2026-12-21",
+      "code": "603990",
+      "name": "麦迪科技",
+      "action": "sell",
+      "price": 21.56,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 1.0,
+      "pnl_pct": 0.05
+    },
+    {
+      "date": "2026-12-21",
+      "code": "000902",
+      "name": "新洋丰",
+      "action": "sell",
+      "price": 15.19,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 2.0,
+      "pnl_pct": 0.13
+    },
+    {
+      "date": "2026-12-21",
+      "code": "002683",
+      "name": "广东宏大",
+      "action": "sell",
+      "price": 28.37,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -1.0,
+      "pnl_pct": -0.04
+    },
+    {
+      "date": "2026-12-21",
+      "code": "603663",
+      "name": "三祥新材",
+      "action": "sell",
+      "price": 28.73,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -45.0,
+      "pnl_pct": -1.54
+    },
+    {
+      "date": "2026-12-21",
+      "code": "603885",
+      "name": "吉祥航空",
+      "action": "sell",
+      "price": 10.64,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "code": "000833",
+      "name": "粤桂股份",
+      "action": "sell",
+      "price": 15.04,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -8.0,
+      "pnl_pct": -0.53
+    },
+    {
+      "date": "2026-12-21",
+      "code": "002806",
+      "name": "华锋股份",
+      "action": "sell",
+      "price": 11.22,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -6.0,
+      "pnl_pct": -0.53
+    },
+    {
+      "date": "2026-12-21",
+      "code": "603777",
+      "name": "来伊份",
+      "action": "sell",
+      "price": 11.95,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -4.0,
+      "pnl_pct": -0.33
+    },
+    {
+      "date": "2026-12-21",
+      "code": "002346",
+      "name": "柘中股份",
+      "action": "sell",
+      "price": 14.05,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -6.0,
+      "pnl_pct": -0.43
     }
   ],
-  "positions": {
-    "000400": {
-      "date": "2026-12-20",
-      "name": "许继电气",
-      "shares": 100,
-      "entry_price": 26.2,
-      "highest_price": 26.2,
-      "entry_date": "2026-12-20"
-    },
-    "603990": {
-      "date": "2026-12-20",
-      "name": "麦迪科技",
-      "shares": 100,
-      "entry_price": 21.55,
-      "highest_price": 21.55,
-      "entry_date": "2026-12-20"
-    },
-    "000902": {
-      "date": "2026-12-20",
-      "name": "新洋丰",
-      "shares": 100,
-      "entry_price": 15.17,
-      "highest_price": 15.17,
-      "entry_date": "2026-12-20"
-    },
-    "002683": {
-      "date": "2026-12-20",
-      "name": "广东宏大",
-      "shares": 100,
-      "entry_price": 28.38,
-      "highest_price": 28.38,
-      "entry_date": "2026-12-20"
-    },
-    "603663": {
-      "date": "2026-12-20",
-      "name": "三祥新材",
-      "shares": 100,
-      "entry_price": 29.18,
-      "highest_price": 29.18,
-      "entry_date": "2026-12-20"
-    },
-    "603885": {
-      "date": "2026-12-20",
-      "name": "吉祥航空",
-      "shares": 100,
-      "entry_price": 10.64,
-      "highest_price": 10.64,
-      "entry_date": "2026-12-20"
-    },
-    "000833": {
-      "date": "2026-12-20",
-      "name": "粤桂股份",
-      "shares": 100,
-      "entry_price": 15.12,
-      "highest_price": 15.12,
-      "entry_date": "2026-12-20"
-    },
-    "002806": {
-      "date": "2026-12-20",
-      "name": "华锋股份",
-      "shares": 100,
-      "entry_price": 11.28,
-      "highest_price": 11.28,
-      "entry_date": "2026-12-20"
-    },
-    "603777": {
-      "date": "2026-12-20",
-      "name": "来伊份",
-      "shares": 100,
-      "entry_price": 11.99,
-      "highest_price": 11.99,
-      "entry_date": "2026-12-20"
-    },
-    "002346": {
-      "date": "2026-12-20",
-      "name": "柘中股份",
-      "shares": 100,
-      "entry_price": 14.11,
-      "highest_price": 14.11,
-      "entry_date": "2026-12-20"
-    }
-  },
+  "positions": {},
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -14405,6 +14434,17 @@
       "total_pnl": -4191.0,
       "total_pnl_pct": -4.19,
       "realized_pnl": -4191.0,
+      "positions": []
+    },
+    {
+      "date": "2026-12-21",
+      "cash": 95719.0,
+      "position_value": 0.0,
+      "total_value": 95719.0,
+      "daily_pnl": -90.0,
+      "total_pnl": -4281.0,
+      "total_pnl_pct": -4.28,
+      "realized_pnl": -4281.0,
       "positions": []
     }
   ]
