@@ -129,6 +129,43 @@ def main(dry_run=False):
     for r in recs:
         log(f"    {r.get('code', '?')} {r.get('name', '?')} score={r.get('score', 0)}")
 
+    # ── v2026-12-21 新增：市场环境闸门（择时）────────────────────────
+    # 依据（实测 2026-12-21）：全市场无条件 T+3 胜率 47.9%，AAna 现状 41.5%（低于随机）；
+    # 弱市（固定池上涨家数占比 ≤44%）T+3 胜率仅 38.2%、均值 -1.62% → 弱市不建仓。
+    # fail-closed：环境数据取不到时不开仓（沿用 2026-12-07 冰点守卫的 P0 原则）。
+    try:
+        from strategy_policy import get_today_policy
+        from market_regime import compute_regime, evaluate_gate
+        _pol = get_today_policy()
+        if _pol.regime_gate_enabled:
+            _reg = compute_regime()
+            _gate = evaluate_gate(_reg, breadth_block=_pol.breadth_block,
+                                   breadth_full=_pol.breadth_full)
+            log(f"  {_reg.summary()}")
+            log(f"  闸门: {_gate['reason']}")
+            if not _gate["allow"]:
+                log("❌ 环境闸门拦截（弱市/数据不可用），今日不建仓、不写推荐池")
+                push_feishu(
+                    "**AAna 尾盘推荐** · " + datetime.now().strftime("%Y-%m-%d %H:%M") +
+                    f"\n\n🛑 环境闸门：{_gate['reason']}\n\n今日不建仓、不写推荐池。"
+                )
+                return True
+            # 中性环境 → 仓位减半（按比例截断候选）
+            _ratio = _gate["position_ratio"]
+            if _ratio < 1.0 and recs:
+                _keep = max(1, int(len(recs) * _ratio))
+                log(f"  中性环境 → 仓位 {_ratio*100:.0f}%，候选 {len(recs)} → {_keep}")
+                recs = recs[:_keep]
+        else:
+            log("  环境闸门已关闭（policy.regime_gate_enabled=False）")
+    except Exception as e:
+        log(f"❌ 环境闸门检查失败: {e} — 保守跳过 (不建仓)")
+        push_feishu(
+            "**AAna 尾盘推荐** · " + datetime.now().strftime("%Y-%m-%d %H:%M") +
+            f"\n\n⚠️ 环境闸门检查失败（{e}），今日跳过尾盘建仓 (不建仓/不写推荐池)"
+        )
+        return True
+
     # 2. 建仓 (paper trading)
     if dry_run:
         log("[2/4] DRY-RUN 模式，跳过 paper_trading.record_buy()")

@@ -65,6 +65,15 @@ class StrategyPolicy:
     tuning_age_days: float | None = None
     data_notes: list[str] = field(default_factory=list)
 
+    # ── v2026-12-21 新增：环境闸门（择时）────────────────────────────
+    # 依据：全市场无条件 T+3 胜率 47.9% vs AAna 现状 41.5%（低于随机）；
+    #       弱市（上涨家数占比≤44%）T+3 胜率 38.2%、均值 -1.62% → 弱市不开仓。
+    regime_gate_enabled: bool = True
+    breadth_block: float = 44.0      # ≤ 此值 → 不开仓
+    breadth_full: float = 60.0       # ≥ 此值 → 满仓
+    # 策略模式：v2.4_score = 尾盘评分池（现状）；v2.7_structure = 强势结构池（策略B）
+    strategy_mode: str = "v2.4_score"
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "score_threshold": self.score_threshold,
@@ -74,6 +83,10 @@ class StrategyPolicy:
             "source": self.source,
             "tuning_age_days": self.tuning_age_days,
             "data_notes": self.data_notes,
+            "regime_gate_enabled": self.regime_gate_enabled,
+            "breadth_block": self.breadth_block,
+            "breadth_full": self.breadth_full,
+            "strategy_mode": self.strategy_mode,
         }
 
 
