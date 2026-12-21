@@ -6,7 +6,10 @@
     "超市",
     "铅锌",
     "钨",
+    "电网自动化",
     "化学制剂",
+    "有色金属",
+    "复合肥",
     "semi",
     "印制电路板",
     "其他化学制品",
@@ -19,12 +22,14 @@
     "电子系统组装",
     "保险",
     "机械设备",
+    "其他采掘",
+    "交通运输",
     "百货"
   ],
-  "total_records": 696,
-  "overall_win_rate": 50.143678160919535,
+  "total_records": 716,
+  "overall_win_rate": 50.41899441340782,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-12-18T20:01:01.497779",
+  "generated_at": "2026-12-21T20:01:38.668969",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -36,20 +41,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 486,
-      "win_count": 255,
-      "win_rate": 52.46913580246913,
-      "avg_change": 0.7119547325102875,
+      "count": 506,
+      "win_count": 267,
+      "win_rate": 52.76679841897233,
+      "avg_change": 0.7241699604743078,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 696,
-      "win_count": 349,
-      "win_rate": 50.143678160919535,
-      "avg_change": 0.39893678160919555
+      "count": 716,
+      "win_count": 361,
+      "win_rate": 50.41899441340782,
+      "avg_change": 0.4163128491620114
     }
   },
   "sector_stats": {
@@ -168,10 +173,10 @@
     "食品综合": {
       "sector": "食品综合",
       "sector_name": "",
-      "count": 10,
-      "win_count": 8,
-      "win_rate": 80.0,
-      "avg_change": 3.5789999999999997
+      "count": 12,
+      "win_count": 10,
+      "win_rate": 83.33333333333334,
+      "avg_change": 4.650833333333333
     },
     "纺织服装": {
       "sector": "纺织服装",
@@ -264,10 +269,10 @@
     "其他采掘": {
       "sector": "其他采掘",
       "sector_name": "",
-      "count": 3,
+      "count": 5,
       "win_count": 2,
-      "win_rate": 66.66666666666666,
-      "avg_change": 1.53
+      "win_rate": 40.0,
+      "avg_change": -3.5100000000000002
     },
     "航运": {
       "sector": "航运",
@@ -432,10 +437,10 @@
     "软件开发": {
       "sector": "软件开发",
       "sector_name": "",
-      "count": 6,
-      "win_count": 4,
-      "win_rate": 66.66666666666666,
-      "avg_change": 2.5316666666666667
+      "count": 8,
+      "win_count": 6,
+      "win_rate": 75.0,
+      "avg_change": 3.34875
     },
     "高低压设备": {
       "sector": "高低压设备",
@@ -872,10 +877,10 @@
     "交通运输": {
       "sector": "交通运输",
       "sector_name": "",
-      "count": 2,
-      "win_count": 0,
-      "win_rate": 0.0,
-      "avg_change": -3.0949999999999998
+      "count": 4,
+      "win_count": 2,
+      "win_rate": 50.0,
+      "avg_change": -1.3125
     },
     "专业连锁": {
       "sector": "专业连锁",
@@ -944,10 +949,10 @@
     "复合肥": {
       "sector": "复合肥",
       "sector_name": "",
-      "count": 5,
+      "count": 7,
       "win_count": 2,
-      "win_rate": 40.0,
-      "avg_change": 0.5439999999999999
+      "win_rate": 28.57142857142857,
+      "avg_change": 0.2942857142857142
     },
     "计算机应用": {
       "sector": "计算机应用",
@@ -1136,10 +1141,10 @@
     "电网自动化": {
       "sector": "电网自动化",
       "sector_name": "",
-      "count": 1,
+      "count": 3,
       "win_count": 0,
       "win_rate": 0.0,
-      "avg_change": -1.37
+      "avg_change": -1.83
     },
     "畜禽养殖": {
       "sector": "畜禽养殖",
@@ -1160,10 +1165,10 @@
     "民爆用品": {
       "sector": "民爆用品",
       "sector_name": "",
-      "count": 1,
-      "win_count": 0,
-      "win_rate": 0.0,
-      "avg_change": -2.83
+      "count": 3,
+      "win_count": 2,
+      "win_rate": 66.66666666666666,
+      "avg_change": -0.0033333333333334103
     },
     "高压设备": {
       "sector": "高压设备",
@@ -1176,10 +1181,10 @@
     "有色金属": {
       "sector": "有色金属",
       "sector_name": "",
-      "count": 2,
+      "count": 4,
       "win_count": 1,
-      "win_rate": 50.0,
-      "avg_change": -0.695
+      "win_rate": 25.0,
+      "avg_change": -0.8125
     },
     "饲料": {
       "sector": "饲料",
@@ -1420,6 +1425,22 @@
       "win_count": 0,
       "win_rate": 0.0,
       "avg_change": -3.92
+    },
+    "铝": {
+      "sector": "铝",
+      "sector_name": "",
+      "count": 2,
+      "win_count": 2,
+      "win_rate": 100.0,
+      "avg_change": 1.95
+    },
+    "中压设备": {
+      "sector": "中压设备",
+      "sector_name": "",
+      "count": 2,
+      "win_count": 2,
+      "win_rate": 100.0,
+      "avg_change": 4.96
     }
   }
 }

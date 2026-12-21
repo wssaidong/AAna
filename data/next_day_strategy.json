@@ -1,6 +1,6 @@
 {
-  "date_for": "2026-12-19",
-  "score_threshold": 60,
+  "date_for": "2026-12-22",
+  "score_threshold": 63,
   "hold_days": 1,
   "weak_sectors": [
     "semi",
@@ -10,10 +10,13 @@
     "化学制剂",
     "医疗器械",
     "印制电路板",
+    "复合肥",
     "影视动漫",
     "房地产开发",
+    "有色金属",
     "机械设备",
     "电子系统组装",
+    "电网自动化",
     "装修装饰",
     "超市",
     "通信配套服务",
@@ -21,10 +24,14 @@
     "钨",
     "铅锌"
   ],
-  "position_final": 50,
+  "position_final": 45,
   "position_base": 50,
   "watchlist": [],
-  "cold_sectors": [],
+  "cold_sectors": [
+    "光伏设备",
+    "珠宝首饰",
+    "其他文化传媒"
+  ],
   "tuning_log": [
     {
       "source": "rec_tuning",
@@ -36,7 +43,10 @@
         "超市",
         "铅锌",
         "钨",
+        "电网自动化",
         "化学制剂",
+        "有色金属",
+        "复合肥",
         "semi",
         "印制电路板",
         "其他化学制品",
@@ -49,21 +59,29 @@
         "电子系统组装",
         "保险",
         "机械设备",
+        "其他采掘",
+        "交通运输",
         "百货"
       ]
     },
     {
       "source": "daily_root_cause",
       "action": "applied",
-      "threshold_delta": 0,
-      "position_delta": 0,
+      "threshold_delta": 3,
+      "position_delta": -5,
       "weak_sectors_added": [],
       "watchlist": [],
-      "cold_sectors": [],
-      "reasons": []
+      "cold_sectors": [
+        "光伏设备",
+        "珠宝首饰",
+        "其他文化传媒"
+      ],
+      "reasons": [
+        "E. 冷启动盲区: 3 只来自 3 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['光伏设备', '珠宝首饰', '其他文化传媒']"
+      ]
     }
   ],
-  "generated_at": "2026-12-18T16:10:57",
+  "generated_at": "2026-12-21T20:03:08",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
