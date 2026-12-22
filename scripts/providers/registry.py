@@ -248,22 +248,32 @@ def get_probe_errors() -> dict[str, dict[str, str]]:
 # ----------------------------------------------------------------------
 
 def _register_builtins() -> None:
-    """注册内置三源 (tencent / sina / eastmoney)。
+    """注册内置数据源 (tencent / sina / eastmoney + 开源库族)。
 
     导入失败不致命: 某个适配器的依赖缺失时, 其余数据源照常可用,
     只是能力矩阵里该源缺席 (而不是整个包 import 失败)。
+
+    v2.0 (2026-12-22): 新增开源库族 akshare / adata / efinance / ashare /
+    easyquotation —— 用途是「广度 + 冗余 + 交叉校验基准」。
+    ⚠️ 这些适配器**不在 import 时加载第三方库**(akshare 的 import 本身就要 1s+),
+    库是在第一次真正调用时才 import 的, 所以注册本身是零成本的。
     """
     for module_name, class_name in (
         ("tencent", "TencentProvider"),
         ("sina", "SinaProvider"),
         ("eastmoney", "EastmoneyProvider"),
+        ("opensource", "AkshareProvider"),
+        ("opensource", "AdataProvider"),
+        ("opensource", "EfinanceProvider"),
+        ("opensource", "AshareProvider"),
+        ("opensource", "EasyquotationProvider"),
     ):
         try:
             module = __import__(f"{__package__}.{module_name}", fromlist=[class_name])
             provider = getattr(module, class_name)()
             register_provider(provider)
         except Exception as e:  # pragma: no cover - 仅在依赖缺失时触发
-            print(f"[providers.registry] 内置数据源 {module_name} 注册失败: {e}")
+            print(f"[providers.registry] 内置数据源 {module_name}.{class_name} 注册失败: {e}")
 
 
 _register_builtins()

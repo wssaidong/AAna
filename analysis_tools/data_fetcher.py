@@ -17,6 +17,12 @@ from functools import wraps
 
 try:
     import akshare as ak
+    # akshare ≥1.20.46 把 stock_zh_a_hist 改名为 stock_zh_a_hist_em ——
+    # 兼容层把旧名别名回填，既有调用点无需改动
+    try:
+        from data import ak_compat  # noqa: F401
+    except Exception:
+        pass
     import pandas as pd
 except ImportError:
     print("错误: 请先安装依赖库")

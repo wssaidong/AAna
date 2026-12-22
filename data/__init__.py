@@ -301,3 +301,8 @@ __all__ = [
     "check_concentration_risk", "get_sentiment_position_ratio",
     "log_stop_loss", "SENTIMENT_POSITION_RULES",
 ]
+
+# ── akshare 版本兼容（≥1.20.46 把 stock_zh_a_hist 改名等）────────────
+# 放在包初始化末尾：任何 `from data import ...` / `import data.quotes` 的代码
+# 都会自动获得旧接口名别名，无需逐个调用点修改。
+from . import ak_compat as _ak_compat  # noqa: E402,F401  (副作用：monkeypatch)
