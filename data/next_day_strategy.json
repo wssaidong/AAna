@@ -1,5 +1,5 @@
 {
-  "date_for": "2026-12-24",
+  "date_for": "2026-12-25",
   "score_threshold": 60,
   "hold_days": 1,
   "weak_sectors": [
@@ -29,7 +29,9 @@
   "position_final": 50,
   "position_base": 50,
   "watchlist": [],
-  "cold_sectors": [],
+  "cold_sectors": [
+    "计算机"
+  ],
   "tuning_log": [
     {
       "source": "rec_tuning",
@@ -71,11 +73,15 @@
       "position_delta": 0,
       "weak_sectors_added": [],
       "watchlist": [],
-      "cold_sectors": [],
-      "reasons": []
+      "cold_sectors": [
+        "计算机"
+      ],
+      "reasons": [
+        "E. 冷启动盲区: 1 只命中冷启动板块, watchlist=[], cold=['计算机']"
+      ]
     }
   ],
-  "generated_at": "2026-12-23T16:11:10",
+  "generated_at": "2026-12-24T16:10:06",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
