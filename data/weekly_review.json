@@ -5,19 +5,19 @@
       {
         "weekday": "Monday",
         "dow": "1",
-        "n": 55,
-        "wins": 25,
-        "win_rate": 45.5,
-        "avg_ret": -0.11,
+        "n": 51,
+        "wins": 19,
+        "win_rate": 37.3,
+        "avg_ret": -0.64,
         "weekday_zh": "周一"
       },
       {
         "weekday": "Tuesday",
         "dow": "2",
-        "n": 44,
-        "wins": 15,
-        "win_rate": 34.1,
-        "avg_ret": -1.21,
+        "n": 32,
+        "wins": 13,
+        "win_rate": 40.6,
+        "avg_ret": -0.34,
         "weekday_zh": "周二"
       },
       {
@@ -32,37 +32,37 @@
       {
         "weekday": "Thursday",
         "dow": "4",
-        "n": 48,
-        "wins": 25,
-        "win_rate": 52.1,
-        "avg_ret": 0.51,
+        "n": 35,
+        "wins": 14,
+        "win_rate": 40.0,
+        "avg_ret": -0.93,
         "weekday_zh": "周四"
       },
       {
         "weekday": "Friday",
         "dow": "5",
-        "n": 21,
-        "wins": 13,
-        "win_rate": 61.9,
-        "avg_ret": 1.3,
+        "n": 11,
+        "wins": 9,
+        "win_rate": 81.8,
+        "avg_ret": 1.84,
         "weekday_zh": "周五"
       },
       {
         "weekday": "Saturday",
         "dow": "6",
-        "n": 16,
-        "wins": 13,
-        "win_rate": 81.3,
-        "avg_ret": 6.1,
+        "n": 26,
+        "wins": 19,
+        "win_rate": 73.1,
+        "avg_ret": 4.15,
         "weekday_zh": "周六"
       },
       {
         "weekday": "Sunday",
         "dow": "7",
-        "n": 20,
-        "wins": 17,
-        "win_rate": 85.0,
-        "avg_ret": 1.36,
+        "n": 30,
+        "wins": 23,
+        "win_rate": 76.7,
+        "avg_ret": 1.25,
         "weekday_zh": "周日"
       }
     ],
@@ -74,26 +74,26 @@
       {
         "hold_days": 1,
         "label": "T+1 (次日)",
-        "n": 235,
-        "wins": 120,
-        "win_rate": 51.1,
-        "avg_ret": 0.48
+        "n": 216,
+        "wins": 109,
+        "win_rate": 50.5,
+        "avg_ret": 0.39
       },
       {
         "hold_days": 3,
         "label": "T+3",
-        "n": 209,
-        "wins": 89,
-        "win_rate": 42.6,
-        "avg_ret": -0.26
+        "n": 216,
+        "wins": 85,
+        "win_rate": 39.4,
+        "avg_ret": -0.49
       },
       {
         "hold_days": 5,
         "label": "T+5",
-        "n": 176,
-        "wins": 84,
-        "win_rate": 47.7,
-        "avg_ret": 1.0
+        "n": 180,
+        "wins": 72,
+        "win_rate": 40.0,
+        "avg_ret": -0.38
       }
     ],
     "n": 3
@@ -101,22 +101,6 @@
   "sector": {
     "ok": true,
     "rows": [
-      {
-        "sector": "钨",
-        "sector_name": "钨",
-        "n": 5,
-        "wins": 0,
-        "win_rate": 0.0,
-        "avg_ret": -2.46
-      },
-      {
-        "sector": "终端设备",
-        "sector_name": "终端设备",
-        "n": 4,
-        "wins": 0,
-        "win_rate": 0.0,
-        "avg_ret": -4.72
-      },
       {
         "sector": "电子零部件制造",
         "sector_name": "电子零部件制造",
@@ -126,12 +110,28 @@
         "avg_ret": -1.89
       },
       {
-        "sector": "计算机设备",
-        "sector_name": "计算机设备",
-        "n": 3,
+        "sector": "其他采掘",
+        "sector_name": "其他采掘",
+        "n": 5,
         "wins": 0,
         "win_rate": 0.0,
-        "avg_ret": -1.39
+        "avg_ret": -9.11
+      },
+      {
+        "sector": "电网自动化",
+        "sector_name": "电网自动化",
+        "n": 5,
+        "wins": 0,
+        "win_rate": 0.0,
+        "avg_ret": -2.8
+      },
+      {
+        "sector": "计算机设备",
+        "sector_name": "计算机设备",
+        "n": 4,
+        "wins": 0,
+        "win_rate": 0.0,
+        "avg_ret": -2.0
       },
       {
         "sector": "超市",
@@ -142,28 +142,52 @@
         "avg_ret": -4.59
       },
       {
-        "sector": "煤炭开采",
-        "sector_name": "煤炭开采",
-        "n": 10,
-        "wins": 1,
-        "win_rate": 10.0,
-        "avg_ret": -0.05
+        "sector": "辅料",
+        "sector_name": "辅料",
+        "n": 3,
+        "wins": 0,
+        "win_rate": 0.0,
+        "avg_ret": -2.38
+      },
+      {
+        "sector": "钨",
+        "sector_name": "钨",
+        "n": 3,
+        "wins": 0,
+        "win_rate": 0.0,
+        "avg_ret": -2.32
+      },
+      {
+        "sector": "复合肥",
+        "sector_name": "复合肥",
+        "n": 30,
+        "wins": 0,
+        "win_rate": 0.0,
+        "avg_ret": -0.28
       },
       {
         "sector": "移动互联网服务",
         "sector_name": "移动互联网服务",
-        "n": 5,
+        "n": 11,
         "wins": 1,
-        "win_rate": 20.0,
-        "avg_ret": -1.64
+        "win_rate": 9.1,
+        "avg_ret": -2.44
       },
       {
-        "sector": "线缆部件及其他",
-        "sector_name": "线缆部件及其他",
-        "n": 5,
+        "sector": "有色金属",
+        "sector_name": "有色金属",
+        "n": 10,
         "wins": 1,
-        "win_rate": 20.0,
-        "avg_ret": -0.9
+        "win_rate": 10.0,
+        "avg_ret": -0.98
+      },
+      {
+        "sector": "煤炭开采",
+        "sector_name": "煤炭开采",
+        "n": 7,
+        "wins": 1,
+        "win_rate": 14.3,
+        "avg_ret": -0.01
       },
       {
         "sector": "IT服务",
@@ -174,20 +198,12 @@
         "avg_ret": -0.79
       },
       {
-        "sector": "机械基础件",
-        "sector_name": "机械基础件",
-        "n": 8,
+        "sector": "医疗服务",
+        "sector_name": "医疗服务",
+        "n": 6,
         "wins": 2,
-        "win_rate": 25.0,
-        "avg_ret": 0.16
-      },
-      {
-        "sector": "复合肥",
-        "sector_name": "复合肥",
-        "n": 16,
-        "wins": 4,
-        "win_rate": 25.0,
-        "avg_ret": 0.05
+        "win_rate": 33.3,
+        "avg_ret": -0.62
       },
       {
         "sector": "机械设备",
@@ -198,60 +214,28 @@
         "avg_ret": -1.87
       },
       {
-        "sector": "电子系统组装",
-        "sector_name": "电子系统组装",
+        "sector": "线缆部件及其他",
+        "sector_name": "线缆部件及其他",
         "n": 3,
         "wins": 1,
         "win_rate": 33.3,
-        "avg_ret": 1.0
+        "avg_ret": 1.89
       },
       {
-        "sector": "仪器仪表",
-        "sector_name": "仪器仪表",
-        "n": 3,
-        "wins": 1,
-        "win_rate": 33.3,
-        "avg_ret": 2.78
+        "sector": "机械基础件",
+        "sector_name": "机械基础件",
+        "n": 8,
+        "wins": 3,
+        "win_rate": 37.5,
+        "avg_ret": 0.26
       },
       {
-        "sector": "医疗服务",
-        "sector_name": "医疗服务",
-        "n": 6,
-        "wins": 2,
-        "win_rate": 33.3,
-        "avg_ret": -0.62
-      },
-      {
-        "sector": "保险",
-        "sector_name": "保险",
-        "n": 5,
-        "wins": 2,
-        "win_rate": 40.0,
-        "avg_ret": 0.31
-      },
-      {
-        "sector": "物流",
-        "sector_name": "物流",
-        "n": 5,
-        "wins": 2,
-        "win_rate": 40.0,
-        "avg_ret": -0.64
-      },
-      {
-        "sector": "动物保健",
-        "sector_name": "动物保健",
+        "sector": "光伏设备",
+        "sector_name": "光伏设备",
         "n": 4,
         "wins": 2,
         "win_rate": 50.0,
-        "avg_ret": 2.19
-      },
-      {
-        "sector": "调味发酵品",
-        "sector_name": "调味发酵品",
-        "n": 6,
-        "wins": 3,
-        "win_rate": 50.0,
-        "avg_ret": -1.59
+        "avg_ret": 2.06
       },
       {
         "sector": "航空运输",
@@ -262,12 +246,28 @@
         "avg_ret": 1.94
       },
       {
-        "sector": "辅料",
-        "sector_name": "辅料",
+        "sector": "调味发酵品",
+        "sector_name": "调味发酵品",
         "n": 6,
         "wins": 3,
         "win_rate": 50.0,
-        "avg_ret": -1.16
+        "avg_ret": -1.59
+      },
+      {
+        "sector": "交通运输",
+        "sector_name": "交通运输",
+        "n": 8,
+        "wins": 4,
+        "win_rate": 50.0,
+        "avg_ret": -1.45
+      },
+      {
+        "sector": "其他电子",
+        "sector_name": "其他电子",
+        "n": 7,
+        "wins": 4,
+        "win_rate": 57.1,
+        "avg_ret": 2.26
       },
       {
         "sector": "银行",
@@ -286,6 +286,22 @@
         "avg_ret": 0.95
       },
       {
+        "sector": "其它通用机械",
+        "sector_name": "其它通用机械",
+        "n": 8,
+        "wins": 5,
+        "win_rate": 62.5,
+        "avg_ret": 1.34
+      },
+      {
+        "sector": "通信传输设备",
+        "sector_name": "通信传输设备",
+        "n": 3,
+        "wins": 2,
+        "win_rate": 66.7,
+        "avg_ret": -0.37
+      },
+      {
         "sector": "医药商业",
         "sector_name": "医药商业",
         "n": 9,
@@ -294,20 +310,28 @@
         "avg_ret": 1.1
       },
       {
-        "sector": "软件开发",
-        "sector_name": "软件开发",
-        "n": 3,
-        "wins": 2,
-        "win_rate": 66.7,
-        "avg_ret": 0.04
-      },
-      {
         "sector": "汽车零部件",
         "sector_name": "汽车零部件",
-        "n": 43,
-        "wins": 33,
-        "win_rate": 76.7,
-        "avg_ret": 4.46
+        "n": 37,
+        "wins": 27,
+        "win_rate": 73.0,
+        "avg_ret": 4.51
+      },
+      {
+        "sector": "软件开发",
+        "sector_name": "软件开发",
+        "n": 8,
+        "wins": 6,
+        "win_rate": 75.0,
+        "avg_ret": 2.9
+      },
+      {
+        "sector": "民爆用品",
+        "sector_name": "民爆用品",
+        "n": 5,
+        "wins": 4,
+        "win_rate": 80.0,
+        "avg_ret": 0.56
       },
       {
         "sector": "家电零部件",
@@ -318,14 +342,6 @@
         "avg_ret": 0.52
       },
       {
-        "sector": "其他电子",
-        "sector_name": "其他电子",
-        "n": 7,
-        "wins": 6,
-        "win_rate": 85.7,
-        "avg_ret": 4.65
-      },
-      {
         "sector": "制冷空调设备",
         "sector_name": "制冷空调设备",
         "n": 17,
@@ -334,36 +350,36 @@
         "avg_ret": 2.79
       },
       {
-        "sector": "小家电",
-        "sector_name": "小家电",
+        "sector": "自然景点",
+        "sector_name": "自然景点",
+        "n": 6,
+        "wins": 6,
+        "win_rate": 100.0,
+        "avg_ret": 1.77
+      },
+      {
+        "sector": "铝",
+        "sector_name": "铝",
         "n": 4,
         "wins": 4,
         "win_rate": 100.0,
-        "avg_ret": 10.01
+        "avg_ret": 1.95
       },
       {
-        "sector": "其它通用机械",
-        "sector_name": "其它通用机械",
-        "n": 3,
-        "wins": 3,
+        "sector": "工控自动化",
+        "sector_name": "工控自动化",
+        "n": 4,
+        "wins": 4,
         "win_rate": 100.0,
-        "avg_ret": 1.36
-      },
-      {
-        "sector": "家具",
-        "sector_name": "家具",
-        "n": 3,
-        "wins": 3,
-        "win_rate": 100.0,
-        "avg_ret": 1.6
+        "avg_ret": 2.27
       },
       {
         "sector": "食品综合",
         "sector_name": "食品综合",
-        "n": 5,
-        "wins": 5,
+        "n": 15,
+        "wins": 15,
         "win_rate": 100.0,
-        "avg_ret": 1.69
+        "avg_ret": 5.91
       },
       {
         "sector": "船舶制造",
@@ -374,28 +390,12 @@
         "avg_ret": 1.56
       },
       {
-        "sector": "自然景点",
-        "sector_name": "自然景点",
-        "n": 9,
-        "wins": 9,
-        "win_rate": 100.0,
-        "avg_ret": 1.66
-      },
-      {
-        "sector": "被动元件",
-        "sector_name": "被动元件",
+        "sector": "中压设备",
+        "sector_name": "中压设备",
         "n": 4,
         "wins": 4,
         "win_rate": 100.0,
-        "avg_ret": 5.56
-      },
-      {
-        "sector": "粮食种植",
-        "sector_name": "粮食种植",
-        "n": 4,
-        "wins": 4,
-        "win_rate": 100.0,
-        "avg_ret": 0.23
+        "avg_ret": 4.96
       },
       {
         "sector": "畜禽养殖",
@@ -404,29 +404,37 @@
         "wins": 4,
         "win_rate": 100.0,
         "avg_ret": 3.61
+      },
+      {
+        "sector": "小家电",
+        "sector_name": "小家电",
+        "n": 4,
+        "wins": 4,
+        "win_rate": 100.0,
+        "avg_ret": 10.01
+      },
+      {
+        "sector": "家具",
+        "sector_name": "家具",
+        "n": 3,
+        "wins": 3,
+        "win_rate": 100.0,
+        "avg_ret": 1.6
+      },
+      {
+        "sector": "粮食种植",
+        "sector_name": "粮食种植",
+        "n": 4,
+        "wins": 4,
+        "win_rate": 100.0,
+        "avg_ret": 0.23
       }
     ],
-    "n": 38
+    "n": 41
   },
   "trend": {
     "ok": true,
     "rows": [
-      {
-        "iso_week": "2026-W43",
-        "week_start": "2026-10-24",
-        "n": 20,
-        "wins": 20,
-        "win_rate": 100.0,
-        "avg_ret": 7.44
-      },
-      {
-        "iso_week": "2026-W44",
-        "week_start": "2026-10-26",
-        "n": 24,
-        "wins": 20,
-        "win_rate": 83.3,
-        "avg_ret": 4.03
-      },
       {
         "iso_week": "2026-W45",
         "week_start": "2026-11-02",
@@ -478,14 +486,22 @@
       {
         "iso_week": "2026-W51",
         "week_start": "2026-12-14",
-        "n": 54,
-        "wins": 18,
-        "win_rate": 33.3,
-        "avg_ret": -0.67
+        "n": 74,
+        "wins": 30,
+        "win_rate": 40.5,
+        "avg_ret": -0.21
+      },
+      {
+        "iso_week": "2026-W52",
+        "week_start": "2026-12-21",
+        "n": 12,
+        "wins": 2,
+        "win_rate": 16.7,
+        "avg_ret": -2.57
       }
     ],
-    "n": 9
+    "n": 8
   },
   "weeks": 4,
-  "generated_at": "2026-12-19T09:01:03"
+  "generated_at": "2026-12-26T09:00:14"
 }
