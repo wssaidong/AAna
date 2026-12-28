@@ -18,20 +18,22 @@
     "其他家用轻工",
     "通信配套服务",
     "影视动漫",
+    "中药",
     "装修装饰",
     "医疗器械",
     "光伏设备",
     "电子系统组装",
     "保险",
     "机械设备",
+    "电子零部件制造",
     "其他采掘",
     "交通运输",
     "百货"
   ],
-  "total_records": 728,
-  "overall_win_rate": 49.862637362637365,
+  "total_records": 744,
+  "overall_win_rate": 49.05913978494624,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-12-24T20:00:17.718988",
+  "generated_at": "2026-12-28T20:00:19.175695",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -43,20 +45,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 518,
-      "win_count": 269,
-      "win_rate": 51.930501930501926,
-      "avg_change": 0.6479343629343627,
+      "count": 534,
+      "win_count": 271,
+      "win_rate": 50.749063670411985,
+      "avg_change": 0.5007116104868911,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 728,
-      "win_count": 363,
-      "win_rate": 49.862637362637365,
-      "avg_change": 0.3671428571428575
+      "count": 744,
+      "win_count": 365,
+      "win_rate": 49.05913978494624,
+      "avg_change": 0.26751344086021533
     }
   },
   "sector_stats": {
@@ -151,10 +153,10 @@
     "汽车零部件": {
       "sector": "汽车零部件",
       "sector_name": "",
-      "count": 57,
+      "count": 60,
       "win_count": 43,
-      "win_rate": 75.43859649122807,
-      "avg_change": 2.4738596491228075
+      "win_rate": 71.66666666666667,
+      "avg_change": 1.903
     },
     "煤炭开采": {
       "sector": "煤炭开采",
@@ -439,10 +441,10 @@
     "软件开发": {
       "sector": "软件开发",
       "sector_name": "",
-      "count": 8,
-      "win_count": 6,
-      "win_rate": 75.0,
-      "avg_change": 3.34875
+      "count": 11,
+      "win_count": 8,
+      "win_rate": 72.72727272727273,
+      "avg_change": 4.108181818181818
     },
     "高低压设备": {
       "sector": "高低压设备",
@@ -479,10 +481,10 @@
     "中药": {
       "sector": "中药",
       "sector_name": "",
-      "count": 5,
+      "count": 6,
       "win_count": 2,
-      "win_rate": 40.0,
-      "avg_change": -0.14800000000000005
+      "win_rate": 33.33333333333333,
+      "avg_change": -0.39333333333333337
     },
     "热电": {
       "sector": "热电",
@@ -503,18 +505,18 @@
     "电机": {
       "sector": "电机",
       "sector_name": "",
-      "count": 5,
+      "count": 6,
       "win_count": 4,
-      "win_rate": 80.0,
-      "avg_change": 4.202
+      "win_rate": 66.66666666666666,
+      "avg_change": 2.4333333333333336
     },
     "小家电": {
       "sector": "小家电",
       "sector_name": "",
-      "count": 8,
+      "count": 9,
       "win_count": 8,
-      "win_rate": 100.0,
-      "avg_change": 6.331249999999999
+      "win_rate": 88.88888888888889,
+      "avg_change": 4.821111111111111
     },
     "综合": {
       "sector": "综合",
@@ -607,10 +609,10 @@
     "机械基础件": {
       "sector": "机械基础件",
       "sector_name": "",
-      "count": 11,
+      "count": 12,
       "win_count": 8,
-      "win_rate": 72.72727272727273,
-      "avg_change": 4.761818181818183
+      "win_rate": 66.66666666666666,
+      "avg_change": 3.2483333333333344
     },
     "轻工制造": {
       "sector": "轻工制造",
@@ -647,10 +649,10 @@
     "电子零部件制造": {
       "sector": "电子零部件制造",
       "sector_name": "",
-      "count": 7,
+      "count": 8,
       "win_count": 3,
-      "win_rate": 42.857142857142854,
-      "avg_change": 1.5214285714285718
+      "win_rate": 37.5,
+      "avg_change": 0.3337500000000002
     },
     "金属制品": {
       "sector": "金属制品",
@@ -695,10 +697,10 @@
     "工控自动化": {
       "sector": "工控自动化",
       "sector_name": "",
-      "count": 7,
+      "count": 8,
       "win_count": 7,
-      "win_rate": 100.0,
-      "avg_change": 3.228571428571428
+      "win_rate": 87.5,
+      "avg_change": 2.20125
     },
     "医疗服务": {
       "sector": "医疗服务",
@@ -719,26 +721,26 @@
     "通信传输设备": {
       "sector": "通信传输设备",
       "sector_name": "",
-      "count": 6,
+      "count": 7,
       "win_count": 5,
-      "win_rate": 83.33333333333334,
-      "avg_change": 1.1
+      "win_rate": 71.42857142857143,
+      "avg_change": 0.6771428571428572
     },
     "其它通用机械": {
       "sector": "其它通用机械",
       "sector_name": "",
-      "count": 5,
+      "count": 6,
       "win_count": 4,
-      "win_rate": 80.0,
-      "avg_change": 3.442
+      "win_rate": 66.66666666666666,
+      "avg_change": 1.5600000000000003
     },
     "改性塑料": {
       "sector": "改性塑料",
       "sector_name": "",
-      "count": 3,
+      "count": 4,
       "win_count": 2,
-      "win_rate": 66.66666666666666,
-      "avg_change": 1.9600000000000002
+      "win_rate": 50.0,
+      "avg_change": 0.06750000000000012
     },
     "传媒": {
       "sector": "传媒",
@@ -1451,6 +1453,14 @@
       "win_count": 0,
       "win_rate": 0.0,
       "avg_change": -3.77
+    },
+    "计算机": {
+      "sector": "计算机",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 0,
+      "win_rate": 0.0,
+      "avg_change": -2.84
     }
   }
 }

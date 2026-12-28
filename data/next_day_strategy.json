@@ -1,9 +1,10 @@
 {
-  "date_for": "2026-12-25",
-  "score_threshold": 60,
+  "date_for": "2026-12-29",
+  "score_threshold": 63,
   "hold_days": 1,
   "weak_sectors": [
     "semi",
+    "中药",
     "保险",
     "光伏设备",
     "其他化学制品",
@@ -17,6 +18,7 @@
     "有色金属",
     "机械设备",
     "电子系统组装",
+    "电子零部件制造",
     "电网自动化",
     "装修装饰",
     "计算机设备",
@@ -26,11 +28,14 @@
     "钨",
     "铅锌"
   ],
-  "position_final": 50,
+  "position_final": 45,
   "position_base": 50,
   "watchlist": [],
   "cold_sectors": [
-    "计算机"
+    "金属新材料",
+    "其它专用机械",
+    "种植业",
+    "环保工程及服务"
   ],
   "tuning_log": [
     {
@@ -55,12 +60,14 @@
         "其他家用轻工",
         "通信配套服务",
         "影视动漫",
+        "中药",
         "装修装饰",
         "医疗器械",
         "光伏设备",
         "电子系统组装",
         "保险",
         "机械设备",
+        "电子零部件制造",
         "其他采掘",
         "交通运输",
         "百货"
@@ -69,19 +76,22 @@
     {
       "source": "daily_root_cause",
       "action": "applied",
-      "threshold_delta": 0,
-      "position_delta": 0,
+      "threshold_delta": 3,
+      "position_delta": -5,
       "weak_sectors_added": [],
       "watchlist": [],
       "cold_sectors": [
-        "计算机"
+        "金属新材料",
+        "其它专用机械",
+        "种植业",
+        "环保工程及服务"
       ],
       "reasons": [
-        "E. 冷启动盲区: 1 只命中冷启动板块, watchlist=[], cold=['计算机']"
+        "E. 冷启动盲区: 4 只来自 4 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['金属新材料', '其它专用机械', '种植业', '环保工程及服务']"
       ]
     }
   ],
-  "generated_at": "2026-12-24T16:10:06",
+  "generated_at": "2026-12-28T16:10:19",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
