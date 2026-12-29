@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-28",
-  "total_recs": 12,
+  "date": "2026-12-29",
+  "total_recs": 11,
   "win_count": 0,
   "fail_count": 0,
-  "no_data": 12,
+  "no_data": 11,
   "win_rate": 0,
-  "baseline": -0.5126042897267313,
+  "baseline": 0.3182949594921991,
   "baseline_source": "腾讯实时快照 close-to-close",
   "causes": {
     "A_板块错配": {
@@ -26,56 +26,56 @@
     "D_大盘错配": {
       "hit": false,
       "items": [],
-      "summary": "大盘 -0.51% 正常, 非大盘错配"
+      "summary": "大盘 +0.32% 正常, 非大盘错配"
     },
     "E_冷启动盲区": {
       "hit": true,
       "items": [
         {
-          "code": "000969",
-          "name": "安泰科技",
-          "sector_cn": "金属新材料",
+          "code": "603000",
+          "name": "人民网",
+          "sector_cn": "互联网信息服务",
+          "sector_enum": "internet",
+          "n": 1,
+          "ret_1d": null,
+          "note": "板块样本 1 < 3"
+        },
+        {
+          "code": "603069",
+          "name": "海汽集团",
+          "sector_cn": "公交",
           "sector_enum": "unknown",
           "n": 1,
           "ret_1d": null,
           "note": "板块样本 1 < 3"
         },
         {
-          "code": "002366",
-          "name": "融发核电",
-          "sector_cn": "其它专用机械",
-          "sector_enum": "mach",
+          "code": "603626",
+          "name": "科森科技",
+          "sector_cn": "金属制品",
+          "sector_enum": "unknown",
           "n": 2,
           "ret_1d": null,
           "note": "板块样本 2 < 3"
         },
         {
-          "code": "601952",
-          "name": "苏垦农发",
-          "sector_cn": "种植业",
+          "code": "000795",
+          "name": "英洛华",
+          "sector_cn": "磁性材料",
           "sector_enum": "unknown",
-          "n": 0,
+          "n": 2,
           "ret_1d": null,
-          "note": "板块 种植业 (enum=unknown) 未在 sec_stats 里, cold sector risk"
-        },
-        {
-          "code": "000920",
-          "name": "沃顿科技",
-          "sector_cn": "环保工程及服务",
-          "sector_enum": "unknown",
-          "n": 1,
-          "ret_1d": null,
-          "note": "板块样本 1 < 3"
+          "note": "板块样本 2 < 3"
         }
       ],
       "watchlist": [],
       "cold_sectors": [
-        "金属新材料",
-        "其它专用机械",
-        "种植业",
-        "环保工程及服务"
+        "互联网信息服务",
+        "公交",
+        "金属制品",
+        "磁性材料"
       ],
-      "summary": "4 只命中冷启动板块 (4 个不同板块), 单次冷板块: ['金属新材料', '其它专用机械', '种植业', '环保工程及服务']"
+      "summary": "4 只命中冷启动板块 (4 个不同板块), 单次冷板块: ['互联网信息服务', '公交', '金属制品', '磁性材料']"
     }
   },
   "hit_causes": [
@@ -89,13 +89,13 @@
     "watchlist": [],
     "position_delta": -5,
     "reasons": [
-      "E. 冷启动盲区: 4 只来自 4 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['金属新材料', '其它专用机械', '种植业', '环保工程及服务']"
+      "E. 冷启动盲区: 4 只来自 4 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['互联网信息服务', '公交', '金属制品', '磁性材料']"
     ],
     "cold_sectors": [
-      "金属新材料",
-      "其它专用机械",
-      "种植业",
-      "环保工程及服务"
+      "互联网信息服务",
+      "公交",
+      "金属制品",
+      "磁性材料"
     ]
   }
 }
