@@ -11099,50 +11099,64 @@
       "reason": "AAna v2.4 尾盘评分 100",
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-29",
+      "code": "603198",
+      "name": "迎驾贡酒",
+      "action": "sell",
+      "price": 46.2,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -6.0,
+      "pnl_pct": -0.13
+    },
+    {
+      "date": "2026-12-29",
+      "code": "000969",
+      "name": "安泰科技",
+      "action": "sell",
+      "price": 15.33,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 2.0,
+      "pnl_pct": 0.13
+    },
+    {
+      "date": "2026-12-29",
+      "code": "601952",
+      "name": "苏垦农发",
+      "action": "sell",
+      "price": 8.22,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-29",
+      "code": "002232",
+      "name": "启明信息",
+      "action": "sell",
+      "price": 14.33,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -32.0,
+      "pnl_pct": -2.18
+    },
+    {
+      "date": "2026-12-29",
+      "code": "000920",
+      "name": "沃顿科技",
+      "action": "sell",
+      "price": 10.45,
+      "shares": 100,
+      "reason": "止损/止盈/到期",
+      "pnl": -4.0,
+      "pnl_pct": -0.38
     }
   ],
-  "positions": {
-    "603198": {
-      "date": "2026-12-28",
-      "name": "迎驾贡酒",
-      "shares": 100,
-      "entry_price": 46.26,
-      "highest_price": 46.37,
-      "entry_date": "2026-12-28"
-    },
-    "000969": {
-      "date": "2026-12-28",
-      "name": "安泰科技",
-      "shares": 100,
-      "entry_price": 15.31,
-      "highest_price": 15.31,
-      "entry_date": "2026-12-28"
-    },
-    "601952": {
-      "date": "2026-12-28",
-      "name": "苏垦农发",
-      "shares": 100,
-      "entry_price": 8.22,
-      "highest_price": 8.22,
-      "entry_date": "2026-12-28"
-    },
-    "002232": {
-      "date": "2026-12-28",
-      "name": "启明信息",
-      "shares": 100,
-      "entry_price": 14.65,
-      "highest_price": 14.65,
-      "entry_date": "2026-12-28"
-    },
-    "000920": {
-      "date": "2026-12-28",
-      "name": "沃顿科技",
-      "shares": 100,
-      "entry_price": 10.49,
-      "highest_price": 10.49,
-      "entry_date": "2026-12-28"
-    }
-  },
+  "positions": {},
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -14697,6 +14711,17 @@
           "days_held": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "cash": 95679.0,
+      "position_value": 0.0,
+      "total_value": 95679.0,
+      "daily_pnl": -51.0,
+      "total_pnl": -4321.0,
+      "total_pnl_pct": -4.32,
+      "realized_pnl": -4321.0,
+      "positions": []
     }
   ]
 }
