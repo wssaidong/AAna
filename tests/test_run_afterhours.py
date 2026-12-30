@@ -3760,3 +3760,512 @@ def test_theme_split_verdict_actually_used_not_dead_code():
         theme_overlap_count=6, theme_overlap_detail=detail,
     )
     assert "重挫股集中拖累" in attr, attr
+
+
+# ══════════════════════════════════════════════════════════════════
+# v1.55 (2026-12-18): 「有追高成分」分支的回避区间不得覆盖池内当日赢家
+# ══════════════════════════════════════════════════════════════════
+
+_20261218_POOL = [
+    ("601799", "星宇股份", 1.81, -2.18, -3.99),
+    ("603602", "纵横通信", 1.74, -1.24, -2.98),
+    ("603370", "华新精科", 4.83, -6.79, -11.62),
+    ("002149", "西部材料", 1.94, 2.03, 0.09),
+    ("002553", "南方精工", 1.95, -1.50, -3.45),
+    ("001221", "悍高集团", 1.76, -2.15, -3.91),
+    ("002780", "三夫户外", 1.97, -0.54, -2.51),
+    ("000913", "钱江摩托", 1.94, -1.81, -3.75),
+    ("000526", "学大教育", 1.79, -0.81, -2.60),
+    ("002835", "同为股份", 1.78, 0.00, -1.78),
+]
+
+
+def test_chase_band_hint_excludes_pool_winners_when_band_covers_them():
+    """v1.55: 2026-12-18 —— 回避区间不得把当日唯一赢家一起扫进去。
+
+    旧实现（v1.54）在「**有**追高成分」分支直接给池内 baseline 全区间
+    min~max：2026-12-18 实测区间 +1.74%~+4.83%（9/10 只在 +1.74~+1.97%，
+    仅 603370 一只达 +4.83%），而当日**唯一上涨**的 002149 西部材料
+    baseline +1.94% 恰落在区间内 → 用户按此"回避"会回避掉自己的赢家，
+    与同屏表格自相矛盾（v1.54 禁止的"覆盖全池 = 劝用户避开赢家"同型缺陷，
+    只是分支不同）。
+    """
+    out = run_afterhours._chase_band_hint(_20261218_POOL)
+    # 区间仍按当日真实 baseline 给出（v1.45 纪律不变）
+    assert "昨日涨幅 +1.74%~+4.83% 一线" in out, out
+    # 但必须显式点名排除当日上涨的标的
+    assert "002149" in out and "西部材料" in out, out
+    assert "不在此列" in out, out
+
+
+def test_chase_band_hint_keeps_plain_band_when_no_winner_inside():
+    """v1.55 反向守护: 区间内无今日上涨标的 → 文案保持简洁（v1.45/v1.54 原样）。
+
+    v1.45 夹具（两只都跌）与 v1.54 夹具（两只都跌）必须仍是纯区间文案。
+    """
+    v145 = run_afterhours._chase_band_hint(
+        [("000400", "许继电气", 1.94, -2.36, -4.30),
+         ("000158", "常山北明", 3.82, -8.95, -12.77)])
+    assert "昨日涨幅 +1.94%~+3.82% 一线的追高标的" in v145, v145
+    assert "不在此列" not in v145, v145
+
+    v154 = run_afterhours._chase_band_hint(
+        [("600001", "甲", 4.2, -1.0, -5.2), ("600002", "乙", 5.3, -2.0, -7.3)])
+    assert "昨日涨幅 +4.20%~+5.30% 一线的追高标的" in v154, v154
+    assert "不在此列" not in v154, v154
+
+
+def test_chase_band_hint_names_every_pool_winner():
+    """v1.55: 池内**全部**今日上涨的标的都要点名排除（区间按构造覆盖全池）。
+
+    区间是池内 baseline 的 min~max → 必然覆盖池内每一只 → 因此池内所有
+    今日上涨的标的都必须显式排除，不能只挑其中一只。
+    """
+    rows = [("600001", "甲", 4.20, -1.0, -5.2),
+            ("600002", "乙", 5.30, -2.0, -7.3),
+            ("600003", "丙", 1.00, 3.0, 2.0),
+            ("600004", "丁", 2.00, 1.5, -0.5)]
+    out = run_afterhours._chase_band_hint(rows)
+    assert "昨日涨幅 +1.00%~+5.30% 一线的追高标的" in out, out
+    assert "丙" in out and "丁" in out, out
+    assert "不在此列" in out, out
+
+
+# ══════════════════════════════════════════════════════════════════
+# v1.56 (2026-12-22): 「主板稳态+成长方向集体杀跌型」分支的回避区间
+#   不得写死 +4%（会劝用户避开池内当日最强的赢家）
+# ══════════════════════════════════════════════════════════════════
+
+# 2026-12-22 实测候选池（盘前版 9 只，baseline = 2026-12-21 收盘涨跌幅）
+_20261222_POOL = [
+    ("603025", "大豪科技", 4.58, -0.07, -4.65),
+    ("603730", "岱美股份", 4.45, 0.58, -3.87),
+    ("002747", "埃斯顿", 4.86, -0.28, -5.14),
+    ("002992", "宝明科技", 4.89, 0.96, -3.93),
+    ("000837", "秦川机床", 4.51, 6.16, 1.65),
+    ("002182", "宝武镁业", 4.49, 0.09, -4.40),
+    ("002465", "海格通信", 4.97, -2.63, -7.60),
+    ("002346", "柘中股份", 4.96, -2.43, -7.39),
+    ("002313", "日海智能", 4.97, -4.37, -9.34),
+]
+
+
+def _v156_growth_dump_md(hit_rows):
+    """跑 format_feishu 的「主板稳态+成长方向集体杀跌型」分支。"""
+    industry = {
+        "top": [{"name": "白酒", "change_pct": 1.69},
+                 {"name": "国有大型银行", "change_pct": 1.50},
+                 {"name": "股份制银行", "change_pct": 1.45}],
+        "bottom": [{"name": "通信线缆及配套", "change_pct": -6.20},
+                   {"name": "通信网络设备及器件", "change_pct": -5.73},
+                   {"name": "印制电路板", "change_pct": -5.73}],
+    }
+    positives = [r for r in hit_rows if r[3] > 0]
+    negatives = [r for r in hit_rows if r[3] <= 0]
+    avg = (sum(r[3] for r in hit_rows) / len(hit_rows)) if hit_rows else 0.0
+    return run_afterhours.format_feishu(
+        "2026-12-22", _minimal_indices(), ["人形机器人"], {"人形机器人": 5}, {},
+        hit_rows, positives, negatives, avg, 1.95, -1.96,
+        -0.58, -3.40, -3.73, [], 36,
+        industry=industry,
+    )
+
+
+def test_growth_dump_branch_avoid_band_uses_chase_band_hint_not_hardcoded_4pct():
+    """v1.56: 2026-12-22 —— 「成长方向集体杀跌型」分支写死「不追昨日+4%强势股」。
+
+    旧文案（写死 "+4%"）与同屏数据**直接矛盾**:
+    - 当日候选池 **9/9 只** baseline 全在 **+4.45%~+4.97%**（无一例外落在
+      「+4% 一线」）→ 「不追昨日+4%强势股」覆盖**整个候选池**；
+    - 而当日**唯一上涨且大幅跑赢**的 000837 秦川机床 **+6.16%**
+      （baseline +4.51%）**也落在该区间内** → 用户照此"回避"会把**自己当日
+      最强的赢家**一起回避掉（v1.54 明令禁止的「覆盖全池 = 劝用户避开赢家」
+      同型缺陷，只是分支不同）。
+
+    修复: 本分支的回避区间统一走 `_chase_band_hint(hit_rows)` 单一真源
+    （含「今日上涨的标的不在此列」点名），不再写死 +4%。
+    """
+    md = _v156_growth_dump_md(_20261222_POOL)
+    # 写死的旧文案必须消失
+    assert "不追昨日+4%强势股" not in md, md
+    # 回避区间必须来自当日真实 baseline 区间（v1.45 纪律）
+    assert "昨日涨幅 +4.45%~+4.97% 一线" in md, md
+    # 当日赢家必须被显式排除出回避范围（v1.55 语义）
+    assert "秦川机床" in md, md
+    assert "不在此列" in md, md
+
+
+def test_growth_dump_branch_avoid_band_survives_empty_pool():
+    """v1.56 边界: 空候选池 → 不得编造区间/数字（v1.44 `_pool_advice_line` 纪律）。"""
+    md = _v156_growth_dump_md([])
+    assert "不追昨日+4%强势股" not in md, md
+    # 空池 → `_chase_band_hint` 如实说明无具体区间
+    assert "候选池为空" in md, md
+
+
+# ============================================================
+# v1.57（2026-12-28）: 「全池命中主线题材」→ 组间差不可拆 →
+# 旧代码无条件写"主因偏题材错配"，与尾部 in_hot 分支追加的
+# "非题材错配"**同屏自相矛盾**（说错话但不报错家族）。
+# 真实数据（2026-12-28 T+1 池，2026-12-25 盘前池 → 今日收盘）:
+#   10 只全部持有当日主线题材（概念级 10/10）、涨停池 0/10、
+#   2/10 命中、均值 -1.86%、baseline 均值 +4.01%、10/10 负延续。
+# ============================================================
+
+_20261228_T1_POOL = [
+    ("600699", "均胜电子", 4.91, -3.29, -8.20),
+    ("600933", "爱柯迪", 4.76, -2.46, -7.22),
+    ("603305", "旭升集团", 4.72, -4.50, -9.22),
+    ("603809", "豪能股份", 4.69, -1.91, -6.60),
+    ("603039", "泛微网络", 3.42, -4.02, -7.44),
+    ("600366", "宁波韵升", 2.71, -0.85, -3.56),
+    ("600776", "东方通信", 2.57, -1.94, -4.51),
+    ("603051", "鹿山新材", 2.57, -3.16, -5.73),
+    ("002439", "启明星辰", 4.97, 1.09, -3.88),
+    ("003013", "地铁设计", 4.75, 2.44, -2.31),
+]
+
+_20261228_T1_THEMES = ["机器人", "国企改革", "华为昇腾", "网络安全", "量子科技"]
+
+
+def _t1_full_theme_overlap(pool):
+    """全池命中主线题材的 concept-level detail（每只都命中）。"""
+    return [{"code": r[0], "name": r[1],
+             "themes": [_20261228_T1_THEMES[i % len(_20261228_T1_THEMES)]]}
+            for i, r in enumerate(pool)]
+
+
+def test_v157_full_theme_hit_no_theme_mismatch_contradiction():
+    """v1.57: 全池命中主线题材 → 不得断言"题材错配"（与尾部"非题材错配"同屏矛盾）。"""
+    pool = _20261228_T1_POOL
+    detail = _t1_full_theme_overlap(pool)
+    positives = [r for r in pool if r[3] > 0]
+    negatives = [r for r in pool if r[3] <= 0]
+    avg = sum(r[3] for r in pool) / len(pool)
+    avg_pos = sum(r[3] for r in positives) / len(positives)
+    avg_neg = sum(r[3] for r in negatives) / len(negatives)
+    mode, label, attr = run_afterhours.classify_pool_failure_mode(
+        pool, avg, positives, negatives, avg_pos, avg_neg,
+        -0.11, -0.51,                       # sh_pct, market_avg（大盘未崩）
+        tail_dive=False, in_hot_count=0, hot_count=53,
+        theme_overlap_count=len(detail), theme_overlap_detail=detail,
+    )
+    # 标签绝不能断言"题材错配"（"非题材错配"是允许且期望的）
+    assert "题材错配" not in label.replace("非题材错配", ""), label
+    assert "非题材错配" in label, label
+    # 正文必须点明"全池命中"+"主因不是题材错配"
+    assert "全池" in attr, attr
+    assert "主因不是题材错配" in attr, attr
+    # 归因须落在"昨日强势股追高延续性失败"（baseline 均值 +4.01%、Δ 均值为负）
+    assert "追高" in label, label
+    assert "延续性失败" in label, label
+
+
+def test_v157_full_theme_hit_verdict_never_contradicts_tail():
+    """v1.57: 归因正文与尾部 in_hot 分支结论**不得互相打架**。"""
+    pool = _20261228_T1_POOL
+    detail = _t1_full_theme_overlap(pool)
+    positives = [r for r in pool if r[3] > 0]
+    negatives = [r for r in pool if r[3] <= 0]
+    avg = sum(r[3] for r in pool) / len(pool)
+    avg_pos = sum(r[3] for r in positives) / len(positives)
+    avg_neg = sum(r[3] for r in negatives) / len(negatives)
+    mode, label, attr = run_afterhours.classify_pool_failure_mode(
+        pool, avg, positives, negatives, avg_pos, avg_neg,
+        -0.11, -0.51, tail_dive=False, in_hot_count=0, hot_count=53,
+        theme_overlap_count=len(detail), theme_overlap_detail=detail,
+    )
+    # 尾部会追加"非题材错配"（题材对但未涨停）→ 正文不得同时说"题材错配"
+    assert "主因偏题材错配" not in attr, attr
+    assert "题材方向本身被抛售" not in attr, attr
+
+
+def test_v157_full_theme_hit_not_applied_when_partial():
+    """v1.57 边界: **部分**命中（未命中组非空）→ 组间差可拆 → 走原 spread 口径。"""
+    pool = _20261228_T1_POOL
+    detail = _t1_full_theme_overlap(pool)[:4]   # 只有 4/10 命中
+    positives = [r for r in pool if r[3] > 0]
+    negatives = [r for r in pool if r[3] <= 0]
+    avg = sum(r[3] for r in pool) / len(pool)
+    avg_pos = sum(r[3] for r in positives) / len(positives)
+    avg_neg = sum(r[3] for r in negatives) / len(negatives)
+    mode, label, attr = run_afterhours.classify_pool_failure_mode(
+        pool, avg, positives, negatives, avg_pos, avg_neg,
+        -0.11, -0.51, tail_dive=False, in_hot_count=0, hot_count=53,
+        theme_overlap_count=len(detail), theme_overlap_detail=detail,
+    )
+    assert "全池" not in attr, attr
+
+
+def test_v157_full_theme_hit_chase_evidence_gate():
+    """v1.57: 「追高」仍必须**先验证据**（无追高成分时不得断言追高失败）。"""
+    pool = [("600699", "均胜电子", 1.20, -0.50, -1.70),
+            ("600933", "爱柯迪", 1.50, -0.30, -1.80),
+            ("603305", "旭升集团", 1.10, 0.20, -0.90),
+            ("603809", "豪能股份", 1.30, -0.10, -1.40),
+            ("603039", "泛微网络", 1.40, -0.20, -1.60)]
+    detail = _t1_full_theme_overlap(pool)
+    positives = [r for r in pool if r[3] > 0]
+    negatives = [r for r in pool if r[3] <= 0]
+    avg = sum(r[3] for r in pool) / len(pool)
+    avg_pos = sum(r[3] for r in positives) / len(positives) if positives else 0.0
+    avg_neg = sum(r[3] for r in negatives) / len(negatives)
+    mode, label, attr = run_afterhours.classify_pool_failure_mode(
+        pool, avg, positives, negatives, avg_pos, avg_neg,
+        -0.11, -0.51, tail_dive=False, in_hot_count=0, hot_count=53,
+        theme_overlap_count=len(detail), theme_overlap_detail=detail,
+    )
+    assert "无追高成分" in label or "无追高成分" in attr, (label, attr)
+    assert "追高延续性失败" not in label, label
+
+
+def test_v157_ths_reason_degraded_detection():
+    """v1.57: 同花顺 getharden 降级响应（reason 全为「其他」）必须被识别。"""
+    degraded = [{"reason": "其他"}, {"reason": "其他"}, {"reason": "其他"}]
+    assert run_afterhours._ths_reason_is_degraded(degraded) is True
+    # 真实题材 → 不判降级
+    ok = [{"reason": "国企改革+机器人"}, {"reason": "股份回购"}]
+    assert run_afterhours._ths_reason_is_degraded(ok) is False
+    # 空行 → 不判降级（无数据不是降级）
+    assert run_afterhours._ths_reason_is_degraded([]) is False
+    # 单一但非泛化标签 → 不判降级
+    assert run_afterhours._ths_reason_is_degraded([{"reason": "机器人"}]) is False
+
+
+def test_v157_ths_hot_retries_on_degraded_and_fails_closed(monkeypatch):
+    """v1.57: ths_hot 遇降级响应必须**重试**；全降级则**返回空**（宁缺勿假）。"""
+    calls = {"n": 0}
+
+    class _Resp:
+        def __init__(self, rows):
+            self._rows = rows
+
+        def json(self):
+            return {"data": self._rows}
+
+    def _fake_get(url, headers=None, timeout=None):
+        calls["n"] += 1
+        if calls["n"] <= 3:
+            return _Resp([{"code": "000001", "name": "x", "reason": "其他",
+                           "date": "2026-12-28", "market": 33}] * 5)
+        return _Resp([{"code": "600000", "name": "浦发银行", "reason": "银行+国企改革",
+                       "date": "2026-12-28", "market": 17}])
+
+    monkeypatch.setattr("requests.get", _fake_get)
+    hot = run_afterhours.ths_hot("2026-12-28")
+    assert calls["n"] == 4, calls
+    assert len(hot) == 1 and hot[0]["reason"] == "银行+国企改革", hot
+
+    # 全程降级 → fail-closed 返回空
+    calls2 = {"n": 0}
+
+    def _fake_get2(url, headers=None, timeout=None):
+        calls2["n"] += 1
+        return _Resp([{"code": "000001", "name": "x", "reason": "其他",
+                       "date": "2026-12-28", "market": 33}] * 5)
+
+    monkeypatch.setattr("requests.get", _fake_get2)
+    # 备用源也不可用 → fail-closed 返回空
+    monkeypatch.setattr(run_afterhours, "_ths_limitup_pool", lambda *a, **k: [])
+    hot2 = run_afterhours.ths_hot("2026-12-28", max_attempts=3)
+    assert calls2["n"] == 3, calls2
+    assert hot2 == [], hot2
+
+
+def test_v157_ths_hot_falls_back_to_limitup_pool(monkeypatch):
+    """v1.57: getharden 全程降级 → 走**涨停池 dataapi 备用源**（不静默污染题材）。"""
+    class _Resp:
+        def __init__(self, rows):
+            self._rows = rows
+
+        def json(self):
+            return {"data": self._rows}
+
+    monkeypatch.setattr("requests.get", lambda *a, **k: _Resp(
+        [{"code": "000001", "name": "x", "reason": "其他",
+          "date": "2026-12-28", "market": 33}] * 5))
+    called = {"n": 0}
+
+    def _fake_pool(date_str, *a, **k):
+        called["n"] += 1
+        return [{"code": "301190", "name": "善水科技", "reason": "染料中间体",
+                 "date": date_str, "market": 33, "change_pct": 19.98}]
+
+    monkeypatch.setattr(run_afterhours, "_ths_limitup_pool", _fake_pool)
+    hot = run_afterhours.ths_hot("2026-12-28", max_attempts=2)
+    assert called["n"] == 1, called
+    assert len(hot) == 1 and hot[0]["reason"] == "染料中间体", hot
+    # 题材标签不得是泛化词
+    assert run_afterhours._ths_reason_is_degraded(hot) is False
+
+
+def test_v158_defensive_leading_requires_top3_rank_not_just_positive():
+    """v1.58: 「领涨」必须真的**领**——名次 + 符号双条件。
+
+    2026-12-29 实战: 申万一级 31 个板块，涨幅榜为
+    计算机 +2.45% / 通信 +1.87% / 社会服务 +1.35% / 汽车 +1.17% /
+    机械设备 +1.16% / **银行 +0.93%（仅第 6 位）**，同时 **煤炭 -1.00% /
+    公用事业 -0.77%** 走弱。v1.42 只修了**符号**（>0），没修**名次** →
+    输出「红利防御今日领涨（银行 +0.93%）」，把排第 6 的微涨板块说成领涨，
+    与同屏涨幅 Top5（无红利板块）+ 跌幅 Bottom5（煤炭/公用事业）直接打架，
+    且会把用户引向当日真正的非主线方向。
+    """
+    industry = {
+        "top": [
+            {"name": "计算机", "change_pct": 2.45},
+            {"name": "通信", "change_pct": 1.87},
+            {"name": "社会服务", "change_pct": 1.35},
+            {"name": "汽车", "change_pct": 1.17},
+            {"name": "机械设备", "change_pct": 1.16},
+            {"name": "银行", "change_pct": 0.93},
+        ],
+        "bottom": [
+            {"name": "煤炭", "change_pct": -1.00},
+            {"name": "公用事业", "change_pct": -0.77},
+        ],
+    }
+    out = run_afterhours._defensive_strong_industries(industry)
+    assert "今日领涨（" not in out, out
+    assert "未领涨" in out, out
+    assert "银行 +0.93%" in out, out
+    # 必须披露红利内部走弱方向（煤炭/公用事业）
+    assert "煤炭" in out and "公用事业" in out, out
+    # 必须报出"排第几"作为"未领涨"的证据
+    assert "第 6 位" in out, out
+
+
+def test_v158_defensive_still_says_leading_when_board_is_top3():
+    """v1.58 回归守护: 防御板块真在涨幅榜前 3 且为正 → 仍应说「领涨」。"""
+    industry = {
+        "top": [
+            {"name": "国有大型银行Ⅲ", "change_pct": 2.39},
+            {"name": "通信", "change_pct": 1.20},
+            {"name": "保险Ⅲ", "change_pct": 0.85},
+        ],
+        "bottom": [{"name": "煤炭", "change_pct": -1.10}],
+    }
+    out = run_afterhours._defensive_strong_industries(industry)
+    assert "今日领涨（" in out, out
+    assert "国有大型银行Ⅲ +2.39%" in out, out
+
+
+def test_v158_defensive_leading_discloses_internal_divergence():
+    """v1.58: 领涨时若红利内部有走弱方向，必须一并披露（不得藏）。"""
+    industry = {
+        "top": [
+            {"name": "银行", "change_pct": 2.00},
+            {"name": "通信", "change_pct": 1.50},
+            {"name": "计算机", "change_pct": 1.20},
+        ],
+        "bottom": [{"name": "煤炭", "change_pct": -1.30}],
+    }
+    out = run_afterhours._defensive_strong_industries(industry)
+    assert "今日领涨（" in out, out
+    assert "煤炭 -1.30%" in out, out
+
+
+def test_v158_near_limit_stock_not_called_not_limit_up():
+    """v1.58: 接近涨停未封板的标的不得被说成「未涨停」。
+
+    2026-12-29 实战: 603112 华翔股份收盘 +9.98%（涨停价 28.44，收盘 28.43），
+    同屏表格印「✅ 强势延续 +9.98%」，归因段却写「题材对但未涨停」—— 用户
+    当日最强的票被说成"没涨停"，与表格直接矛盾。修复后必须点名披露。
+    """
+    hit_rows = [
+        ("603112", "华翔股份", 1.97, 9.98, 8.01),
+        ("600259", "中稀有色", 1.97, 0.80, -1.17),
+    ]
+    mode, label, attr = run_afterhours.classify_pool_failure_mode(
+        hit_rows, 5.39, [hit_rows[0], hit_rows[1]], [hit_rows[0]], 5.39, 0.0,
+        0.25, 0.32,
+        tail_dive=False, in_hot_count=0, hot_count=69,
+        theme_overlap_count=1,
+        theme_overlap_detail=[{"code": "603112", "themes": ["机器人"]}],
+    )
+    assert "未涨停" not in attr, attr
+    assert "603112" in attr and "9.98%" in attr, attr
+    assert "未封板" in attr, attr
+
+
+def test_v158_defensive_excludes_power_equipment_board():
+    """v1.58: 「电力」关键词不得把**电力设备**（成长制造）算进红利防御。
+
+    2026-12-29 实测: 跌幅榜含 电力设备 -1.25%，旧代码因 "电力" 子串命中
+    把它列为"红利内部走弱"，与"红利防御"标签自相矛盾。
+    """
+    industry = {
+        "top": [{"name": "银行", "change_pct": 0.93}],
+        "bottom": [
+            {"name": "电力设备", "change_pct": -1.25},
+            {"name": "煤炭", "change_pct": -1.00},
+        ],
+    }
+    out = run_afterhours._defensive_strong_industries(industry)
+    assert "电力设备" not in out, out
+    assert "煤炭" in out, out
+
+
+# ── v1.59 (2026-12-30) 归因「追高门槛」措辞必须走单一真源 ──────────────
+_20261230_POOL = [
+    ("603298", "杭叉集团", 4.18, -1.29, -5.47),
+    ("603232", "格尔软件", 4.08, -3.47, -7.55),
+    ("603122", "合富中国", 3.81, -9.97, -13.78),
+    ("600536", "中国软件", 3.67, 0.88, -2.79),
+    ("600776", "东方通信", 2.96, -0.88, -3.84),
+    ("603997", "继峰股份", 4.61, -3.54, -8.15),
+    ("603307", "扬州金泉", 4.06, -1.12, -5.18),
+    ("000555", "神州信息", 4.24, -4.88, -9.12),
+    ("002724", "海洋王", 3.75, -10.00, -13.75),
+    ("002017", "东信和平", 3.72, -0.09, -3.81),
+]
+
+
+def _classify_20261230(rows=None):
+    """按 2026-12-30 真实数据跑一遍候选池归因（⑩-j 局部崩盘）。"""
+    rows = rows if rows is not None else _20261230_POOL
+    positives = [r for r in rows if r[3] > 0]
+    negatives = [r for r in rows if r[3] <= 0]
+    avg = sum(r[3] for r in rows) / len(rows)
+    # 概念级命中当日 Top 题材: 603232/600536/600776/002017（网络安全/中字头/国企改革）
+    hit_codes = {"603232", "600536", "600776", "002017"}
+    detail = [{"code": r[0], "themes": ["网络安全"]} for r in rows
+              if r[0] in hit_codes]
+    return run_afterhours.classify_pool_failure_mode(
+        rows, avg, positives, negatives,
+        sum(r[3] for r in positives) / len(positives),
+        sum(r[3] for r in negatives) / len(negatives),
+        sh_pct=0.59, market_avg=0.14,
+        tail_dive=False, in_hot_count=0, hot_count=49,
+        theme_overlap_count=len(detail), theme_overlap_detail=detail,
+    )
+
+
+def test_v159_attribution_chase_threshold_uses_single_source():
+    """v1.59: 归因「达/未达追高门槛」不得写死，须走 `_pool_chase_evidence`。
+
+    2026-12-30 实战: 候选池 baseline 均值 **+3.91%**（≥+3% → 追高**成立**），
+    但旧代码在 ⑤ / ⑩-j 三个分支里**硬编码**「（未达追高门槛）」→ 与**同屏**
+    「明日观察要点」里 `_chase_band_hint()` 输出的「回避…一线的**追高标的**」
+    **直接打架**（说错话但不报错家族）。
+    """
+    ev = run_afterhours._pool_chase_evidence(_20261230_POOL)
+    assert ev["chase"] is True, ev          # +3.91% ≥ +3% → 追高成立
+    assert abs(ev["avg"] - 3.91) < 0.02, ev
+
+    mode, label, attr = _classify_20261230()
+    assert mode == "⑩-j", (mode, label)
+    # 归因正文不得写"未达追高门槛"（与同屏"追高标的"打架）
+    assert "未达追高门槛" not in attr, attr
+    assert "已达追高门槛" in attr, attr
+    # 且必须披露真实 baseline 均值，供读者核对
+    assert "+3.91%" in attr, attr
+
+
+def test_v159_no_chase_pool_still_says_below_threshold():
+    """v1.59 反向守护: 确实无追高成分时，仍须如实说"未达追高门槛"。"""
+    low = [(r[0], r[1], 1.20, r[3], r[4]) for r in _20261230_POOL]
+    ev = runafterhours_chase = run_afterhours._pool_chase_evidence(low)
+    assert ev["chase"] is False, ev
+    mode, label, attr = _classify_20261230(rows=low)
+    assert "未达追高门槛" in attr, attr
+    assert "已达追高门槛" not in attr, attr

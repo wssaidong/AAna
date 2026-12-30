@@ -127,7 +127,96 @@ def get_indices():
     return q
 
 
-def ths_hot(date_str):
+def _ths_reason_is_degraded(rows):
+    """同花顺 getharden 的**降级响应**判定（v1.57 新增）。
+
+    ⚠️ **2026-12-28 实战（v1.57）**: 该接口会**间歇性**返回降级数据 ——
+    每一行的 `reason` 都是同一个泛化标签 **"其他"**（实测 6 次请求里 **5 次**
+    返回 `其他`×53 行，只有 1 次返回真实题材标签 `国企改革`/`机器人`/…）。
+    该降级**不报错、条数也正常（53 行）**，因此旧代码会**静默接受** →
+    「今日最强题材」塌缩成「其他 53次」，主线题材塌成 `["其他"]`，
+    新晋异动 Top5 的题材去重全部失效（只剩 1 只），概念级题材重合度
+    退化成 1/10 → **整份战报的结构性信息被一个降级响应废掉**。
+
+    判定: 所有行的 reason 都是同一个标签，且该标签是**泛化词**
+    （"其他"/"其它"/"未知"）→ 判为降级。
+    返回 True = 降级（不可用）。
+    """
+    if not rows:
+        return False
+    reasons = {str(r.get("reason") or "").strip() for r in rows}
+    reasons.discard("")
+    if len(reasons) != 1:
+        return False
+    only = next(iter(reasons))
+    return only in ("其他", "其它", "未知", "其他板块")
+
+
+def _ths_limitup_pool(date_str, max_pages=12, page_size=50):
+    """同花顺 **涨停池 dataapi**（v1.57 新增，getharden 降级时的备用源）。
+
+    ⚠️ **2026-12-28 实战（v1.57）**: `getharden` 接口会**间歇性**返回降级数据
+    （所有行 `reason` 都是泛化标签"其他"，实测 30 次请求 **0 次**拿到真实标签，
+    而 15:30 首次跑时**正常**）→ 题材热度塌成「其他 53次」、新晋异动 Top5
+    只剩 1 只、概念级重合度退化成 1/10。**不报错、不缺行**，静默污染整份战报。
+
+    备用源 `data.10jqka.com.cn/dataapi/limit_up/limit_up_pool` 实测
+    **5/5 稳定**返回真实 `reason_type`（题材标签）+ `change_rate`（涨跌幅），
+    且支持历史日期（用于题材环比）。
+
+    ⚠️ 坑: `limit` 参数 **>50 会返回空**（实测 limit=200/300 → 0 行），
+    必须 `limit=50` 逐页翻。`filter=HS,GEM2STAR` 已含北交所以外全市场；
+    追加 `BJ` 反而返回空。
+
+    返回 list（字段与 `ths_hot()` 对齐）:
+      [{code, name, reason, date, market, change_pct}]
+    """
+    import requests as _rq
+    try:
+        ds = date_str.replace("-", "")
+    except Exception:
+        return []
+    out = []
+    for page in range(1, max_pages + 1):
+        url = ("https://data.10jqka.com.cn/dataapi/limit_up/limit_up_pool"
+               f"?page={page}&limit={page_size}"
+               "&field=199112,10,9001,330329,330325,9002,330323,330324,"
+               "1968584,3475914,9004"
+               "&filter=HS,GEM2STAR&order_field=330324&order_type=0"
+               f"&date={ds}")
+        try:
+            s = _rq.Session()
+            s.trust_env = False   # ⚠️ 东财/同花顺直连，勿走系统代理
+            r = s.get(url, headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                              "AppleWebKit/537.36 (KHTML, like Gecko) "
+                              "Chrome/131.0.0.0 Safari/537.36",
+                "Referer": "https://data.10jqka.com.cn/",
+            }, timeout=15)
+            j = r.json()
+        except Exception:
+            break
+        info = ((j.get("data") or {}).get("info")) or []
+        if not info:
+            break
+        for x in info:
+            code = str(x.get("code") or "").zfill(6)
+            if not code:
+                continue
+            out.append({
+                "code": code,
+                "name": x.get("name", ""),
+                "reason": str(x.get("reason_type") or ""),
+                "date": date_str,
+                "market": x.get("market_id"),
+                "change_pct": x.get("change_rate"),
+            })
+        if len(info) < page_size:
+            break
+    return out
+
+
+def ths_hot(date_str, max_attempts=6):
     """同花顺强势股（直连接口，保留行级 date 字段用于非交易日过滤）
 
     ⚠️ 2026-10-26 修复（两层）:
@@ -138,30 +227,52 @@ def ths_hot(date_str):
     2. ds.ths_hot_reason() 的返回结构**丢弃了行级 date 字段**（只回顶层
        'date' 回显），导致按行过滤无从下手 → 本函数改为直连接口解析。
     请求日无数据时返回 [] → previous_nonempty_hot_day 会继续向前回溯。
+
+    ⚠️ **2026-12-28 修复（v1.57）**: 该接口会**间歇性**返回降级数据 ——
+    所有行的 `reason` 都是泛化标签 **"其他"**（实测 6 次请求 5 次降级）。
+    降级**不报错、行数正常** → 旧代码静默接受 → 题材热度塌成「其他 53次」、
+    新晋异动 Top5 只剩 1 只、概念级重合度退化成 1/10。
+    修复: 检出降级 → **重试**（最多 max_attempts 次），仍降级则返回**空列表**
+    （宁可缺数据，也不输出塌缩的假题材）。
     """
     import requests as _rq
     url = (f"http://zx.10jqka.com.cn/event/api/getharden/date/{date_str}"
            f"/orderby/date/orderway/desc/charset/GBK/")
-    try:
-        r = _rq.get(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/117.0.0.0 Safari/537.36"}, timeout=10)
-        data = r.json()
-    except Exception:
-        return []
-    rows = data.get("data") or []
-    out = []
-    for row in rows:
-        # 端点在无数据日会回落成"最近交易日"的数据 → 必须按行级 date 过滤
-        row_date = str(row.get("date") or "")[:10]
-        if row_date != date_str:
+    best = []
+    for _attempt in range(max_attempts):
+        try:
+            r = _rq.get(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/117.0.0.0 Safari/537.36"}, timeout=10)
+            data = r.json()
+        except Exception:
             continue
-        out.append({
-            "code": str(row.get("code", "")).zfill(6),
-            "name": row.get("name", ""),
-            "reason": row.get("reason", ""),
-            "date": row_date,
-            "market": row.get("market"),
-        })
-    return out
+        rows = data.get("data") or []
+        if _ths_reason_is_degraded(rows):
+            # ⚠️ 降级响应 → 重试（换一次请求可能拿到真实标签）
+            continue
+        out = []
+        for row in rows:
+            # 端点在无数据日会回落成"最近交易日"的数据 → 必须按行级 date 过滤
+            row_date = str(row.get("date") or "")[:10]
+            if row_date != date_str:
+                continue
+            out.append({
+                "code": str(row.get("code", "")).zfill(6),
+                "name": row.get("name", ""),
+                "reason": row.get("reason", ""),
+                "date": row_date,
+                "market": row.get("market"),
+            })
+        return out
+    # 全部尝试均降级 → 走**备用源**（涨停池 dataapi，实测稳定）
+    pool = _ths_limitup_pool(date_str)
+    if pool:
+        print(f"      ⚠️ getharden 题材标签连续 {max_attempts} 次降级（reason 全为「其他」），"
+              f"已改用同花顺涨停池 dataapi 备用源（{len(pool)} 只）")
+        return pool
+    # 备用源也不可用 → 返回空（fail-closed）
+    print(f"      ⚠️ 同花顺强势股题材标签连续 {max_attempts} 次降级（reason 全为「其他」），"
+          f"且涨停池 dataapi 备用源不可用 → 本次强势股/题材数据置空（宁缺勿假）")
+    return best
 
 
 def _code_prefix(code):
@@ -1729,7 +1840,15 @@ def _defensive_strong_industries(industry):
                   # 第一**，若关键词漏掉它，防御建议会报"煤炭 +3.47%"而漏掉真正领涨的
                   # 焦炭板块（战报"行业全貌"里排 #1 的板块在建议里消失）。
                   "焦炭", "动力煤")
-    hits = [r for r in top if any(k in str(r.get("name", "")) for k in defense_kw)]
+    # ⚠️ **2026-12-29 修订（v1.58）**: "电力"关键词会误命中 **电力设备**
+    # （申万一级，新能源/风电/光伏设备制造）—— 那是**成长制造**板块，不是
+    # 红利防御资产。2026-12-29 实测"红利内部明显分化"里出现
+    # 「电力设备 -1.25%」，把一只成长股算进"红利分化"，与"红利防御"标签
+    # 自相矛盾。修复: 显式排除"电力设备"（真红利电力板块叫"电力"/"公用事业"）。
+    _defense_exclude = ("电力设备",)
+    hits = [r for r in top if any(k in str(r.get("name", "")) for k in defense_kw)
+            and not any(x in str(r.get("name", "")) for x in _defense_exclude)]
+    bottom = ind.get("bottom") or []
     # ⚠️ 2026-11-19 修订（v1.42）: **"领涨"必须真的在涨**。
     # 旧代码只按关键词命中 `top` 榜，**不看涨跌幅正负** → 在普跌日（涨幅榜
     # 前几名本身都是负数）会输出「红利防御今日领涨（证券 -0.05% / 银行 -0.62%）」，
@@ -1737,9 +1856,46 @@ def _defensive_strong_industries(industry):
     # 买在当日最弱板块"同族，且这次是**标签与它自己打印的数字直接打架**。
     # 修复: 只有 change_pct > 0 才算"领涨"；命中的防御板块全为负时如实说明。
     up_hits = [r for r in hits if float(r.get("change_pct", 0)) > 0]
+    # ⚠️ **2026-12-29 修订（v1.58）**: v1.42 只修了**符号**，没修**名次** ——
+    # 「在涨幅榜里出现且为正」≠「领涨」。2026-12-29 实战：申万一级 31 个板块，
+    # 真实涨幅榜为 计算机 +2.45% / 通信 +1.87% / 社会服务 +1.35% / 汽车 +1.17% /
+    # 机械设备 +1.16% / **银行 +0.93%（仅第 6 位）**，同时 **煤炭 -1.00% /
+    # 公用事业 -0.77%** 同步走弱 → 旧代码输出「红利防御今日领涨（银行 +0.93%）」，
+    # 把一个**排第 6 的微涨板块**说成领涨，且与**同屏**涨幅 Top5（无任何红利板块）
+    # + 跌幅 Bottom5（煤炭/公用事业在列）**直接打架**；更糟的是建议段据此
+    # 引导用户"关注红利防御"，而当日真正的主线是计算机/通信/网络安全。
+    # 修复: **"领涨" = 该防御板块位于全市场涨幅榜前 3 名且为正**；仅在榜内
+    # 但名次靠后 → 如实说"未领涨（列第 N 位）"，并披露红利内部走弱的方向。
+    lead_hits = [r for i, r in enumerate(top)
+                 if i < 3 and any(k in str(r.get("name", "")) for k in defense_kw)
+                 and not any(x in str(r.get("name", "")) for x in _defense_exclude)
+                 and float(r.get("change_pct", 0)) > 0]
+    # 红利内部走弱的板块（只从**跌幅榜**取，避免把涨幅榜里的负值混进来）
+    down_hits = [r for r in bottom
+                 if any(k in str(r.get("name", "")) for k in defense_kw)
+                 and not any(x in str(r.get("name", "")) for x in _defense_exclude)
+                 and float(r.get("change_pct", 0)) < 0]
+    down_txt = ""
+    if down_hits:
+        down_txt = ("；红利内部明显分化（"
+                    + " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in down_hits[:3])
+                    + " 同步走弱）")
+    if lead_hits:
+        names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in lead_hits[:3])
+        return f"红利防御今日领涨（{names}）{down_txt}"
     if up_hits:
-        names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in up_hits[:3])
-        return f"红利防御今日领涨（{names}）"
+        # 报出名次，让"未领涨"有据可查（不重复板块名与涨跌幅）
+        pos_parts = []
+        for r in up_hits[:3]:
+            idx = next((i for i, x in enumerate(top)
+                        if x.get("name") == r.get("name")), None)
+            if idx is not None:
+                pos_parts.append(f"第 {idx + 1} 位")
+        return (f"红利防御今日未领涨（"
+                + " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in up_hits[:3])
+                + (f"，涨幅榜{'、'.join(pos_parts)}" if pos_parts else "")
+                + f"）{down_txt} —— 防御方向无强势红利支撑，"
+                "别把个别微涨红利股当对冲主线")
     if hits:
         names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in hits[:3])
         return (f"红利防御板块今日未领涨（{names} 均为下跌）—— "
@@ -2576,6 +2732,20 @@ def _chase_band_hint(hit_rows):
 
     修复: 有追高成分 → 给"追高标的"区间；无追高成分 → 如实说明并改为点名
     **今日延续性最差**的标的（真正的回避对象）。
+
+    ⚠️ **2026-12-18 修订（v1.55）**: v1.54 只修好了「**无**追高成分」那一支
+    （池内无一只达 +3% 门槛 → 点名回吐最大的标的）。但「**有**追高成分」
+    这一支仍然直接给出**池内 baseline 的全区间 min~max** —— 2026-12-18
+    实测候选池 baseline 区间 **+1.74%~+4.83%**（**9/10 只**在 +1.74~+1.97%，
+    仅 603370 华新精科一只达 +4.83%），而当日**唯一上涨**的 002149 西部材料
+    baseline **+1.94%** 恰落在区间内 → 旧文案输出「回避 昨日涨幅
+    **+1.74%~+4.83%** 一线的追高标的」→ 用户按此"回避"会把**当日唯一的赢家**
+    一起回避掉 —— 与 v1.54 明令禁止的「回避区间若覆盖全池，等于劝用户避开
+    自己的赢家」**完全同型**（只是分支不同）。
+
+    修复: 区间仍按**当日真实 baseline** 给出（v1.45 纪律不变），但若该区间
+    覆盖了池内**今日上涨**的标的，必须**显式把它们排除出回避范围**并点名，
+    避免"建议与同屏数据自相矛盾"。
     """
     if not hit_rows:
         return "昨日涨幅居前的追高标的（当日候选池为空，无具体区间可参照）"
@@ -2589,9 +2759,16 @@ def _chase_band_hint(hit_rows):
                 f"（池内昨日涨幅最高仅 {ev['max']:+.2f}%，**无追高成分**）")
     base = sorted(float(r[2]) for r in hit_rows)
     lo, hi = base[0], base[-1]
-    if hi - lo < 0.5:
-        return f"昨日涨幅约 {hi:+.2f}% 一线的追高标的"
-    return f"昨日涨幅 {lo:+.2f}%~{hi:+.2f}% 一线的追高标的"
+    band = (f"昨日涨幅约 {hi:+.2f}% 一线" if hi - lo < 0.5
+            else f"昨日涨幅 {lo:+.2f}%~{hi:+.2f}% 一线")
+    # ⚠️ v1.55: 该区间按构造**覆盖池内全部标的**（min~max），因此池内**今日
+    # 上涨**的标的必然落在区间内 → 用户按此"回避"会把自己的赢家一起回避掉。
+    # 必须显式点名排除，否则建议与同屏表格自相矛盾。
+    winners = [r for r in hit_rows if float(r[3]) > 0]
+    if winners:
+        wnames = "、".join(f"{r[0]} {r[1]} {float(r[3]):+.2f}%" for r in winners)
+        return f"{band}的追高标的（今日上涨的 {wnames} **不在此列**）"
+    return f"{band}的追高标的"
 
 
 def _defensive_direction_crash_day(industry):
@@ -2802,6 +2979,91 @@ def _drag_label(code, pct):
     return "跌停" if float(pct) <= _limit_down_threshold(code) else "重挫"
 
 
+def _full_theme_hit_verdict(hit_rows, theme_overlap_detail, theme_overlap_count):
+    """**全池命中主线题材**时的归因口径（v1.57 新增，单一真源）。
+
+    ⚠️ **2026-12-28 实战（v1.57）**: `_theme_group_split()` 在
+    「命中组有、未命中组为空」时返回 **None**（无法拆分）→ 旧代码落到
+    `else` 兜底分支，**无条件**写"主因偏题材错配"；而尾部 in_hot 分支
+    又按 `_split_tail is None` 追加"**非题材错配**" → **同一段归因同屏
+    自相矛盾**（"说错话但不报错"家族，v1.41/v1.47/v1.54 同族）。
+
+    2026-12-28 实测（T+1 池 2/10 命中、均值 -1.86%、baseline 均值 +4.01%、
+    概念级主线命中 **10/10**、涨停池 0/10、10/10 负延续）: 旧输出
+    「模式① 风格切换 / 边缘归因 —— 主因偏题材错配；… 属题材对但未涨停，
+    **非题材错配**」—— 一句话里既说错配又说不错配。
+
+    真相: **全部**池内标的都持有当日主线题材 → **题材错配根本无从谈起**
+    （未命中组为空），真正拖累是**昨日强势股追高的延续性失败**
+    （baseline 均值 +4.01%、10/10 负延续、Δ 均值 -5.87pp）。
+
+    本函数只在「**全池命中**且**组间差不可拆**」时返回结论，
+    否则返回 None（交回原有分支）。
+
+    返回 dict 或 None:
+      label: 归因标签
+      attr:  归因正文
+    """
+    if not hit_rows or not theme_overlap_detail:
+        return None
+    n = len(hit_rows)
+    if theme_overlap_count < n:
+        return None
+    codes = {d.get("code") for d in theme_overlap_detail if d.get("code")}
+    if not codes:
+        return None
+    hit_group = [r for r in hit_rows if r[0] in codes]
+    miss_group = [r for r in hit_rows if r[0] not in codes]
+    if miss_group:
+        # 组间差可拆 → 走原有的 spread 口径，不适用本分支
+        return None
+    if not hit_group:
+        return None
+    return {"n": n, "hit_group": hit_group,
+            "avg_hit": sum(r[3] for r in hit_group) / len(hit_group)}
+
+
+def _full_theme_hit_attr(hit_rows, positives, avg, alpha, baseline_avg, neg_cont,
+                         full_info, alpha_zone_fn):
+    """全池命中主线题材时的**标签 + 归因正文**（v1.57）。
+
+    ⚠️ 与 v1.54 的 `_pool_chase_evidence()` 同纪律 —— 「追高」必须**先验证据**
+    再断言；「非题材错配」在**全池命中**时是**结构性事实**（未命中组为空，
+    题材错配无从谈起），不是需要组间差验证的结论。
+
+    返回 (mode_key, label, attr_text)。
+    """
+    n = len(hit_rows)
+    ev = _pool_chase_evidence(hit_rows)
+    delta_avg = avg - baseline_avg
+    if ev["chase"] and delta_avg < 0:
+        mode, label = "①*", "模式①* 追高延续性失败（全池持有主线题材，非题材错配）"
+        attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
+                f"Alpha {alpha:+.2f}pp（{alpha_zone_fn(alpha)}）—— "
+                f"**全池 {n}/{n} 持有当日主线题材**（未命中组为空，组间差不可拆）"
+                f"→ **主因不是题材错配**；实际拖累是昨日强势股追高的延续性失败"
+                f"（baseline 均值 {baseline_avg:+.2f}%，区间 {ev['min']:+.2f}%~"
+                f"{ev['max']:+.2f}%，{neg_cont}/{n} 负延续、Δ 均值 {delta_avg:+.2f}pp）")
+    elif ev["chase"]:
+        mode, label = "①*", "模式①* 题材全覆盖（追高未兑现，Δ 均值未转负）"
+        attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
+                f"Alpha {alpha:+.2f}pp（{alpha_zone_fn(alpha)}）—— "
+                f"**全池 {n}/{n} 持有当日主线题材**（未命中组为空）→ "
+                f"**主因不是题材错配**；池内确有追高成分"
+                f"（baseline 均值 {baseline_avg:+.2f}%），"
+                f"但 **Δ 均值 {delta_avg:+.2f}pp 未转负** —— 不是追高延续性失败")
+    else:
+        mode, label = "①*", "模式①* 题材全覆盖（非题材错配，池内无追高成分）"
+        attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
+                f"Alpha {alpha:+.2f}pp（{alpha_zone_fn(alpha)}）—— "
+                f"**全池 {n}/{n} 持有当日主线题材**（未命中组为空）→ "
+                f"**主因不是题材错配**；池内 baseline 均值仅 {baseline_avg:+.2f}%"
+                f"（区间 {ev['min']:+.2f}%~{ev['max']:+.2f}%，**无追高成分**）、"
+                f"Δ 均值 {delta_avg:+.2f}pp、{neg_cont}/{n} 负延续 —— "
+                f"**不是追高延续性失败**")
+    return mode, label, attr
+
+
 def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg_neg,
                                sh_pct, market_avg, market_feature="",
                                tail_dive=False, in_hot_count=0, hot_count=0,
@@ -2847,6 +3109,16 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
     alpha = avg - sh_pct
     baseline_avg = sum(r[2] for r in hit_rows) / n
     neg_cont = sum(1 for r in hit_rows if r[4] < 0)
+    # ⚠️ **2026-12-30 新增（v1.59）**: 「是否达追高门槛」必须走**单一真源**
+    # `_pool_chase_evidence()`（+3% 下界），**不得在归因文案里写死**。
+    # 2026-12-30 实战: 候选池 baseline 均值 **+3.91%**（≥+3% → 追高成立），
+    # 旧代码在 ⑤ / ⑩-j 三个分支里**硬编码**「（未达追高门槛）」→ 与**同屏**
+    # 「明日观察要点」里 `_chase_band_hint()` 输出的「回避…一线的**追高标的**」
+    # **直接打架**（说错话但不报错家族）。与 v1.54 同族纪律：归因结论必须有
+    # 先验证据，且必须与同屏其它段落用**同一个**判定口径。
+    _chase_ev = _pool_chase_evidence(hit_rows)
+    _chase_ph = ("已达追高门槛（均值 ≥+3%）" if _chase_ev["chase"]
+                 else "未达追高门槛（均值 <+3%）")
     gap = abs(avg_pos) + abs(avg_neg)          # 正负差距
     extreme = market_avg < -3.0                # 大盘极端情绪日（模式⑤）
     small_sample = n < 5                       # v1.19: N<5 置信度低，须降级措辞
@@ -2859,6 +3131,11 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
     # 修复: 结论口径统一走 `_tv["split"]`（翻转时用剔除口径，否则原始口径），
     # 且重挫股**必须披露**（不能藏）—— v1.52 规则 2。
     _split_src = _tv["split"]
+    # ⚠️ **2026-12-28 新增（v1.57）**: 「全池命中主线题材」（未命中组为空 →
+    # 组间差不可拆）的判定。`_split_src` 为 None 时旧代码无条件写"题材错配"，
+    # 与尾部 in_hot 分支的"非题材错配"**同屏自相矛盾** → 必须先验证据。
+    _full_hit = _full_theme_hit_verdict(hit_rows, theme_overlap_detail,
+                                         theme_overlap_count)
 
     if hit_rate <= 0.20:
         if avg < -3.0:
@@ -2872,9 +3149,15 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                 # 均值 < -3%）才配叫"系统性崩盘"；且 v1.37 之后"题材错配"必须
                 # 由证据决定（见下方 theme_overlap 分支），不得写死在标签里。
                 mode, label = "⑤", "模式⑤ 系统性崩盘（大盘系统性风险）"
+                # ⚠️ 2026-12-30（v1.59）: 「非追高」也是**归因结论**，必须与
+                # `_chase_ph` 同一口径 —— baseline 均值 3.0~4.0 时追高**成立**
+                # （`_pool_chase_evidence` 阈值 +3%），旧代码仍写死"非追高"
+                # → 与同屏「达追高门槛」/「追高标的」打架。
+                _not_chase = ("，非追高" if not _chase_ev["chase"]
+                              else "，但池内昨日涨幅已过 +3% 追高门槛（追高与系统性风险叠加）")
                 attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%，"
-                        f"baseline 均值 {baseline_avg:+.2f}%（未达追高门槛）—— "
-                        f"主因是大盘系统性风险（四大核心均值 {market_avg:+.2f}%），非追高")
+                        f"baseline 均值 {baseline_avg:+.2f}%（{_chase_ph}）—— "
+                        f"主因是大盘系统性风险（四大核心均值 {market_avg:+.2f}%）{_not_chase}")
             else:
                 # ★ v1.39 新模式 ⑩-j —— "⑤" 的**非极端情绪日**变体（2026-11-12 实战:
                 # 候选池 2/10 命中、均值 -4.44%、Alpha -3.77pp，但四大核心均值仅
@@ -2893,7 +3176,7 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                             f"{_split['avg_hit']:+.2f}%，未命中的 {_split['n_miss']} 只均值 "
                             f"{_split['avg_miss']:+.2f}%（差 {_split['spread']:+.2f}pp）—— "
                             f"题材选择有效，拖累来自**未持有主线**的标的；"
-                            f"baseline 均值 {baseline_avg:+.2f}%（未达追高门槛）、{neg_cont}/{n} 负延续")
+                            f"baseline 均值 {baseline_avg:+.2f}%（{_chase_ph}）、{neg_cont}/{n} 负延续")
                 else:
                     _s = (f"持有主线题材的 {_split['n_hit']} 只均值 {_split['avg_hit']:+.2f}%，"
                           f"未命中的 {_split['n_miss']} 只均值 {_split['avg_miss']:+.2f}%"
@@ -2917,7 +3200,7 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                             f"Alpha {alpha:+.2f}pp（{_alpha_zone(alpha)}）；大盘**未崩**"
                             f"（四大核心均值 {market_avg:+.2f}%，未达极端情绪阈值 -3%）—— "
                             f"**非系统性崩盘**，是候选池自身被抛售；{_s}；"
-                            f"baseline 均值 {baseline_avg:+.2f}%（未达追高门槛）、{neg_cont}/{n} 负延续")
+                            f"baseline 均值 {baseline_avg:+.2f}%（{_chase_ph}）、{neg_cont}/{n} 负延续")
         else:
             # ⚠️ 2026-11-03 修订（v1.34）: 旧代码硬编码"（中性区间）"字样，
             # 与它自己打印的 Alpha 数值可能自相矛盾（2026-11-03 实测
@@ -2987,6 +3270,15 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                             f"{_split['avg_miss']:+.2f}%（差 {_split['spread']:+.2f}pp），"
                             f"主因是**题材方向本身被抛售**"
                             f"（baseline 均值 {baseline_avg:+.2f}%，{neg_cont}/{n} 负延续）")
+                elif _full_hit:
+                    # ⚠️ **2026-12-28 修订（v1.57）**: `_split` 为 None **且**
+                    # **全池命中主线题材**（未命中组为空 → 组间差不可拆）时，
+                    # 旧代码无条件写"主因偏题材错配" → 与尾部 in_hot 分支追加的
+                    # "**非题材错配**" **同屏自相矛盾**（v1.41/v1.47/v1.54 同族）。
+                    # 真相: 全池命中 → **题材错配无从谈起**，真实拖累要看追高证据。
+                    mode, label, attr = _full_theme_hit_attr(
+                        hit_rows, positives, avg, alpha, baseline_avg, neg_cont,
+                        _full_hit, _alpha_zone)
                 else:
                     mode, label = "①", "模式① 风格切换 / 边缘归因"
                     attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
@@ -3056,10 +3348,16 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                             f"{_split_c['avg_miss']:+.2f}%（差 {_split_c['spread']:+.2f}pp），"
                             f"**主因不是题材错配**")
             else:
-                mode, label = "①/⑥", "模式①/⑥ 风格切换或高Beta+题材错配混合"
-                attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
-                        f"Alpha {alpha:+.2f}pp、正负差距 {gap:.2f}pp")
-                if _drag:
+                if _full_hit:
+                    # ⚠️ v1.57: 全池命中 → 组间差不可拆 → 不得断言"题材错配混合"
+                    mode, label, attr = _full_theme_hit_attr(
+                        hit_rows, positives, avg, alpha, baseline_avg, neg_cont,
+                        _full_hit, _alpha_zone)
+                else:
+                    mode, label = "①/⑥", "模式①/⑥ 风格切换或高Beta+题材错配混合"
+                    attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
+                            f"Alpha {alpha:+.2f}pp、正负差距 {gap:.2f}pp")
+                if _drag and not _full_hit:
                     attr += (f"；同时存在**单只标的独力拖累**（{_drag[0]} {_drag[1]} "
                              f"{_drag[2]:+.2f}%，剔除后其余 {n - 1} 只均值 "
                              f"{_drag[3]:+.2f}%）")
@@ -3076,7 +3374,12 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
             # → **题材选择有效**，真正拖累是高Beta个股分化 + 昨日强势股延续性
             # 失败，**不是题材错配**。标签必须随证据走。
             _split6 = _split_src
-            if _split6 and _split6["spread"] > 0:
+            if _full_hit:
+                # ⚠️ v1.57: 全池命中主线题材 → 组间差不可拆 → **不得断言题材错配**
+                mode, label, attr = _full_theme_hit_attr(
+                    hit_rows, positives, avg, alpha, baseline_avg, neg_cont,
+                    _full_hit, _alpha_zone)
+            elif _split6 and _split6["spread"] > 0:
                 mode, label = "⑥", "模式⑥ 高Beta个股分化（题材选择有效，非题材错配）"
                 attr = (f"候选池 {len(positives)}/{n} 命中、整体均值 {avg:+.2f}%、"
                         f"Alpha {alpha:+.2f}pp（显著负）、正负差距 {gap:.2f}pp —— "
@@ -3144,9 +3447,15 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                             f"实际拖累是昨日强势股追高（baseline 均值 {baseline_avg:+.2f}%，"
                             f"{neg_cont}/{n} 负延续、Δ 均值 {_delta_avg:+.2f}pp）")
             else:
-                mode, label = "①", "模式① 风格切换（题材错配）"
-                attr = (f"候选池 {len(positives)}/{n} 命中、Alpha {alpha:+.2f}pp"
-                        f"（{_alpha_zone(alpha)}）—— 主因是题材错配")
+                if _full_hit:
+                    # ⚠️ v1.57: 全池命中 → 组间差不可拆 → 不得断言"题材错配"
+                    mode, label, attr = _full_theme_hit_attr(
+                        hit_rows, positives, avg, alpha, baseline_avg, neg_cont,
+                        _full_hit, _alpha_zone)
+                else:
+                    mode, label = "①", "模式① 风格切换（题材错配）"
+                    attr = (f"候选池 {len(positives)}/{n} 命中、Alpha {alpha:+.2f}pp"
+                            f"（{_alpha_zone(alpha)}）—— 主因是题材错配")
     else:
         if alpha > 0.5:
             mode, label = "④-a", "模式④-a 健康中等命中（跑赢大盘）"
@@ -3194,8 +3503,28 @@ def classify_pool_failure_mode(hit_rows, avg, positives, negatives, avg_pos, avg
                     _verdict = (f"，但题材命中组跑输未命中组 "
                                 f"（{_split_tail['avg_hit']:+.2f}% vs "
                                 f"{_split_tail['avg_miss']:+.2f}%）")
+                _near = [(r[0], r[1], r[3]) for r in hit_rows
+                         if float(r[3]) >= 9.5]
+                _claim = "题材对但未涨停"
+                if _near:
+                    _claim = "题材对但未封板"
                 attr += (f"；但候选池 {in_hot_count}/{n} 进入今日涨停池"
-                         f"（{hot_count} 只涨停）—— 属**题材对但未涨停**{_verdict}")
+                         f"（{hot_count} 只涨停）—— 属**{_claim}**{_verdict}")
+                # ⚠️ **2026-12-29 修订（v1.58）**: 「未涨停」与同屏表格**打架**。
+                # 2026-12-29 实战: 候选池 603112 华翔股份收盘 **+9.98%**
+                # （收盘 28.43，涨停价 28.44 —— **差 1 分未封板**），同屏表格
+                # 打印「✅ 强势延续 +9.98%」，归因段却写「题材对但**未涨停**」→
+                # 用户看到自己当日最强的票被说成"没涨停"，与表格**直接矛盾**
+                # （v1.54 刚修完的"建议回避当日最强标的"同族：措辞必须能被
+                # 同屏数字反证）。
+                # 修复: 逐股核对"涨幅 ≥ 涨停门槛但不在涨停池"的标的 → 改用
+                # **「未封板」** 这一准确措辞并**点名**（否则用户无法定位）。
+                if _near:
+                    _near_txt = " / ".join(
+                        f"{c} {nm} {pc:+.2f}%（涨幅达涨停区间但收盘未封板）"
+                        for c, nm, pc in _near[:3])
+                    attr += (f"；**{len(_near)} 只接近涨停未封板**：{_near_txt}"
+                             f" —— 属**题材对但未封板**，不是没涨停")
             else:
                 attr += (f"；候选池 {in_hot_count}/{n} 同时进入今日涨停池"
                          f"（{hot_count} 只）")
@@ -4416,8 +4745,19 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
                f"（对比 {comparison_date or '上期'}），"
                f"延续条件：龙头不跌停、成交不萎缩50%；{_growth_bottom_industries(industry)}，"
                f"先看企稳再接\n")
+        # ⚠️ **2026-12-22 修订（v1.56）**: 旧文案写死「不追昨日+4%强势股」——
+        # ① **写死**的阈值与当日候选池真实 baseline 无关（v1.45 同型缺陷）；
+        # ② 更严重: 2026-12-22 实测候选池 **9/9 只** baseline 全在
+        # **+4.45%~+4.97%**（无一例外都在「+4% 一线」），而当日**唯一上涨**
+        # 的 000837 秦川机床 **+6.16%**（baseline +4.51%）**也落在该区间内**
+        # → 「不追昨日+4%强势股」会劝用户**避开自己当日最强的赢家**，
+        # 与同屏表格（✅ 延续 +6.16%）**直接矛盾** —— 这正是 v1.54/v1.55
+        # 在 `_chase_band_hint()` 里修掉的同类缺陷，但**本分支从未接入**
+        # 该单一真源（只在模式⑤/⑦ 等分支用）。
+        # 修复: 本分支的回避区间统一走 `_chase_band_hint(hit_rows)`（含
+        # 「今日上涨的标的不在此列」点名），**不再写死 +4%**。
         md += (f"3️⃣ **防御/仓位：** {pool_line}；追高资金退潮期优先低位补涨方向，"
-               f"不追昨日+4%强势股。{_defensive_strong_industries(industry)} —— "
+               f"回避 {_chase_band_hint(hit_rows)}。{_defensive_strong_industries(industry)} —— "
                f"防御方向按当日真实涨跌选，不要凭固定印象买红利\n")
     elif (cyb_pct >= 2.0 and kc50_pct >= 1.5 and sh_pct < 1.0) or _growth_lead_spread(cyb_pct, kc50_pct, sh_pct):
         # ⚠️ 2026-10-28 新增（v1.31）: 成长领涨型（主板滞涨 + 成长集体走强）
