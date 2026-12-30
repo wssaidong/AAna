@@ -11154,9 +11154,200 @@
       "reason": "止损/止盈/到期",
       "pnl": -4.0,
       "pnl_pct": -0.38
+    },
+    {
+      "date": "2026-12-30",
+      "code": "603232",
+      "name": "格尔软件",
+      "action": "buy",
+      "price": 25.97,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "code": "603171",
+      "name": "税友股份",
+      "action": "buy",
+      "price": 41.3,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "code": "000568",
+      "name": "泸州老窖",
+      "action": "buy",
+      "price": 93.29,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 100",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "code": "600820",
+      "name": "隧道股份",
+      "action": "buy",
+      "price": 5.29,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 97",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "code": "600259",
+      "name": "中稀有色",
+      "action": "buy",
+      "price": 58.23,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 88",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "code": "600111",
+      "name": "北方稀土",
+      "action": "buy",
+      "price": 36.05,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 87",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "code": "600933",
+      "name": "爱柯迪",
+      "action": "buy",
+      "price": 18.49,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 87",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "code": "600887",
+      "name": "伊利股份",
+      "action": "buy",
+      "price": 34.78,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 87",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "code": "601156",
+      "name": "东航物流",
+      "action": "buy",
+      "price": 21.28,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 87",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "code": "000301",
+      "name": "东方盛虹",
+      "action": "buy",
+      "price": 9.34,
+      "shares": 100,
+      "reason": "AAna v2.4 尾盘评分 87",
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
-  "positions": {},
+  "positions": {
+    "603232": {
+      "date": "2026-12-30",
+      "name": "格尔软件",
+      "shares": 100,
+      "entry_price": 25.97,
+      "highest_price": 25.97,
+      "entry_date": "2026-12-30"
+    },
+    "603171": {
+      "date": "2026-12-30",
+      "name": "税友股份",
+      "shares": 100,
+      "entry_price": 41.3,
+      "highest_price": 41.3,
+      "entry_date": "2026-12-30"
+    },
+    "000568": {
+      "date": "2026-12-30",
+      "name": "泸州老窖",
+      "shares": 100,
+      "entry_price": 93.29,
+      "highest_price": 93.29,
+      "entry_date": "2026-12-30"
+    },
+    "600820": {
+      "date": "2026-12-30",
+      "name": "隧道股份",
+      "shares": 100,
+      "entry_price": 5.29,
+      "highest_price": 5.29,
+      "entry_date": "2026-12-30"
+    },
+    "600259": {
+      "date": "2026-12-30",
+      "name": "中稀有色",
+      "shares": 100,
+      "entry_price": 58.23,
+      "highest_price": 58.55,
+      "entry_date": "2026-12-30"
+    },
+    "600111": {
+      "date": "2026-12-30",
+      "name": "北方稀土",
+      "shares": 100,
+      "entry_price": 36.05,
+      "highest_price": 36.08,
+      "entry_date": "2026-12-30"
+    },
+    "600933": {
+      "date": "2026-12-30",
+      "name": "爱柯迪",
+      "shares": 100,
+      "entry_price": 18.49,
+      "highest_price": 18.49,
+      "entry_date": "2026-12-30"
+    },
+    "600887": {
+      "date": "2026-12-30",
+      "name": "伊利股份",
+      "shares": 100,
+      "entry_price": 34.78,
+      "highest_price": 34.78,
+      "entry_date": "2026-12-30"
+    },
+    "601156": {
+      "date": "2026-12-30",
+      "name": "东航物流",
+      "shares": 100,
+      "entry_price": 21.28,
+      "highest_price": 21.28,
+      "entry_date": "2026-12-30"
+    },
+    "000301": {
+      "date": "2026-12-30",
+      "name": "东方盛虹",
+      "shares": 100,
+      "entry_price": 9.34,
+      "highest_price": 9.34,
+      "entry_date": "2026-12-30"
+    }
+  },
   "daily_snapshots": [
     {
       "date": "2026-11-04",
@@ -14755,6 +14946,128 @@
       "total_pnl_pct": -4.32,
       "realized_pnl": -4321.0,
       "positions": []
+    },
+    {
+      "date": "2026-12-30",
+      "cash": 61277.0,
+      "position_value": 34402.0,
+      "total_value": 95679.0,
+      "daily_pnl": 0.0,
+      "total_pnl": -4321.0,
+      "total_pnl_pct": -4.32,
+      "realized_pnl": -4321.0,
+      "positions": [
+        {
+          "code": "603232",
+          "name": "格尔软件",
+          "shares": 100,
+          "entry_price": 25.97,
+          "current_price": 25.62,
+          "highest_price": 25.97,
+          "unreal_pnl": -35.0,
+          "unreal_pct": -1.35,
+          "days_held": 0
+        },
+        {
+          "code": "603171",
+          "name": "税友股份",
+          "shares": 100,
+          "entry_price": 41.3,
+          "current_price": 41.3,
+          "highest_price": 41.3,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "000568",
+          "name": "泸州老窖",
+          "shares": 100,
+          "entry_price": 93.29,
+          "current_price": 93.29,
+          "highest_price": 93.29,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600820",
+          "name": "隧道股份",
+          "shares": 100,
+          "entry_price": 5.29,
+          "current_price": 5.29,
+          "highest_price": 5.29,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600259",
+          "name": "中稀有色",
+          "shares": 100,
+          "entry_price": 58.23,
+          "current_price": 58.55,
+          "highest_price": 58.55,
+          "unreal_pnl": 32.0,
+          "unreal_pct": 0.55,
+          "days_held": 0
+        },
+        {
+          "code": "600111",
+          "name": "北方稀土",
+          "shares": 100,
+          "entry_price": 36.05,
+          "current_price": 36.08,
+          "highest_price": 36.08,
+          "unreal_pnl": 3.0,
+          "unreal_pct": 0.08,
+          "days_held": 0
+        },
+        {
+          "code": "600933",
+          "name": "爱柯迪",
+          "shares": 100,
+          "entry_price": 18.49,
+          "current_price": 18.49,
+          "highest_price": 18.49,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "600887",
+          "name": "伊利股份",
+          "shares": 100,
+          "entry_price": 34.78,
+          "current_price": 34.78,
+          "highest_price": 34.78,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "601156",
+          "name": "东航物流",
+          "shares": 100,
+          "entry_price": 21.28,
+          "current_price": 21.28,
+          "highest_price": 21.28,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        },
+        {
+          "code": "000301",
+          "name": "东方盛虹",
+          "shares": 100,
+          "entry_price": 9.34,
+          "current_price": 9.34,
+          "highest_price": 9.34,
+          "unreal_pnl": 0.0,
+          "unreal_pct": 0.0,
+          "days_held": 0
+        }
+      ]
     }
   ]
 }
