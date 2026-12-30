@@ -1,0 +1,353 @@
+{
+  "timestamp": "2026-12-30T21:30:00.583878",
+  "data": {
+    "timestamp": "2026-12-30T21:30:00.581772",
+    "index_summary": [
+      {
+        "name": "上证指数",
+        "close": 3583.5685,
+        "change": 0.59
+      },
+      {
+        "name": "深证成指",
+        "close": 10324.182,
+        "change": 0.06
+      },
+      {
+        "name": "创业板指",
+        "close": 2195.336,
+        "change": -0.19
+      },
+      {
+        "name": "科创50",
+        "close": 1217.9117,
+        "change": 0.11
+      }
+    ],
+    "sector_summary": [
+      {
+        "name": "储能/绿电",
+        "logic": "碳中和+装机旺季",
+        "avg_change": 1.7433333333333334,
+        "max_change": 5.3,
+        "min_change": -1.26,
+        "stocks": [
+          {
+            "code": "002594",
+            "name": "比亚迪",
+            "close": 77.93,
+            "change": 5.3
+          },
+          {
+            "code": "002459",
+            "name": "晶澳科技",
+            "close": 4.72,
+            "change": -1.26
+          },
+          {
+            "code": "600900",
+            "name": "长江电力",
+            "close": 31.39,
+            "change": 1.19
+          }
+        ],
+        "count": 3
+      },
+      {
+        "name": "AI应用",
+        "logic": "端侧AI+智能汽车",
+        "avg_change": 0.9649999999999999,
+        "max_change": 2.53,
+        "min_change": -0.6,
+        "stocks": [
+          {
+            "code": "002415",
+            "name": "海康威视",
+            "close": 37.25,
+            "change": 2.53
+          },
+          {
+            "code": "600570",
+            "name": "恒生电子",
+            "close": 24.94,
+            "change": -0.6
+          }
+        ],
+        "count": 2
+      },
+      {
+        "name": "AI算力/芯片",
+        "logic": "DeepSeek带动算力需求爆发",
+        "avg_change": -0.17999999999999994,
+        "max_change": 2.53,
+        "min_change": -2.76,
+        "stocks": [
+          {
+            "code": "603986",
+            "name": "兆易创新",
+            "close": 193.02,
+            "change": -2.76
+          },
+          {
+            "code": "002230",
+            "name": "科大讯飞",
+            "close": 35.12,
+            "change": 0.14
+          },
+          {
+            "code": "002049",
+            "name": "紫光国微",
+            "close": 53.3,
+            "change": -0.63
+          },
+          {
+            "code": "002415",
+            "name": "海康威视",
+            "close": 37.25,
+            "change": 2.53
+          }
+        ],
+        "count": 4
+      },
+      {
+        "name": "半导体设备",
+        "logic": "AI芯片国产替代+政策驱动",
+        "avg_change": -0.48999999999999994,
+        "max_change": 1.71,
+        "min_change": -2.55,
+        "stocks": [
+          {
+            "code": "600703",
+            "name": "三安光电",
+            "close": 6.88,
+            "change": -2.55
+          },
+          {
+            "code": "002049",
+            "name": "紫光国微",
+            "close": 53.3,
+            "change": -0.63
+          },
+          {
+            "code": "600584",
+            "name": "长电科技",
+            "close": 49.5,
+            "change": 1.71
+          }
+        ],
+        "count": 3
+      },
+      {
+        "name": "人形机器人",
+        "logic": "特斯拉Optimus Q1发布+政策扶持",
+        "avg_change": -1.9825,
+        "max_change": 0.26,
+        "min_change": -5.62,
+        "stocks": [
+          {
+            "code": "603667",
+            "name": "五洲新春",
+            "close": 56.04,
+            "change": -5.62
+          },
+          {
+            "code": "002836",
+            "name": "新宏泽",
+            "close": 7.91,
+            "change": -2.71
+          },
+          {
+            "code": "002230",
+            "name": "科大讯飞",
+            "close": 35.12,
+            "change": 0.14
+          },
+          {
+            "code": "600745",
+            "name": "*ST闻泰",
+            "close": 7.81,
+            "change": 0.26
+          }
+        ],
+        "count": 4
+      }
+    ],
+    "top_stocks": [
+      {
+        "name": "比亚迪",
+        "code": "002594",
+        "category": "储能/绿电",
+        "close": 77.93,
+        "change": 5.3
+      },
+      {
+        "name": "海康威视",
+        "code": "002415",
+        "category": "AI算力/芯片",
+        "close": 37.25,
+        "change": 2.53
+      },
+      {
+        "name": "海康威视",
+        "code": "002415",
+        "category": "AI应用",
+        "close": 37.25,
+        "change": 2.53
+      },
+      {
+        "name": "长电科技",
+        "code": "600584",
+        "category": "半导体设备",
+        "close": 49.5,
+        "change": 1.71
+      },
+      {
+        "name": "长江电力",
+        "code": "600900",
+        "category": "储能/绿电",
+        "close": 31.39,
+        "change": 1.19
+      },
+      {
+        "name": "*ST闻泰",
+        "code": "600745",
+        "category": "人形机器人",
+        "close": 7.81,
+        "change": 0.26
+      },
+      {
+        "name": "科大讯飞",
+        "code": "002230",
+        "category": "AI算力/芯片",
+        "close": 35.12,
+        "change": 0.14
+      },
+      {
+        "name": "科大讯飞",
+        "code": "002230",
+        "category": "人形机器人",
+        "close": 35.12,
+        "change": 0.14
+      },
+      {
+        "name": "恒生电子",
+        "code": "600570",
+        "category": "AI应用",
+        "close": 24.94,
+        "change": -0.6
+      },
+      {
+        "name": "紫光国微",
+        "code": "002049",
+        "category": "AI算力/芯片",
+        "close": 53.3,
+        "change": -0.63
+      }
+    ],
+    "bottom_stocks": [
+      {
+        "name": "晶澳科技",
+        "code": "002459",
+        "category": "储能/绿电",
+        "close": 4.72,
+        "change": -1.26
+      },
+      {
+        "name": "三安光电",
+        "code": "600703",
+        "category": "半导体设备",
+        "close": 6.88,
+        "change": -2.55
+      },
+      {
+        "name": "新宏泽",
+        "code": "002836",
+        "category": "人形机器人",
+        "close": 7.91,
+        "change": -2.71
+      },
+      {
+        "name": "兆易创新",
+        "code": "603986",
+        "category": "AI算力/芯片",
+        "close": 193.02,
+        "change": -2.76
+      },
+      {
+        "name": "五洲新春",
+        "code": "603667",
+        "category": "人形机器人",
+        "close": 56.04,
+        "change": -5.62
+      }
+    ],
+    "total_count": 16,
+    "actual_prices": {
+      "603986": {
+        "close": 193.02,
+        "change_pct": -2.76,
+        "name": "兆易创新"
+      },
+      "002230": {
+        "close": 35.12,
+        "change_pct": 0.14,
+        "name": "科大讯飞"
+      },
+      "002049": {
+        "close": 53.3,
+        "change_pct": -0.63,
+        "name": "紫光国微"
+      },
+      "002415": {
+        "close": 37.25,
+        "change_pct": 2.53,
+        "name": "海康威视"
+      },
+      "603667": {
+        "close": 56.04,
+        "change_pct": -5.62,
+        "name": "五洲新春"
+      },
+      "002836": {
+        "close": 7.91,
+        "change_pct": -2.71,
+        "name": "新宏泽"
+      },
+      "600745": {
+        "close": 7.81,
+        "change_pct": 0.26,
+        "name": "*ST闻泰"
+      },
+      "600703": {
+        "close": 6.88,
+        "change_pct": -2.55,
+        "name": "三安光电"
+      },
+      "600584": {
+        "close": 49.5,
+        "change_pct": 1.71,
+        "name": "长电科技"
+      },
+      "002594": {
+        "close": 77.93,
+        "change_pct": 5.3,
+        "name": "比亚迪"
+      },
+      "002459": {
+        "close": 4.72,
+        "change_pct": -1.26,
+        "name": "晶澳科技"
+      },
+      "600900": {
+        "close": 31.39,
+        "change_pct": 1.19,
+        "name": "长江电力"
+      },
+      "600570": {
+        "close": 24.94,
+        "change_pct": -0.6,
+        "name": "恒生电子"
+      }
+    }
+  }
+}

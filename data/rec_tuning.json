@@ -2,6 +2,7 @@
   "recommended_score_threshold": 60,
   "recommended_hold_days": 1,
   "weak_sectors": [
+    "磁性材料",
     "造纸",
     "超市",
     "铅锌",
@@ -21,6 +22,7 @@
     "中药",
     "装修装饰",
     "医疗器械",
+    "金属制品",
     "光伏设备",
     "电子系统组装",
     "保险",
@@ -31,10 +33,10 @@
     "交通运输",
     "百货"
   ],
-  "total_records": 756,
-  "overall_win_rate": 49.338624338624335,
+  "total_records": 767,
+  "overall_win_rate": 49.152542372881356,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-12-29T20:00:21.307127",
+  "generated_at": "2026-12-30T20:00:23.158661",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -46,20 +48,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 546,
-      "win_count": 279,
-      "win_rate": 51.098901098901095,
-      "avg_change": 0.5093956043956039,
+      "count": 557,
+      "win_count": 283,
+      "win_rate": 50.80789946140036,
+      "avg_change": 0.47055655296229754,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 756,
-      "win_count": 373,
-      "win_rate": 49.338624338624335,
-      "avg_change": 0.27748677248677284
+      "count": 767,
+      "win_count": 377,
+      "win_rate": 49.152542372881356,
+      "avg_change": 0.2526075619295962
     }
   },
   "sector_stats": {
@@ -130,10 +132,10 @@
     "磁性材料": {
       "sector": "磁性材料",
       "sector_name": "",
-      "count": 2,
+      "count": 3,
       "win_count": 0,
       "win_rate": 0.0,
-      "avg_change": -2.54
+      "avg_change": -2.0933333333333333
     },
     "农药": {
       "sector": "农药",
@@ -154,10 +156,10 @@
     "汽车零部件": {
       "sector": "汽车零部件",
       "sector_name": "",
-      "count": 60,
-      "win_count": 43,
-      "win_rate": 71.66666666666667,
-      "avg_change": 1.903
+      "count": 63,
+      "win_count": 44,
+      "win_rate": 69.84126984126983,
+      "avg_change": 1.6588888888888886
     },
     "煤炭开采": {
       "sector": "煤炭开采",
@@ -282,10 +284,10 @@
     "航运": {
       "sector": "航运",
       "sector_name": "",
-      "count": 4,
-      "win_count": 3,
-      "win_rate": 75.0,
-      "avg_change": 0.7475
+      "count": 5,
+      "win_count": 4,
+      "win_rate": 80.0,
+      "avg_change": 0.966
     },
     "光学元件": {
       "sector": "光学元件",
@@ -442,10 +444,10 @@
     "软件开发": {
       "sector": "软件开发",
       "sector_name": "",
-      "count": 12,
-      "win_count": 9,
-      "win_rate": 75.0,
-      "avg_change": 4.105833333333333
+      "count": 14,
+      "win_count": 10,
+      "win_rate": 71.42857142857143,
+      "avg_change": 3.4907142857142857
     },
     "高低压设备": {
       "sector": "高低压设备",
@@ -658,10 +660,10 @@
     "金属制品": {
       "sector": "金属制品",
       "sector_name": "",
-      "count": 2,
+      "count": 3,
       "win_count": 1,
-      "win_rate": 50.0,
-      "avg_change": 1.4999999999999998
+      "win_rate": 33.33333333333333,
+      "avg_change": 0.4533333333333332
     },
     "半导体": {
       "sector": "半导体",
@@ -914,10 +916,10 @@
     "互联网信息服务": {
       "sector": "互联网信息服务",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 1,
-      "win_rate": 100.0,
-      "avg_change": 6.83
+      "win_rate": 50.0,
+      "avg_change": 3.32
     },
     "黄金": {
       "sector": "黄金",
@@ -1018,10 +1020,10 @@
     "IT服务": {
       "sector": "IT服务",
       "sector_name": "",
-      "count": 6,
-      "win_count": 3,
-      "win_rate": 50.0,
-      "avg_change": 0.47666666666666657
+      "count": 7,
+      "win_count": 4,
+      "win_rate": 57.14285714285714,
+      "avg_change": 0.6185714285714284
     },
     "房屋建设": {
       "sector": "房屋建设",
@@ -1274,10 +1276,10 @@
     "公交": {
       "sector": "公交",
       "sector_name": "",
-      "count": 1,
+      "count": 2,
       "win_count": 0,
       "win_rate": 0.0,
-      "avg_change": -1.19
+      "avg_change": -3.715
     },
     "其他纤维": {
       "sector": "其他纤维",

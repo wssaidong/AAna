@@ -1,5 +1,5 @@
 {
-  "date_for": "2026-12-30",
+  "date_for": "2026-12-31",
   "score_threshold": 63,
   "hold_days": 1,
   "weak_sectors": [
@@ -21,11 +21,13 @@
     "电子系统组装",
     "电子零部件制造",
     "电网自动化",
+    "磁性材料",
     "装修装饰",
     "计算机设备",
     "超市",
     "通信配套服务",
     "造纸",
+    "金属制品",
     "钨",
     "铅锌"
   ],
@@ -33,10 +35,8 @@
   "position_base": 50,
   "watchlist": [],
   "cold_sectors": [
-    "互联网信息服务",
-    "公交",
-    "金属制品",
-    "磁性材料"
+    "城轨建设",
+    "涤纶"
   ],
   "tuning_log": [
     {
@@ -45,6 +45,7 @@
       "threshold": 60,
       "hold_days": 1,
       "weak_sectors": [
+        "磁性材料",
         "造纸",
         "超市",
         "铅锌",
@@ -64,6 +65,7 @@
         "中药",
         "装修装饰",
         "医疗器械",
+        "金属制品",
         "光伏设备",
         "电子系统组装",
         "保险",
@@ -83,17 +85,15 @@
       "weak_sectors_added": [],
       "watchlist": [],
       "cold_sectors": [
-        "互联网信息服务",
-        "公交",
-        "金属制品",
-        "磁性材料"
+        "城轨建设",
+        "涤纶"
       ],
       "reasons": [
-        "E. 冷启动盲区: 4 只来自 4 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['互联网信息服务', '公交', '金属制品', '磁性材料']"
+        "E. 冷启动盲区: 2 只来自 2 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['城轨建设', '涤纶']"
       ]
     }
   ],
-  "generated_at": "2026-12-29T16:10:14",
+  "generated_at": "2026-12-30T16:10:14",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
