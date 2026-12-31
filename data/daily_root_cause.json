@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "total_recs": 11,
   "win_count": 0,
   "fail_count": 0,
   "no_data": 11,
   "win_rate": 0,
-  "baseline": 0.1427454150588009,
+  "baseline": 1.3959362094524974,
   "baseline_source": "腾讯实时快照 close-to-close",
   "causes": {
     "A_板块错配": {
@@ -26,36 +26,55 @@
     "D_大盘错配": {
       "hit": false,
       "items": [],
-      "summary": "大盘 +0.14% 正常, 非大盘错配"
+      "summary": "大盘 +1.40% 正常, 非大盘错配"
     },
     "E_冷启动盲区": {
       "hit": true,
       "items": [
         {
-          "code": "600820",
-          "name": "隧道股份",
-          "sector_cn": "城轨建设",
+          "code": "002104",
+          "name": "恒宝股份",
+          "sector_cn": "终端设备",
+          "sector_enum": "unknown",
+          "n": 2,
+          "ret_1d": null,
+          "note": "板块样本 2 < 3"
+        },
+        {
+          "code": "000032",
+          "name": "深桑达Ａ",
+          "sector_cn": "终端设备",
+          "sector_enum": "unknown",
+          "n": 2,
+          "ret_1d": null,
+          "note": "板块样本 2 < 3"
+        },
+        {
+          "code": "600895",
+          "name": "张江高科",
+          "sector_cn": "园区开发",
           "sector_enum": "unknown",
           "n": 1,
           "ret_1d": null,
           "note": "板块样本 1 < 3"
         },
         {
-          "code": "000301",
-          "name": "东方盛虹",
-          "sector_cn": "涤纶",
+          "code": "603330",
+          "name": "天洋新材",
+          "sector_cn": "聚氨酯",
           "sector_enum": "unknown",
           "n": 0,
           "ret_1d": null,
-          "note": "板块 涤纶 (enum=unknown) 未在 sec_stats 里, cold sector risk"
+          "note": "板块 聚氨酯 (enum=unknown) 未在 sec_stats 里, cold sector risk"
         }
       ],
       "watchlist": [],
       "cold_sectors": [
-        "城轨建设",
-        "涤纶"
+        "终端设备",
+        "园区开发",
+        "聚氨酯"
       ],
-      "summary": "2 只命中冷启动板块 (2 个不同板块), 单次冷板块: ['城轨建设', '涤纶']"
+      "summary": "4 只命中冷启动板块 (3 个不同板块), 单次冷板块: ['终端设备', '园区开发', '聚氨酯']"
     }
   },
   "hit_causes": [
@@ -69,11 +88,12 @@
     "watchlist": [],
     "position_delta": -5,
     "reasons": [
-      "E. 冷启动盲区: 2 只来自 2 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['城轨建设', '涤纶']"
+      "E. 冷启动盲区: 4 只来自 3 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['终端设备', '园区开发', '聚氨酯']"
     ],
     "cold_sectors": [
-      "城轨建设",
-      "涤纶"
+      "终端设备",
+      "园区开发",
+      "聚氨酯"
     ]
   }
 }

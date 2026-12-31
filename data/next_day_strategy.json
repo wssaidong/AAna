@@ -1,5 +1,5 @@
 {
-  "date_for": "2026-12-31",
+  "date_for": "2027-01-01",
   "score_threshold": 63,
   "hold_days": 1,
   "weak_sectors": [
@@ -35,8 +35,9 @@
   "position_base": 50,
   "watchlist": [],
   "cold_sectors": [
-    "城轨建设",
-    "涤纶"
+    "终端设备",
+    "园区开发",
+    "聚氨酯"
   ],
   "tuning_log": [
     {
@@ -85,15 +86,16 @@
       "weak_sectors_added": [],
       "watchlist": [],
       "cold_sectors": [
-        "城轨建设",
-        "涤纶"
+        "终端设备",
+        "园区开发",
+        "聚氨酯"
       ],
       "reasons": [
-        "E. 冷启动盲区: 2 只来自 2 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['城轨建设', '涤纶']"
+        "E. 冷启动盲区: 4 只来自 3 个未验证板块, 阈值+3pp + 仓位-5pp, watchlist=[], cold=['终端设备', '园区开发', '聚氨酯']"
       ]
     }
   ],
-  "generated_at": "2026-12-30T16:10:14",
+  "generated_at": "2026-12-31T16:10:13",
   "source_files": {
     "rec_tuning": "rec_tuning.json",
     "daily_root_cause": "daily_root_cause.json"
