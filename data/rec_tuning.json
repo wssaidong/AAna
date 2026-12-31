@@ -33,10 +33,10 @@
     "交通运输",
     "百货"
   ],
-  "total_records": 767,
-  "overall_win_rate": 49.152542372881356,
+  "total_records": 778,
+  "overall_win_rate": 49.742930591259636,
   "_win_rate_threshold": 40.0,
-  "generated_at": "2026-12-30T20:00:23.158661",
+  "generated_at": "2026-12-31T20:00:32.763631",
   "score_band_stats": {
     "60-70": {
       "band": "60-70",
@@ -48,20 +48,20 @@
     },
     "70+": {
       "band": "70+",
-      "count": 557,
-      "win_count": 283,
-      "win_rate": 50.80789946140036,
-      "avg_change": 0.47055655296229754,
+      "count": 568,
+      "win_count": 293,
+      "win_rate": 51.58450704225353,
+      "avg_change": 0.5187852112676051,
       "avg_hold_days": 1.0
     }
   },
   "hold_days_stats": {
     "1": {
       "hold_days": 1,
-      "count": 767,
-      "win_count": 377,
-      "win_rate": 49.152542372881356,
-      "avg_change": 0.2526075619295962
+      "count": 778,
+      "win_count": 387,
+      "win_rate": 49.742930591259636,
+      "avg_change": 0.2908997429305917
     }
   },
   "sector_stats": {
@@ -156,10 +156,10 @@
     "汽车零部件": {
       "sector": "汽车零部件",
       "sector_name": "",
-      "count": 63,
-      "win_count": 44,
-      "win_rate": 69.84126984126983,
-      "avg_change": 1.6588888888888886
+      "count": 65,
+      "win_count": 46,
+      "win_rate": 70.76923076923077,
+      "avg_change": 1.8196923076923075
     },
     "煤炭开采": {
       "sector": "煤炭开采",
@@ -444,10 +444,10 @@
     "软件开发": {
       "sector": "软件开发",
       "sector_name": "",
-      "count": 14,
-      "win_count": 10,
-      "win_rate": 71.42857142857143,
-      "avg_change": 3.4907142857142857
+      "count": 15,
+      "win_count": 11,
+      "win_rate": 73.33333333333333,
+      "avg_change": 3.924
     },
     "高低压设备": {
       "sector": "高低压设备",
@@ -468,10 +468,10 @@
     "白酒": {
       "sector": "白酒",
       "sector_name": "",
-      "count": 11,
-      "win_count": 9,
-      "win_rate": 81.81818181818183,
-      "avg_change": 1.702727272727273
+      "count": 12,
+      "win_count": 10,
+      "win_rate": 83.33333333333334,
+      "avg_change": 1.5833333333333337
     },
     "影视动漫": {
       "sector": "影视动漫",
@@ -532,10 +532,10 @@
     "物流": {
       "sector": "物流",
       "sector_name": "",
-      "count": 8,
-      "win_count": 5,
-      "win_rate": 62.5,
-      "avg_change": 0.38125
+      "count": 9,
+      "win_count": 6,
+      "win_rate": 66.66666666666666,
+      "avg_change": 0.38111111111111107
     },
     "地面兵装": {
       "sector": "地面兵装",
@@ -764,10 +764,10 @@
     "乳品": {
       "sector": "乳品",
       "sector_name": "",
-      "count": 3,
+      "count": 4,
       "win_count": 2,
-      "win_rate": 66.66666666666666,
-      "avg_change": 0.4466666666666666
+      "win_rate": 50.0,
+      "avg_change": 0.33499999999999996
     },
     "工程机械": {
       "sector": "工程机械",
@@ -948,10 +948,10 @@
     "稀土": {
       "sector": "稀土",
       "sector_name": "",
-      "count": 3,
-      "win_count": 3,
+      "count": 5,
+      "win_count": 5,
       "win_rate": 100.0,
-      "avg_change": 2.1866666666666665
+      "avg_change": 1.5459999999999998
     },
     "复合肥": {
       "sector": "复合肥",
@@ -1020,10 +1020,10 @@
     "IT服务": {
       "sector": "IT服务",
       "sector_name": "",
-      "count": 7,
-      "win_count": 4,
-      "win_rate": 57.14285714285714,
-      "avg_change": 0.6185714285714284
+      "count": 8,
+      "win_count": 5,
+      "win_rate": 62.5,
+      "avg_change": 1.2199999999999998
     },
     "房屋建设": {
       "sector": "房屋建设",
@@ -1404,10 +1404,10 @@
     "城轨建设": {
       "sector": "城轨建设",
       "sector_name": "",
-      "count": 1,
-      "win_count": 1,
+      "count": 2,
+      "win_count": 2,
       "win_rate": 100.0,
-      "avg_change": 5.63
+      "avg_change": 3.005
     },
     "生物制品": {
       "sector": "生物制品",
@@ -1472,6 +1472,14 @@
       "win_count": 0,
       "win_rate": 0.0,
       "avg_change": -1.22
+    },
+    "涤纶": {
+      "sector": "涤纶",
+      "sector_name": "",
+      "count": 1,
+      "win_count": 1,
+      "win_rate": 100.0,
+      "avg_change": 1.18
     }
   }
 }
