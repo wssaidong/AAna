@@ -190,12 +190,6 @@
       "name": "紫光国微",
       "records": [
         {
-          "date": "2026-08-13",
-          "change": -0.78,
-          "hit": false,
-          "sector": "semi"
-        },
-        {
           "date": "2026-08-18",
           "change": 0.44,
           "hit": false,
@@ -365,6 +359,12 @@
         },
         {
           "date": "2026-12-31",
+          "change": 6.15,
+          "hit": false,
+          "sector": "ai_chip"
+        },
+        {
+          "date": "2027-01-01",
           "change": 6.15,
           "hit": false,
           "sector": "ai_chip"
@@ -778,12 +778,6 @@
       "name": "新宏泽",
       "records": [
         {
-          "date": "2026-07-29",
-          "change": -0.81,
-          "hit": false,
-          "sector": "robot"
-        },
-        {
           "date": "2026-07-30",
           "change": -0.11,
           "hit": true,
@@ -956,6 +950,12 @@
           "change": -5.51,
           "hit": false,
           "sector": "robot"
+        },
+        {
+          "date": "2027-01-01",
+          "change": 1.39,
+          "hit": true,
+          "sector": "robot"
         }
       ],
       "consecutive_bad": 0
@@ -993,12 +993,6 @@
     "002230": {
       "name": "科大讯飞",
       "records": [
-        {
-          "date": "2026-11-19",
-          "change": 0.39,
-          "hit": true,
-          "sector": "ai_chip"
-        },
         {
           "date": "2026-11-20",
           "change": 1.47,
@@ -1172,6 +1166,12 @@
           "change": 5.32,
           "hit": false,
           "sector": "ai_chip"
+        },
+        {
+          "date": "2027-01-01",
+          "change": 5.32,
+          "hit": false,
+          "sector": "robot"
         }
       ],
       "consecutive_bad": 0
@@ -1648,12 +1648,6 @@
       "name": "海康威视",
       "records": [
         {
-          "date": "2026-11-20",
-          "change": 1.08,
-          "hit": true,
-          "sector": "ai_chip"
-        },
-        {
           "date": "2026-11-23",
           "change": 1.15,
           "hit": true,
@@ -1826,6 +1820,12 @@
           "change": 1.4,
           "hit": true,
           "sector": "ai_app"
+        },
+        {
+          "date": "2027-01-01",
+          "change": 1.4,
+          "hit": true,
+          "sector": "ai_app"
         }
       ],
       "consecutive_bad": 0
@@ -1833,12 +1833,6 @@
     "600570": {
       "name": "恒生电子",
       "records": [
-        {
-          "date": "2026-08-14",
-          "change": -0.04,
-          "hit": true,
-          "sector": "ai_app"
-        },
         {
           "date": "2026-08-17",
           "change": 0.55,
@@ -2012,6 +2006,12 @@
           "change": 5.61,
           "hit": false,
           "sector": "ai_app"
+        },
+        {
+          "date": "2027-01-01",
+          "change": 5.61,
+          "hit": false,
+          "sector": "ai_app"
         }
       ],
       "consecutive_bad": 0
@@ -2019,12 +2019,6 @@
     "600745": {
       "name": "*ST闻泰",
       "records": [
-        {
-          "date": "2026-07-28",
-          "change": 2.09,
-          "hit": true,
-          "sector": "robot"
-        },
         {
           "date": "2026-07-29",
           "change": 0.54,
@@ -2197,6 +2191,12 @@
           "date": "2026-12-25",
           "change": -7.45,
           "hit": false,
+          "sector": "robot"
+        },
+        {
+          "date": "2027-01-01",
+          "change": -1.28,
+          "hit": true,
           "sector": "robot"
         }
       ],
@@ -2392,12 +2392,6 @@
       "name": "XD兆易创",
       "records": [
         {
-          "date": "2026-08-04",
-          "change": -0.37,
-          "hit": false,
-          "sector": "ai_chip"
-        },
-        {
           "date": "2026-08-05",
           "change": -0.55,
           "hit": true,
@@ -2569,6 +2563,12 @@
           "date": "2026-12-31",
           "change": 0.93,
           "hit": true,
+          "sector": "ai_chip"
+        },
+        {
+          "date": "2027-01-01",
+          "change": 0.93,
+          "hit": false,
           "sector": "ai_chip"
         }
       ],
@@ -2890,11 +2890,6 @@
       "name": "人形机器人",
       "records": [
         {
-          "date": "2026-07-29",
-          "avg_change": -0.12333333333333334,
-          "hit_rate": 0.0
-        },
-        {
           "date": "2026-07-30",
           "avg_change": 0.5166666666666666,
           "hit_rate": 66.66666666666666
@@ -3038,17 +3033,17 @@
           "date": "2026-12-25",
           "avg_change": -4.673333333333333,
           "hit_rate": 0.0
+        },
+        {
+          "date": "2027-01-01",
+          "avg_change": 1.8099999999999998,
+          "hit_rate": 66.66666666666666
         }
       ]
     },
     "ai_app": {
       "name": "AI应用",
       "records": [
-        {
-          "date": "2026-08-14",
-          "avg_change": 0.035,
-          "hit_rate": 100.0
-        },
         {
           "date": "2026-08-17",
           "avg_change": 0.23000000000000004,
@@ -3193,17 +3188,17 @@
           "date": "2026-12-31",
           "avg_change": 3.505,
           "hit_rate": 50.0
+        },
+        {
+          "date": "2027-01-01",
+          "avg_change": 3.505,
+          "hit_rate": 50.0
         }
       ]
     },
     "ai_chip": {
       "name": "AI算力/芯片",
       "records": [
-        {
-          "date": "2026-08-07",
-          "avg_change": 0.3525,
-          "hit_rate": 0.0
-        },
         {
           "date": "2026-08-10",
           "avg_change": 0.13,
@@ -3348,12 +3343,16 @@
           "date": "2026-12-31",
           "avg_change": 4.133333333333334,
           "hit_rate": 33.33333333333333
+        },
+        {
+          "date": "2027-01-01",
+          "avg_change": 3.54,
+          "hit_rate": 0.0
         }
       ]
     }
   },
   "updated": [
-    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
@@ -3375,6 +3374,7 @@
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
   ]
 }
