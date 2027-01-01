@@ -72,7 +72,13 @@ class StrategyPolicy:
     breadth_block: float = 44.0      # ≤ 此值 → 不开仓
     breadth_full: float = 60.0       # ≥ 此值 → 满仓
     # 策略模式：v2.4_score = 尾盘评分池（现状）；v2.7_structure = 强势结构池（策略B）
+    # v2.8 = 情绪高潮 + 首板结构（T+3 胜率实测 81.5%，代价是极低频：10 个出手日/372 日）
     strategy_mode: str = "v2.4_score"
+    # ── v2026-12-30 新增：v2.8 档位 ────────────────────────────────
+    # 三档阈值由 backtest/run_strategy_v28_sweep.py 在**固定 120 成分池**标定；
+    # 见 scripts/strategy_v28.py 的 PROFILES（v2.8 / v2.8-tight / v2.8-relaxed）
+    v28_profile: str = "v2.8"
+    v28_enabled: bool = False        # 默认关：v2.8 是极低频策略，需显式开启
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -87,6 +93,8 @@ class StrategyPolicy:
             "breadth_block": self.breadth_block,
             "breadth_full": self.breadth_full,
             "strategy_mode": self.strategy_mode,
+            "v28_profile": self.v28_profile,
+            "v28_enabled": self.v28_enabled,
         }
 
 

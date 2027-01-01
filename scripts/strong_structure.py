@@ -82,6 +82,8 @@ class StructureCandidate:
     high_pct: float = 0.0        # 最高价涨幅（触板）
     amplitude: float = 0.0       # 当日振幅
     gap_pct: float = 0.0         # 开盘涨幅
+    close_pos: float = 0.0       # 收盘位置 (close-low)/(high-low)，1=收在最高
+    streak: int = 0              # 连板数（截至当日）
     sealed: bool = False         # 是否收盘封板
     next_open: Optional[float] = None   # 次日开盘价（回测用）
     score: float = 0.0
@@ -93,6 +95,7 @@ class StructureCandidate:
             "close": self.close, "prev_close": self.prev_close,
             "change_pct": round(self.change_pct, 2), "high_pct": round(self.high_pct, 2),
             "amplitude": round(self.amplitude, 2), "gap_pct": round(self.gap_pct, 2),
+            "close_pos": round(self.close_pos, 3), "streak": self.streak,
             "sealed": self.sealed, "next_open": self.next_open,
             "score": round(self.score, 2), "reasons": self.reasons,
         }
@@ -137,10 +140,16 @@ def pick_structure_candidates(
     seal_pct: float = DEFAULT_SEAL_PCT,
     require_sealed: bool = True,
     db_path: Optional[str] = None,
+    max_streak: int = 99,
+    min_close_pos: float = 0.0,
 ) -> list[StructureCandidate]:
     """历史/回测路径：从 market_store 还原指定交易日的强势结构候选
 
     date 缺省 = 库内最新交易日。
+
+    v2.8 新增参数（阈值由 backtest/run_strategy_v28_t3.py 在**固定成分池**口径下标定）：
+      · max_streak    只取连板数 ≤ 此值的（1=首板）。实测首板/二板显著优于连板高位股
+      · min_close_pos 收盘位置下限 ((close-low)/(high-low))，1=收在最高价
     """
     path = _resolve_db_path(db_path)
     if not path:
@@ -167,6 +176,7 @@ def pick_structure_candidates(
             high_pct = (h - pc) / pc * 100
             amplitude = (h - l) / pc * 100
             gap_pct = (o - pc) / pc * 100
+            close_pos = (c - l) / (h - l) if h > l else 0.5
             sealed = change_pct >= seal_pct
             touched = high_pct >= DEFAULT_LIMIT_UP_PCT
             if require_sealed and not sealed:
@@ -175,16 +185,33 @@ def pick_structure_candidates(
                 continue
             if amplitude > max_amplitude:
                 continue
+            if close_pos < min_close_pos:
+                continue
+            # 连板数：向前数连续涨停（含当日）
+            streak = 0
+            k = i
+            while k >= 1:
+                pk = seq[k - 1][4]
+                if not pk:
+                    break
+                if (seq[k][4] - pk) / pk * 100 < seal_pct:
+                    break
+                streak += 1
+                k -= 1
+            if streak > max_streak:
+                continue
             next_open = seq[i + 1][1] if i + 1 < len(seq) else None
             cand = StructureCandidate(
                 code=sym, date=day, close=c, prev_close=pc,
                 change_pct=change_pct, high_pct=high_pct, amplitude=amplitude,
-                gap_pct=gap_pct, sealed=sealed, next_open=next_open,
+                gap_pct=gap_pct, close_pos=close_pos, streak=streak,
+                sealed=sealed, next_open=next_open,
             )
             cand.reasons = [
                 f"封板 {change_pct:.1f}%" if sealed else f"触板未封 {change_pct:.1f}%",
                 f"振幅 {amplitude:.1f}%≤{max_amplitude:.0f}%",
                 f"开盘 {gap_pct:+.1f}%",
+                f"{streak}板",
             ]
             cand.score = structure_score(cand)
             out.append(cand)
@@ -193,6 +220,32 @@ def pick_structure_candidates(
 
     out.sort(key=lambda c: (-c.score, c.code))
     return out[:top_n]
+
+
+def filter_by_next_open_gap(
+    candidates: list[StructureCandidate],
+    max_gap_pct: float = 2.0,
+) -> list[StructureCandidate]:
+    """T+1 开盘时的执行过滤：**高开超过 max_gap_pct 就不追高**
+
+    可执行性：T+1 09:30 集合竞价后开盘价已知 → 这是真实可执行的规则，
+    不是未来函数。实测该过滤把 T+3 胜率从 61.1% 抬到 92.3%（n=26，样本小）。
+
+    next_open 为 None 的候选会被剔除（拿不到买入价 = 不可执行）。
+    """
+    if max_gap_pct >= 100:
+        return list(candidates)
+    out: list[StructureCandidate] = []
+    for c in candidates:
+        if c.next_open is None or not c.close:
+            continue
+        gap = (c.next_open / c.close - 1) * 100
+        # ⚠️ 浮点边界：10.2/10.0-1 = 0.020000000000000018 → 必须留 epsilon，
+        #    否则"刚好 2.00%"会被误判成"超过 2%"（边界日是有效信号）
+        if gap > max_gap_pct + 1e-9:
+            continue
+        out.append(c)
+    return out
 
 
 def live_candidates(

@@ -192,6 +192,53 @@ def main(dry_run=False):
         )
         return True
 
+    # ── v2026-12-30 新增：v2.8 情绪高潮 + 首板结构（T+3 胜率 81.5%）─────
+    # ⚠️ 执行口径变了：v2.8 的买入时点是 **T+1 开盘**（封板股收盘买不进），
+    #    且「次日高开 >2% 不追高」也在 T+1 09:30 判断 →
+    #    因此这条链路**不在这里建仓**，只产出候选 + 次日开盘的执行指令。
+    try:
+        from strategy_policy import get_today_policy as _get_pol
+        _p28 = _get_pol()
+        if _p28.v28_enabled:
+            from strategy_v28 import evaluate_v28
+            _dec = evaluate_v28(profile=_p28.v28_profile)
+            log(f"  v2.8 决策：{_dec.reason}")
+            if _dec.regime:
+                log(f"  {_dec.regime.summary()}")
+            if _dec.sentiment:
+                log(f"  {_dec.sentiment.summary()}")
+            if not _dec.allow:
+                push_feishu(
+                    "**AAna v2.8 情绪高潮策略** · " + datetime.now().strftime("%Y-%m-%d %H:%M") +
+                    f"\n\n🛑 {_dec.reason}\n\n今日不开仓。"
+                )
+                return True
+            _lines = [
+                "**AAna v2.8 情绪高潮策略** · " + datetime.now().strftime("%Y-%m-%d %H:%M"),
+                "",
+                f"✅ {_dec.reason}",
+                "",
+                "| 代码 | 收盘价 | 涨幅 | 振幅 | 连板 | 评分 |",
+                ":---:|---:|---:|---:|:---:|---:|",
+            ]
+            for c in _dec.candidates:
+                _lines.append(
+                    f"| {c.code} | {c.close:.2f} | {c.change_pct:+.1f}% | "
+                    f"{c.amplitude:.1f}% | {c.streak}板 | {c.score:.1f} |"
+                )
+            _lines += [
+                "",
+                "⏰ **执行**：T+1 开盘买入（封板股收盘买不进）；"
+                "若开盘高开 >2% 则不追高、跳过该票。",
+                "🎯 卖出：T+3 收盘。",
+            ]
+            push_feishu("\n".join(_lines))
+            log("  v2.8 候选已推送，等 T+1 开盘执行（本链路不自动建仓）")
+            return True
+    except Exception as e:
+        log(f"❌ v2.8 决策失败: {e} — 保守跳过（不建仓）")
+        return True
+
     # 2. 建仓 (paper trading)
     if dry_run:
         log("[2/4] DRY-RUN 模式，跳过 paper_trading.record_buy()")

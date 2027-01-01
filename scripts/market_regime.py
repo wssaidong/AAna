@@ -36,6 +36,7 @@ from __future__ import annotations
 import os
 import sqlite3
 import statistics
+from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Optional
@@ -57,6 +58,10 @@ LIMIT_DOWN_PCT = -9.8
 _panel_cache: dict[str, tuple[float, list[str]]] = {}
 # 固定池等权指数序列缓存（按 DB mtime 失效）—— 回测按日循环时避免反复全表扫描
 _index_cache: dict[str, tuple[float, list[str], list[str], dict[str, float]]] = {}
+# 固定池完整收盘历史缓存 {date: {symbol: close}}
+# ⚠️ 必须缓存**完整历史**：连板高度要向前数连续的涨停，
+#    若按固定天数窗口取数，窗口边缘会把连板截断（口径与回测扫描不一致 → 阈值失效）。
+_panel_closes_cache: dict[str, tuple[float, list[str], dict[str, dict[str, float]]]] = {}
 
 
 @dataclass
@@ -282,6 +287,173 @@ def compute_regime(
             index_above_ma=above,
             universe_size=len(rets), panel_size=len(panel),
             source="store", notes=[note] if note else [],
+        )
+    finally:
+        conn.close()
+
+
+@dataclass
+class MarketSentiment:
+    """市场情绪快照 —— v2.8 情绪高潮闸门的输入
+
+    口径与 MarketRegime **完全一致**（同一固定成分池、同一 qfq 复权），
+    阈值标定见 backtest/run_strategy_v28_t3.py。
+    """
+
+    date: str
+    limit_up_count: int = 0            # 固定池当日涨停家数
+    max_streak_height: int = 0         # 固定池最高连板高度（连板情绪标杆）
+    prev_limit_up_premium: Optional[float] = None   # 昨日涨停股今日平均涨幅（打板赚钱效应）
+    universe_size: int = 0
+    panel_size: int = 0
+    source: str = "store"              # store | unavailable
+    notes: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "date": self.date, "limit_up_count": self.limit_up_count,
+            "max_streak_height": self.max_streak_height,
+            "prev_limit_up_premium": self.prev_limit_up_premium,
+            "universe_size": self.universe_size, "panel_size": self.panel_size,
+            "source": self.source, "notes": self.notes,
+        }
+
+    def summary(self) -> str:
+        if self.source == "unavailable":
+            return f"[情绪] ❌ 数据不可用 ({self.date}) → {'; '.join(self.notes) or '未知原因'}"
+        prem = "—" if self.prev_limit_up_premium is None else f"{self.prev_limit_up_premium:+.2f}%"
+        return (f"[情绪] 涨停 {self.limit_up_count} 家 | 最高连板 {self.max_streak_height} 板 "
+                f"| 昨日涨停今日溢价 {prem} | 样本 {self.universe_size}/{self.panel_size}")
+
+
+def _panel_close_history(
+    conn: sqlite3.Connection, panel: list[str]
+) -> dict[str, dict[str, float]]:
+    """固定池的完整收盘历史 {date: {symbol: close}}（按 DB mtime 缓存）"""
+    path = conn.execute("PRAGMA database_list").fetchone()[2]
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        mtime = 0.0
+    cached = _panel_closes_cache.get(path)
+    if cached and cached[0] == mtime and cached[1] == panel:
+        return cached[2]
+
+    ph = ",".join("?" * len(panel))
+    rows = conn.execute(
+        f"SELECT date, symbol, close FROM stock_daily WHERE adjust='qfq' AND symbol IN ({ph}) "
+        "ORDER BY date, symbol", panel,
+    ).fetchall()
+    hist: dict[str, dict[str, float]] = defaultdict(dict)
+    for d, s, c in rows:
+        if c:
+            hist[d][s] = c
+    _panel_closes_cache[path] = (mtime, panel, hist)
+    return hist
+
+
+def compute_sentiment(
+    date: Optional[str] = None,
+    db_path: Optional[str] = None,
+    panel_size: int = DEFAULT_PANEL_SIZE,
+    lookback_days: int = 40,
+) -> MarketSentiment:
+    """计算指定交易日的市场情绪（固定成分池口径）
+
+    三个指标：
+      · limit_up_count        当日涨停家数（打板情绪的广度）
+      · max_streak_height     市场最高连板高度（情绪标杆）
+      · prev_limit_up_premium 昨日涨停股今日平均涨幅（打板赚钱效应）
+    """
+    day = date or datetime.now().strftime("%Y-%m-%d")
+    path = _resolve_db_path(db_path)
+    if not path:
+        return MarketSentiment(date=day, source="unavailable",
+                               notes=["market_store.db 不存在，无法计算情绪"])
+    try:
+        conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    except sqlite3.Error as exc:
+        return MarketSentiment(date=day, source="unavailable",
+                               notes=[f"打开 market_store 失败: {exc}"])
+
+    try:
+        panel = _fixed_panel(conn, panel_size)
+        if not panel:
+            return MarketSentiment(date=day, source="unavailable", notes=["固定成分池为空"])
+
+        ph = ",".join("?" * len(panel))
+        avail = [r[0] for r in conn.execute(
+            f"SELECT DISTINCT date FROM stock_daily WHERE adjust='qfq' AND symbol IN ({ph}) "
+            "ORDER BY date DESC LIMIT 400", panel).fetchall()]
+        if not avail:
+            return MarketSentiment(date=day, source="unavailable", notes=["固定池无行情"])
+
+        note = ""
+        if day not in avail:
+            day = avail[0]
+            note = f"请求日无行情，回退到库内最新交易日 {day}"
+        idx = avail.index(day)
+        prev_day = avail[idx + 1] if idx + 1 < len(avail) else None
+
+        # 完整历史（连板高度要向前数，不能被窗口截断）
+        hist = _panel_close_history(conn, panel)
+        dates_sorted = sorted(hist)
+
+        max_streak = 0
+        limit_up: list[str] = []
+        prev_limit_up: list[str] = []
+        n_used = 0
+        for sym in panel:
+            seq = [(d, hist[d][sym]) for d in dates_sorted if sym in hist[d]]
+            if len(seq) < 2:
+                continue
+            chg: list[tuple[str, float]] = []
+            for k in range(1, len(seq)):
+                pc = seq[k - 1][1]
+                chg.append((seq[k][0], (seq[k][1] - pc) / pc * 100 if pc else 0.0))
+            if not chg:
+                continue
+            # 连板高度：截至 day（含）为止的连续涨停数（完整历史，不受窗口截断）
+            streak = 0
+            for d, c in reversed(chg):
+                if d > day:
+                    continue
+                if c >= LIMIT_UP_PCT:
+                    streak += 1
+                else:
+                    break
+            if streak > max_streak:
+                max_streak = streak
+            for d, c in chg:
+                if d == day:
+                    n_used += 1
+                    if c >= LIMIT_UP_PCT:
+                        limit_up.append(sym)
+                    break
+            if prev_day:
+                for d, c in chg:
+                    if d == prev_day:
+                        if c >= LIMIT_UP_PCT:
+                            prev_limit_up.append(sym)
+                        break
+
+        # 昨日涨停股今日平均涨幅（打板赚钱效应）
+        premium: Optional[float] = None
+        if prev_limit_up and day in hist:
+            rets: list[float] = []
+            for sym in prev_limit_up:
+                pc = hist.get(prev_day, {}).get(sym)
+                c = hist.get(day, {}).get(sym)
+                if pc and c:
+                    rets.append((c - pc) / pc * 100)
+            if rets:
+                premium = statistics.mean(rets)
+
+        return MarketSentiment(
+            date=day, limit_up_count=len(limit_up), max_streak_height=max_streak,
+            prev_limit_up_premium=round(premium, 3) if premium is not None else None,
+            universe_size=n_used, panel_size=len(panel), source="store",
+            notes=[note] if note else [],
         )
     finally:
         conn.close()
