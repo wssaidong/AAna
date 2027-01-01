@@ -1906,19 +1906,76 @@ def _defensive_strong_industries(industry):
     return "行业涨跌数据缺失，无法确认防御方向强弱"
 
 
+def _true_bottom_rows(industry):
+    """跌幅榜里**真正下跌**的板块行（change_pct < 0）。
+
+    ⚠️ **2026-12-31 新增（v1.60）**: 跌幅榜是**相对排序**（涨得最少的排
+    前面），普涨日里末位可能**全为正数** —— 所有"领跌/杀跌"类判断必须
+    先过这道符号闸门。v1.49 已在**展示层**与 `_defensive_weak_industries()`
+    修过同族问题，但本 helper（建议层的领跌方向）**从未修** → 半年后
+    以同型缺陷暴露（见 `_growth_bottom_industries()`）。
+    """
+    rows = _industry_bottom_rows(industry or {})
+    return [r for r in rows if float(r.get("change_pct", 0)) < 0]
+
+
 def _growth_bottom_industries(industry):
-    """成长方向今日**领跌**板块（数据驱动，不写死板块名）。
+    """今日**领跌**板块（数据驱动，不写死板块名）。
 
     v1.29 的建议写死"杀跌中的半导体/元件等成长板块"—— 那是 2026-10-26 当天的
     真实板块名，写死在代码里会在别的日子**说错**（2026-11-03 领跌的是
     元件/半导体/电子化学品/通信设备/自动化设备，恰好撞上，但不可依赖）。
+
+    ⚠️ **2026-12-31 新增（v1.60）**: 旧实现**无条件**把 bottom 榜前 3 条
+    称作「今日跌幅榜集中在 …」—— 跌幅榜是**相对排序**，普涨日里末位可能
+    **全为正数**。2026-12-31 实测（腾讯申万一级 31 个板块，**30 涨 1 跌**）：
+    旧输出「今日跌幅榜集中在 银行 -1.64% / 家用电器 **+0.08%** /
+    食品饮料 **+0.11%**」→ 把**上涨**板块挂上「跌幅榜」标签，与**同屏**
+    「涨幅榜末位（相对排序，非跌幅榜）… 正数表示该板块仍在上涨」
+    **直接打架**（v1.49 同族：v1.49 修了展示层与"走弱"侧，却漏掉本 helper）。
+    修复: 只把**真正下跌**（change_pct < 0）的板块称作跌幅榜；
+    若末位全为正 → 如实说「今日无板块收跌」，绝不把上涨板块说成领跌。
     """
     ind = industry or {}
     bottom = _industry_bottom_rows(ind)
+    down = [r for r in bottom if float(r.get("change_pct", 0)) < 0]
+    if down:
+        names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in down[:3])
+        return f"今日跌幅榜集中在 {names}"
     if bottom:
         names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in bottom[:3])
-        return f"今日跌幅榜集中在 {names}"
+        return f"今日无板块收跌（涨幅榜末位仍为正：{names}）"
     return "行业跌幅榜数据缺失，无法定位领跌方向"
+
+
+def _kill_zone_note(industry):
+    """「属杀跌重灾区，勿抄底」提示 —— **仅当确有板块收跌**时给出。
+
+    ⚠️ **2026-12-31 新增（v1.60）**: 旧代码在杀跌类分支无条件追加
+    「{跌幅榜} 属杀跌重灾区，勿抄底」—— 若跌幅榜末位其实**全为正数**
+    （普涨日的相对排序），这句话会劝用户回避**当日涨得最好**的板块。
+    修复: 无收跌板块时**不说**这句话（返回空串）。
+    """
+    if not _true_bottom_rows(industry):
+        return ""
+    return f"{_growth_bottom_industries(industry)} 属杀跌重灾区，勿抄底"
+
+
+def _drag_direction_note(industry):
+    """当日**真正收跌**的方向（普涨日专用：如实说唯一拖累 / 无拖累）。
+
+    ⚠️ **2026-12-31 新增（v1.60）**: 普涨日的建议段需要点名当日拖累方向，
+    但**不能**把相对排序末位的**上涨**板块说成拖累。
+    """
+    down = _true_bottom_rows(industry)
+    if down:
+        names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in down[:3])
+        return f"今日真正收跌方向：{names}"
+    bottom = _industry_bottom_rows(industry or {})
+    if bottom:
+        names = " / ".join(f"{r['name']} {r['change_pct']:+.2f}%" for r in bottom[:3])
+        return f"今日无板块收跌（涨幅榜末位仍为正：{names}），无拖累方向"
+    return "行业涨跌数据缺失，无法定位拖累方向"
 
 
 def _growth_top_branch_names(industry, n=3):
@@ -2589,11 +2646,41 @@ def classify_market_feature(market_avg, sh_pct, cyb_pct, kc50_pct, gap_rows,
     if _bd and market_avg > -3.0 and "极端情绪日" not in base:
         if base in ("➡️ 震荡", "📉 震荡偏弱"):
             # bland 标签直接替换 —— "震荡"与"77/89 板块普涨"自相矛盾
-            base = (f"📊 指数走平但板块面普涨型（{_bd['up']}/{_bd['total']} "
-                    f"个板块收涨，仅 {_bd['down']} 个收跌）")
+            # ⚠️ **2026-12-31 新增（v1.60）**: "指数走平"是**写死**的措辞 ——
+            # 只在指数真的走平时成立。2026-12-31 实测四大核心均值 **+1.40%**
+            # （上证 +0.76% / 深证 +1.68% / 创业板 +1.45% / 科创50 +1.69%），
+            # 旧标签仍写「指数走平」→ 与**同屏**打印的指数数字**方向打架**。
+            # 修复: 按 market_avg 方向分流（与 v1.53 塌陷层的方向分流对称）。
+            if market_avg >= 0.5:
+                base = (f"📈 板块面普涨 + 指数同步走强型（{_bd['up']}/{_bd['total']} "
+                        f"个板块收涨，仅 {_bd['down']} 个收跌）")
+            else:
+                base = (f"📊 指数走平但板块面普涨型（{_bd['up']}/{_bd['total']} "
+                        f"个板块收涨，仅 {_bd['down']} 个收跌）")
         else:
             base += (f" + 板块面普涨（{_bd['up']}/{_bd['total']} 个板块收涨）")
     return base
+
+
+def _attr_heading(mode, label):
+    """偏差归因标题 —— 避免"④-a 模式④-a …"这样把模式号印两遍。
+
+    ⚠️ **2026-12-31 新增（v1.60）**: `classify_pool_failure_mode()` 返回的
+    `mode` 是短码（"④-a"），`label` **自身已带「模式④-a …」前缀** →
+    旧渲染 `f"{mode} {label}"` 在**每一份**战报里输出
+    「偏差归因：④-a 模式④-a 健康中等命中（跑赢大盘）」，模式号重复。
+    纯展示层缺陷（不影响任何判定），但每份战报都会印。
+    """
+    mode = (mode or "").strip()
+    label = (label or "").strip()
+    if not mode:
+        return label
+    if not label:
+        return mode
+    # label 已自带模式前缀（如"模式④-a …"）→ 不再重复短码
+    if label.startswith("模式"):
+        return label
+    return f"{mode} {label}"
 
 
 def _alpha_zone(alpha):
@@ -4417,11 +4504,30 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
             # 与同花顺 90 / 东财 496 粒度不同 → 必须披露口径，
             # 否则用户会拿申万一级的"电子 +6.66%"去和同花顺的
             # "半导体 +7.56%"直接比大小（不同口径，不可比）。
+            # ⚠️ **2026-12-31 新增（v1.60）**: 旧文案**写死**「同花顺亦被 WAF
+            # 拦截」—— 但当日真实原因是 `No module named 'akshare.stock_feature'`
+            # （依赖缺失），跟 WAF 无关。把**原因说错**会让用户去排查 WAF/换 IP，
+            # 而真正要做的是装依赖。修复: 按真实错误分流措辞。
+            _ths_err = industry.get("error", "") or ""
+            # ⚠️ 2026-12-31 新增（v1.60）: 错误串里含完整 URL + 查询参数（实测
+            # 单行 ~1KB），直接塞进飞书消息会把「行业今日全貌」整段撑爆 → 只
+            # 保留**结论部分**（去掉长 URL/查询串），细节留在 stdout 日志里。
+            _err_short = re.sub(r"https?://\S+", "<url>", _ths_err)
+            _err_short = re.sub(r"\s+", " ", _err_short).strip()
+            if len(_err_short) > 140:
+                _err_short = _err_short[:137] + "…"
+            if "No module named" in _ths_err or "ModuleNotFound" in _ths_err:
+                _ths_why = f"同花顺兜底不可用（**依赖缺失**，非 WAF）"
+            elif "WAF" in _ths_err:
+                _ths_why = f"同花顺亦被 WAF 拦截"
+            else:
+                _ths_why = f"同花顺兜底亦失败"
+            _ths_why += f": {_err_short or '原因未知'}"
             md += (f"> 口径：东财行业板块不可用，已降级**腾讯行业（申万一级，"
                    f"{industry.get('returned', 0)}/{industry.get('universe', 0)} 个）**。"
                    f"⚠️ 申万一级只有 31 个板块，**粒度比同花顺 90 / 东财 496 粗**，"
                    f"板块名与涨跌幅**不可与其它口径直接对比**"
-                   f"（同花顺亦被 WAF 拦截: {industry.get('error', '无数据')}）。\n")
+                   f"（{_ths_why}）。\n")
         else:
             md += (f"> 口径：已分页拉取 {industry.get('returned', 0)}/{industry.get('universe', 0)} "
                    f"个行业板块（m:90+t:2 全量）。")
@@ -4548,7 +4654,7 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         md += f"- vs 四大核心指数均值 {market_avg:+.2f}% 超额：**{avg - market_avg:+.2f}pp**\n"
         # ⚠️ v1.32 候选池偏差归因（skill 交付物 #2: 命中率 vs 预期 + 偏差归因）
         if pool_mode:
-            md += f"\n🔍 **偏差归因：{pool_mode} {pool_label}**\n"
+            md += f"\n🔍 **偏差归因：{_attr_heading(pool_mode, pool_label)}**\n"
             if pool_attr:
                 md += f"- {pool_attr}\n"
             # ⚠️ v1.37（2026-11-10）: 概念级主线命中明细 —— 让用户看到
@@ -4618,7 +4724,7 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
             # 这一关键结构，只能自己从表格里推。
             if t1_mode:
                 md += (f"\n🔍 **偏差归因（{prev_date} 盘前池 → 今日收盘）："
-                       f"{t1_mode} {t1_label}**\n")
+                       f"{_attr_heading(t1_mode, t1_label)}**\n")
                 if t1_attr:
                     md += f"- {t1_attr}\n"
                 if t1_theme_detail:
@@ -4651,16 +4757,18 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         # 推送格式"第 3 条是防御方向"。
         # 2026-11-25 实测: 全市场仅 4/90 板块收涨（医药商业/旅游及酒店/中药/零售，
         # 全是消费医药链），当日真正逆势的方向**必须**给出。
-        md += (f"3️⃣ **防御方向：** {_defensive_direction_crash_day(industry)}；"
-               f"同时 {_growth_bottom_industries(industry)} 属杀跌重灾区，勿抄底\n")
+        _kz = _kill_zone_note(industry)
+        md += (f"3️⃣ **防御方向：** {_defensive_direction_crash_day(industry)}"
+               + (f"；同时 {_kz}\n" if _kz else "\n"))
         md += (f"　　**主线（低置信度）：** 观察{', '.join(themes[:4])}龙头次日溢价 —— "
                f"{_main_line_note(themes, ct, hot_count)}\n")
     elif market_avg < -3.0:
         md += f"1️⃣ **大盘性质：** ⚠️ 极端情绪日！四大指数平均 {market_avg:+.2f}%，关注明日缩量止跌信号\n"
         md += f"2️⃣ **回避：** {_chase_band_hint(hit_rows)}（系统性杀跌时回吐最明显）\n"
         # ⚠️ 2026-11-25 新增（v1.45）: 补防御方向（数据驱动），同 v1.45 修复。
-        md += (f"3️⃣ **防御方向：** {_defensive_direction_crash_day(industry)}；"
-               f"{_growth_bottom_industries(industry)} 属杀跌重灾区，勿抄底\n")
+        _kz = _kill_zone_note(industry)
+        md += (f"3️⃣ **防御方向：** {_defensive_direction_crash_day(industry)}"
+               + (f"；{_kz}\n" if _kz else "\n"))
     elif max_delta >= 3.5:
         md += f"1️⃣ **大盘性质：** 📈 假平稳真急涨型！最大正时点差 {max_delta:+.2f}pp，14:45 谨慎判断被收盘强势推翻；明日先验量能，避免高潮追涨\n"
         md += f"2️⃣ **主线持续性：** {', '.join(themes[:3])}龙头若高开不回落且成交不萎缩50%，反弹结构延续；集体低开则防一日游\n"
@@ -4684,9 +4792,10 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
         # （国有大型银行Ⅲ +2.39% / 股份制银行Ⅲ +1.05% / 电信运营商 +1.46%，
         # 而全市场 89/90 板块下跌），不给防御方向等于把当日唯一有效的
         # 结构信息丢掉。且必须**数据驱动**（v1.31/v1.33/v1.35 三次踩坑纪律）。
+        _kz = _kill_zone_note(industry)
         md += (f"3️⃣ **防御方向：** {_defensive_strong_industries(industry)} —— "
-               f"今日是**跌多涨少**的结构，防御板块相对抗跌即为当日有效方向；"
-               f"同时 {_growth_bottom_industries(industry)} 属杀跌重灾区，勿抄底\n")
+               "今日是**跌多涨少**的结构，防御板块相对抗跌即为当日有效方向"
+               + (f"；同时 {_kz}\n" if _kz else "\n"))
         md += (f"　　**主线（低置信度）：** 关注{', '.join(themes[:3])}能否扛住杀跌 —— "
                f"{_main_line_note(themes, ct, hot_count)}\n")
     elif (flip := _find_v_flip(gap_rows, market_avg)) is not None:
@@ -4743,7 +4852,8 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
             _heat_dir = "热度方向分化"
         md += (f"2️⃣ **主线持续性：** {', '.join(_top3)} {_heat_dir}"
                f"（对比 {comparison_date or '上期'}），"
-               f"延续条件：龙头不跌停、成交不萎缩50%；{_growth_bottom_industries(industry)}，"
+               f"延续条件：龙头不跌停、成交不萎缩50%；"
+               f"{_drag_direction_note(industry)}，"
                f"先看企稳再接\n")
         # ⚠️ **2026-12-22 修订（v1.56）**: 旧文案写死「不追昨日+4%强势股」——
         # ① **写死**的阈值与当日候选池真实 baseline 无关（v1.45 同型缺陷）；
@@ -4830,7 +4940,7 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
                f"{market_avg:+.2f}%；杀跌**高度集中在创业板成长链**而非全市场普跌，"
                f"明日看点是创业板链能否止跌、主板红利抗跌能否延续\n")
         md += (f"2️⃣ **主线持续性：** {', '.join(themes[:3])} — 延续条件：龙头不跌停、"
-               f"成交不萎缩50%；{_growth_bottom_industries(industry)}，"
+               f"成交不萎缩50%；{_drag_direction_note(industry)}，"
                f"先看企稳再接\n")
         md += (f"3️⃣ **防御方向：** {_defensive_direction_crash_day(industry)}；"
                f"回避创业板成长链的追跌反弹，{_pool_advice_line(hit_rows, positives, avg, sh_pct, t1)}，"
@@ -4867,12 +4977,33 @@ def format_feishu(date_str, indices, themes, ct, cy, hit_rows,
             # 但 77/89 板块收涨（86.5%），指数只是被半导体链（科创50 -1.10%）
             # 拖住。旧文案「上证 +0.10%，震荡」与同屏「板块面普涨」打架，
             # 会让用户误以为今天是个没方向的日子而错过主线。
-            md += (f"1️⃣ **大盘：** 📊 指数走平但板块面普涨 —— 上证 {sh_pct:+.2f}%，"
-                   f"四大核心均值 {market_avg:+.2f}%，但全市场 {_bd_fb['up']}/"
-                   f"{_bd_fb['total']} 个板块收涨（仅 {_bd_fb['down']} 个收跌）："
-                   f"**多数板块在涨，指数走平是被少数冷门链拖累**"
-                   f"（今日拖累方向：{_growth_bottom_industries(industry)}）；"
-                   f"关注明日主线能否延续与拖累链是否止跌\n")
+            # ⚠️ **2026-12-31 新增（v1.60）**: "拖累方向"必须指**真正收跌**的
+            # 板块。2026-12-31 实测（31 个板块 30 涨 1 跌，末位 家用电器
+            # +0.08% / 食品饮料 +0.11% 仍在**上涨**）：旧文案把相对排序末位
+            # 直接当"拖累方向"点名，与**同屏**「涨幅榜末位（相对排序，
+            # 非跌幅榜）… 正数表示该板块仍在上涨」**直接打架**。
+            # 修复: 走 `_drag_direction_note()`（只列 change_pct < 0 的板块）。
+            # ⚠️ **2026-12-31 新增（v1.60）**: "指数走平"是**写死**的措辞 ——
+            # 只在指数真的走平时成立。2026-12-31 实测四大核心均值 **+1.40%**
+            # （上证 +0.76% / 深证 +1.68% / 创业板 +1.45% / 科创50 +1.69%），
+            # 旧文案仍写「指数走平是被少数冷门链拖累」→ 与**同屏**打印的
+            # 指数数字**方向打架**（把一个普涨日说成"指数被拖累"）。
+            # 修复: 按 market_avg 方向分流（与上方定性层对称）。
+            if market_avg >= 0.5:
+                md += (f"1️⃣ **大盘：** 📈 板块面普涨 + 指数同步走强 —— 上证 "
+                       f"{sh_pct:+.2f}%，四大核心均值 {market_avg:+.2f}%，全市场 "
+                       f"{_bd_fb['up']}/{_bd_fb['total']} 个板块收涨"
+                       f"（仅 {_bd_fb['down']} 个收跌）：**指数与板块同步走强，"
+                       f"赚钱效应扩散**"
+                       f"（{_drag_direction_note(industry)}）；"
+                       f"关注明日主线能否延续与量能能否跟上\n")
+            else:
+                md += (f"1️⃣ **大盘：** 📊 指数走平但板块面普涨 —— 上证 {sh_pct:+.2f}%，"
+                       f"四大核心均值 {market_avg:+.2f}%，但全市场 {_bd_fb['up']}/"
+                       f"{_bd_fb['total']} 个板块收涨（仅 {_bd_fb['down']} 个收跌）："
+                       f"**多数板块在涨，指数走平是被少数冷门链拖累**"
+                       f"（{_drag_direction_note(industry)}）；"
+                       f"关注明日主线能否延续与拖累链是否止跌\n")
         else:
             md += f"1️⃣ **大盘：** 上证 {sh_pct:+.2f}%，{'强势' if sh_pct > 1.5 else ('震荡偏弱' if sh_pct < -1 else '震荡')}；关注明日开盘30分钟量能\n"
         md += f"2️⃣ **主线：** {', '.join(themes[:3])} — 延续条件：龙头不跌停、成交不萎缩50%\n"
@@ -5144,6 +5275,29 @@ def send_feishu(md, dry=False):
         print(f"❌ 飞书推送失败: {type(e).__name__}: {e}")
 
 
+def _trading_day_status(date_str):
+    """(is_trading, reason) — 非交易日守卫。
+
+    ⚠️ 2027-01-01 新增（v1.61）: 15:30 的 cron 按工作日调度，**固定日期节假日
+    落在周一~周五时会照常触发**（2027-01-01 元旦 = 周五）。此时数据源会静默
+    回落到**上一交易日**（腾讯行情时间戳仍是 20261231、同花顺 getharden 对
+    非交易日返回上一交易日的 79 条记录），而当日 `选股报告.md` 也是同批陈旧
+    数据的重跑 → "候选池命中率" 与收盘价**自指**，产出看似合理实则虚假的数字。
+    因此非交易日直接短路，不写文件、不推送。
+
+    导入/解析失败一律 fail-open（返回 True），避免误杀交易日。
+    """
+    try:
+        from generate_report import is_trading_day as _itd
+    except Exception:
+        return True, ""
+    try:
+        ok, reason = _itd(date_str)
+        return bool(ok), (reason or "")
+    except Exception:
+        return True, ""
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("date", nargs="?", default=datetime.now().strftime("%Y-%m-%d"))
@@ -5151,7 +5305,16 @@ def main():
     parser.add_argument("--no-feishu", action="store_true", help="不推送飞书")
     parser.add_argument("--force-feishu", action="store_true",
                         help="强制推送飞书（即使在 cron 自动投递环境）")
+    parser.add_argument("--force", action="store_true",
+                        help="非交易日也强制生成（仅调试用）")
     args = parser.parse_args()
+
+    if not args.force:
+        _ok, _reason = _trading_day_status(args.date)
+        if not _ok:
+            print(f"⏸️ 非交易日（{_reason or '休市'}）— {args.date} "
+                  f"不生成盘后战报（未写文件、未推送）")
+            return
 
     print(f"=== A股盘后战报 {args.date} ===")
     feishu_md, full_md = generate_full_report(args.date)

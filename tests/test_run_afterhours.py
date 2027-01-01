@@ -1585,7 +1585,9 @@ def test_t1_section_renders_deviation_attribution():
         t1_theme_detail=[{"code": "002979", "themes": ["人形机器人"]}],
     )
 
-    assert "🔍 **偏差归因（2026-11-12 盘前池 → 今日收盘）：⑩-j" in md, md
+    assert "🔍 **偏差归因（2026-11-12 盘前池 → 今日收盘）：模式⑩-j" in md, md
+    # v1.60: 模式号不得印两遍（旧输出「⑩-j 模式⑩-j …」）
+    assert "⑩-j 模式⑩-j" not in md, md
     assert "候选池 0/2 命中、整体均值 -4.60%" in md, md
     assert "主线题材命中明细（概念级）：002979雷赛智能·人形机器人" in md, md
 
@@ -4269,3 +4271,238 @@ def test_v159_no_chase_pool_still_says_below_threshold():
     mode, label, attr = _classify_20261230(rows=low)
     assert "未达追高门槛" in attr, attr
     assert "已达追高门槛" not in attr, attr
+
+
+# ══════════════════════════════════════════════════════════════════════
+# v1.60（2026-12-31 实战）— 普涨日「跌幅榜/指数走平」措辞与自身数字打架
+# ══════════════════════════════════════════════════════════════════════
+# 2026-12-31 实测（腾讯收盘行情 + 腾讯行业申万一级 31 个板块，双源核对）：
+#   上证 +0.76% / 深证 +1.68% / 创业板 +1.45% / 科创50 +1.69%（四大核心均值 +1.40%）
+#   31 个板块 **30 个收涨、仅 1 个收跌**（银行 -1.64%）
+#   涨幅榜末位：家用电器 +0.08% / 食品饮料 +0.11% / 公用事业 +0.26%（**仍为正**）
+_20261231_IND = {
+    "source": "tx", "complete": True,
+    "top": [{"name": "计算机", "change_pct": 6.16},
+            {"name": "有色金属", "change_pct": 4.26},
+            {"name": "汽车", "change_pct": 2.57},
+            {"name": "传媒", "change_pct": 2.52},
+            {"name": "国防军工", "change_pct": 2.41}],
+    # 跌幅榜 = 相对排序；末位 4 条里只有 银行 真的下跌
+    "bottom": [{"name": "银行", "change_pct": -1.64},
+               {"name": "家用电器", "change_pct": 0.08},
+               {"name": "食品饮料", "change_pct": 0.11},
+               {"name": "公用事业", "change_pct": 0.26}],
+    "up_boards": 30, "down_boards": 1, "total": 31, "universe": 31,
+    "returned": 31,
+}
+
+
+def test_v160_growth_bottom_never_calls_rising_board_a_loser():
+    """v1.60 核心: 普涨日跌幅榜末位仍为正 → 不得把**上涨**板块说成「跌幅榜」。
+
+    2026-12-31 实战: 旧输出「今日跌幅榜集中在 银行 -1.64% / 家用电器 +0.08% /
+    食品饮料 +0.11%」→ 与同屏「涨幅榜末位（相对排序，非跌幅榜）… 正数表示
+    该板块仍在上涨」**直接打架**（v1.49 同族，当时只修了展示层与"走弱"侧）。
+    """
+    out = run_afterhours._growth_bottom_industries(_20261231_IND)
+    assert "银行 -1.64%" in out, out
+    # 上涨的板块不得被列进「跌幅榜」
+    assert "+0.08%" not in out, out
+    assert "+0.11%" not in out, out
+
+
+def test_v160_growth_bottom_says_no_loser_when_none_fell():
+    """v1.60 反向守护: 全部板块收涨时如实说「今日无板块收跌」。"""
+    ind = {
+        "top": [{"name": "计算机", "change_pct": 3.0}],
+        "bottom": [{"name": "银行", "change_pct": 0.12},
+                   {"name": "煤炭", "change_pct": 0.30}],
+        "up_boards": 31, "down_boards": 0, "total": 31,
+    }
+    out = run_afterhours._growth_bottom_industries(ind)
+    assert "无板块收跌" in out, out
+    assert "跌幅榜集中在" not in out, out
+
+
+def test_v160_growth_bottom_still_reports_losers_on_down_day():
+    """v1.60 回归守护: 真有下跌板块时行为不变（不得因修复而丢失领跌榜）。"""
+    ind = {"top": [{"name": "银行", "change_pct": 1.0}],
+           "bottom": [{"name": "半导体", "change_pct": -5.09},
+                      {"name": "元件", "change_pct": -5.13}],
+           "up_boards": 5, "down_boards": 84, "total": 89}
+    out = run_afterhours._growth_bottom_industries(ind)
+    assert "跌幅榜集中在" in out, out
+    assert "半导体 -5.09%" in out, out
+
+
+def test_v160_kill_zone_note_empty_when_no_board_fell():
+    """v1.60: 无板块收跌时不得说「属杀跌重灾区，勿抄底」（会劝人避开涨得最好的）。"""
+    assert run_afterhours._kill_zone_note(
+        {"bottom": [{"name": "银行", "change_pct": 0.12}],
+         "up_boards": 31, "down_boards": 0, "total": 31}) == ""
+    # 真有杀跌时照旧给出
+    out = run_afterhours._kill_zone_note(
+        {"bottom": [{"name": "半导体", "change_pct": -5.09}],
+         "up_boards": 5, "down_boards": 84, "total": 89})
+    assert "杀跌重灾区" in out and "半导体 -5.09%" in out, out
+
+
+def test_v160_drag_direction_note_lists_only_real_losers():
+    """v1.60: 「拖累方向」只能列真正收跌的板块（普涨日唯一拖累 银行 -1.64%）。"""
+    out = run_afterhours._drag_direction_note(_20261231_IND)
+    assert "银行 -1.64%" in out, out
+    assert "+0.08%" not in out, out
+    assert "+0.11%" not in out, out
+    # 无板块收跌 → 如实说"无拖累方向"
+    out2 = run_afterhours._drag_direction_note(
+        {"bottom": [{"name": "银行", "change_pct": 0.12}],
+         "up_boards": 31, "down_boards": 0, "total": 31})
+    assert "无拖累方向" in out2, out2
+    assert "+0.12%" in out2, out2
+
+
+def test_v160_broad_breadth_label_not_flat_index_when_index_soared():
+    """v1.60 核心: 指数同步走强日不得标「指数走平」（与同屏 +1.40% 打架）。
+
+    2026-12-31 实测四大核心均值 **+1.40%**（上证 +0.76% / 深证 +1.68% /
+    创业板 +1.45% / 科创50 +1.69%），30/31 板块收涨。v1.51 的宽度普涨层
+    把「指数走平」写死 → 与同屏指数数字方向打架（v1.53 塌陷层已做过
+    方向分流，普涨层漏了 = 镜像盲区）。
+    """
+    feat = run_afterhours.classify_market_feature(
+        1.40, 0.76, 1.45, 1.69, [],
+        other_5_avg=(0.76 + 1.68 + 1.93 + 0.89) / 4,
+        other_idx_pcts=[0.76, 1.68, 1.93, 0.89],
+        industry=_20261231_IND,
+    )
+    assert "走平" not in feat, feat
+    assert "板块面普涨" in feat, feat
+    assert "30/31" in feat, feat
+
+
+def test_v160_broad_breadth_label_keeps_flat_when_index_really_flat():
+    """v1.60 回归守护: 指数真走平（2026-12-14 avg -0.04%）仍用「指数走平」。"""
+    feat = run_afterhours.classify_market_feature(
+        -0.04, 0.10, 0.25, -1.10, [],
+        other_5_avg=(0.10 + 0.60 + 0.25 + 0.68 + 0.21) / 5,
+        other_idx_pcts=[0.10, 0.60, 0.68, 0.21],
+        industry=_20261214_IND,
+    )
+    assert "指数走平" in feat, feat
+    assert "板块面普涨" in feat, feat
+
+
+def test_v160_attr_heading_does_not_repeat_mode_number():
+    """v1.60: 归因标题不得印两遍模式号（旧输出「④-a 模式④-a 健康中等命中」）。"""
+    h = run_afterhours._attr_heading("④-a", "模式④-a 健康中等命中（跑赢大盘）")
+    assert h == "模式④-a 健康中等命中（跑赢大盘）", h
+    assert h.count("④-a") == 1, h
+    # label 不带"模式"前缀时仍须保留短码
+    h2 = run_afterhours._attr_heading("⑨", "某自定义标签")
+    assert h2.startswith("⑨"), h2
+    assert run_afterhours._attr_heading("", "仅有标签") == "仅有标签"
+    assert run_afterhours._attr_heading("⑨", "") == "⑨"
+
+
+def test_v160_tx_fallback_discloses_real_reason_not_hardcoded_waf():
+    """v1.60: 降级原因必须按**真实错误**说，不得写死「同花顺亦被 WAF 拦截」。
+
+    2026-12-31 实战: 同花顺兜底真实失败原因是
+    `No module named 'akshare.stock_feature'`（依赖缺失），战报却写
+    「同花顺亦被 WAF 拦截」→ 让用户去排查 WAF/换 IP，而真正要做的是装依赖。
+    """
+    idx = {
+        "sh000001": {"current": 3610.97, "change_pct": 0.76},
+        "sz399001": {"current": 10497.77, "change_pct": 1.68},
+        "sz399006": {"current": 2227.20, "change_pct": 1.45},
+        "sz399005": {"current": 6712.54, "change_pct": 1.93},
+        "sz399300": {"current": 3985.80, "change_pct": 0.89},
+        "sh000688": {"current": 1238.45, "change_pct": 1.69},
+    }
+    ind = dict(_20261231_IND)
+    ind["error"] = ("push2:ProxyError | 同花顺: ths 行业接口失败: "
+                    "No module named 'akshare.stock_feature'")
+    md = run_afterhours.format_feishu(
+        "2026-12-31", idx, ["网络安全"], {"网络安全": 8}, {},
+        [], [], [], 0.0, 0.0, 0.0, 0.76, 1.45, 1.69, [], 80,
+        gap_md="", gap_rows=[], industry=ind,
+    )
+    assert "依赖缺失" in md, md
+    assert "非 WAF" in md, md
+    # 不得再断言被 WAF 拦截
+    assert "同花顺亦被 WAF 拦截" not in md, md
+
+
+def test_v161_holiday_run_short_circuits_without_writing_or_pushing(tmp_path, monkeypatch, capsys):
+    """v1.61: 非交易日（法定节假日落在工作日）必须短路 — 不写文件、不推送。
+
+    2027-01-01（元旦，周五）15:30 的 cron 照常触发，但腾讯行情时间戳仍是
+    20261231、同花顺 getharden 返回上一交易日同一批 79 条记录，当日
+    `选股报告.md` 也是同批陈旧数据重跑 → 「候选池命中率」与收盘价自指。
+    """
+    monkeypatch.setattr(run_afterhours, "REPORT_DIR", str(tmp_path))
+    called = {"n": 0}
+
+    def _boom(_date):
+        called["n"] += 1
+        raise AssertionError("非交易日不得调用 generate_full_report")
+
+    monkeypatch.setattr(run_afterhours, "generate_full_report", _boom)
+    monkeypatch.setattr(run_afterhours.sys, "argv", ["run_afterhours.py", "2027-01-01"])
+
+    run_afterhours.main()
+
+    assert called["n"] == 0
+    assert not list(tmp_path.iterdir())
+    out = capsys.readouterr().out
+    assert "非交易日" in out
+
+
+def test_v161_weekend_also_short_circuits(tmp_path, monkeypatch):
+    """周末同样短路（cron 若误配成每天跑，周六周日也不该出战报）。"""
+    monkeypatch.setattr(run_afterhours, "REPORT_DIR", str(tmp_path))
+    monkeypatch.setattr(
+        run_afterhours, "generate_full_report",
+        lambda _d: (_ for _ in ()).throw(AssertionError("周末不得生成")),
+    )
+    monkeypatch.setattr(run_afterhours.sys, "argv", ["run_afterhours.py", "2027-01-02"])
+
+    run_afterhours.main()
+
+    assert not list(tmp_path.iterdir())
+
+
+def test_v161_force_flag_bypasses_holiday_guard(tmp_path, monkeypatch):
+    """--force（调试用）仍可强制生成，便于节假日排查脚本。"""
+    monkeypatch.setattr(run_afterhours, "REPORT_DIR", str(tmp_path))
+    monkeypatch.setattr(run_afterhours, "generate_full_report",
+                        lambda _d: ("feishu-preview", "full-body"))
+    monkeypatch.setattr(
+        run_afterhours.sys, "argv",
+        ["run_afterhours.py", "2027-01-01", "--no-feishu", "--force"],
+    )
+
+    run_afterhours.main()
+
+    assert (tmp_path / "2027-01-01-盘后战报.md").read_text(encoding="utf-8") == "full-body"
+
+
+def test_v161_trading_day_not_short_circuited(tmp_path, monkeypatch):
+    """交易日（2026-12-31）不能被守卫误杀。"""
+    monkeypatch.setattr(run_afterhours, "REPORT_DIR", str(tmp_path))
+    seen = {}
+
+    def _gen(d):
+        seen["date"] = d
+        return ("f", "body")
+
+    monkeypatch.setattr(run_afterhours, "generate_full_report", _gen)
+    monkeypatch.setattr(
+        run_afterhours.sys, "argv",
+        ["run_afterhours.py", "2026-12-31", "--no-feishu"],
+    )
+
+    run_afterhours.main()
+
+    assert seen["date"] == "2026-12-31"
+    assert (tmp_path / "2026-12-31-盘后战报.md").exists()
