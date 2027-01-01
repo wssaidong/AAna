@@ -15130,6 +15130,17 @@
       "total_pnl_pct": -4.56,
       "realized_pnl": -4560.0,
       "positions": []
+    },
+    {
+      "date": "2027-01-01",
+      "cash": 95440.0,
+      "position_value": 0.0,
+      "total_value": 95440.0,
+      "daily_pnl": 0.0,
+      "total_pnl": -4560.0,
+      "total_pnl_pct": -4.56,
+      "realized_pnl": -4560.0,
+      "positions": []
     }
   ]
 }
