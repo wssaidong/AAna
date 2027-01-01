@@ -64,6 +64,32 @@ def main(dry_run=False):
     log("=" * 60)
     log(f"AAna v2.4 尾盘推荐启动 (dry_run={dry_run})")
 
+    # ── P0 守卫 (2027-01-01 新增): 法定节假日休市日直接短路 ──────
+    # 根因: 本脚本无任何交易日守卫 → 元旦(2027-01-01)休市日仍跑选股,
+    #       用 2026-12-31 陈旧数据写 10 行 rec_feedback/recommendations
+    #       + 建 10 笔纸面仓, 污染 rec_tuning 胜率统计 + 纸面账户。
+    #       根因是 generate_report._HOLIDAY_2026 只维护到 2026 年,
+    #       2027 年 18 个工作日休市日全部漏网 (已修 _config/generate_report)。
+    # 修复: 调 is_trading_day() —— 与 aana_afternoon_screen.main() 同守卫。
+    try:
+        from generate_report import is_trading_day
+        is_trade, non_trade_reason = is_trading_day()
+    except Exception as e:
+        log(f"❌ 交易日守卫检查失败: {e} — 保守跳过 (不建仓)")
+        push_feishu(
+            "**AAna 尾盘推荐** · " + datetime.now().strftime("%Y-%m-%d %H:%M") +
+            "\n\n⚠️ 交易日守卫检查失败，今日跳过尾盘建仓 (不建仓/不写推荐池)"
+        )
+        return True
+
+    if not is_trade:
+        log(f"📅 今日非交易日 ({non_trade_reason}), 跳过尾盘建仓 (不建仓/不写推荐池)")
+        push_feishu(
+            "**AAna 尾盘推荐** · " + datetime.now().strftime("%Y-%m-%d %H:%M") +
+            f"\n\n📅 今日非交易日 ({non_trade_reason}), 按策略不建仓、不写推荐池"
+        )
+        return True
+
     # ── P0 守卫 (v2026-10-22 修复) ──────────────────────────────
     # 根因: 本脚本直接调 screen_afternoon_stocks()，绕过了 aana_afternoon_screen.main()
     #       里的冰点守卫，并且硬编码 sentiment_score=50/position_ratio=0.5 (假装中性)。
